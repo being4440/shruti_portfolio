@@ -66,7 +66,7 @@ export async function exportCompletePortfolioPdf(): Promise<void> {
   const blobUrl = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = blobUrl;
-  link.download = 'Shruti_Awasthi_Portfolio.pdf';
+  link.download = 'Shruti_Awasthi_Portfolio_2026.pdf';
   link.style.display = 'none';
   document.body.appendChild(link);
   link.click();

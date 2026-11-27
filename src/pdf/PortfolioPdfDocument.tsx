@@ -10,7 +10,7 @@ import {
 } from '@react-pdf/renderer';
 import {ABOUT_CONTENT, PROFILE} from '../data/profile';
 import {WORK_EXPERIENCE} from '../data/experience';
-import {SKILL_CATEGORIES} from '../data/skills';
+import {SKILL_CATEGORIES, SKILLS_SECTION_META} from '../data/skills';
 import {PROJECTS} from '../data/projects';
 import {
   CERTIFICATE_ARCHIVE,
@@ -722,8 +722,9 @@ export function PortfolioPdfDocument({
 
         {/* SKILLS */}
         <View style={s.sectionHeaderSpaced} minPresenceAhead={80}>
-          <Text style={s.sectionKicker}>03b · Technical Toolkit</Text>
-          <Text style={s.sectionTitle}>Technologies &amp; Tools.</Text>
+          <Text style={s.sectionKicker}>{SKILLS_SECTION_META.kicker}</Text>
+          <Text style={s.sectionTitle}>{SKILLS_SECTION_META.title}.</Text>
+          <Text style={s.sectionSubtitle}>{SKILLS_SECTION_META.subtitle}</Text>
         </View>
 
         <View style={s.cardLavender} wrap={false}>
