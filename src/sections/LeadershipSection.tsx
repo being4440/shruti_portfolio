@@ -7,9 +7,9 @@ export function LeadershipSection() {
     <section
       id="leadership"
       aria-labelledby="leadership-heading"
-      className="spread-linen border-t border-[#1E1D24]/15 px-5 sm:px-8 lg:px-14 py-20 sm:py-24"
+      className="spread-linen border-t border-[#352744]/15 px-5 sm:px-8 lg:px-14 py-20 sm:py-24"
     >
-      <div className="mx-auto w-full max-w-[1180px]">
+      <div className="mx-auto w-full max-w-[1200px]">
         <SectionHeading
           kicker={LEADERSHIP_INTRO.kicker}
           title={LEADERSHIP_INTRO.title}
@@ -21,17 +21,17 @@ export function LeadershipSection() {
         {/* Editorial Introductory Folio Statement */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4">
-            <div className="pt-2 border-t border-[#9B7A45]/45">
-              <p className="text-xs uppercase tracking-[0.2em] text-[#514064] font-semibold">
+            <div className="pt-2 border-t border-[#6E5225]/45">
+              <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.16em] text-[#514064] font-semibold">
                 Curated Record
               </p>
-              <p className="mt-2 font-serif italic text-2xl text-[#735BA3]">
+              <p className="mt-2 font-serif italic text-[clamp(1.375rem,1.8vw,1.75rem)] text-[#5E478C]">
                 Initiative, coordination &amp; shared craft.
               </p>
             </div>
           </div>
           <div className="lg:col-span-8">
-            <p className="text-base sm:text-[17.5px] leading-[1.85] text-[#4A4752] max-w-2xl">
+            <p className="text-[clamp(1.0625rem,1.15vw,1.1875rem)] leading-[1.82] text-[#352744] max-w-[68ch]">
               {LEADERSHIP_INTRO.openingStatement}
             </p>
           </div>
@@ -56,40 +56,40 @@ export function LeadershipSection() {
                 {/* Left Editorial Block Header */}
                 <div className="lg:col-span-4">
                   <div className="flex items-center gap-3">
-                    <span className="font-serif text-3xl text-[#9B7A45] tabular-nums font-medium">
+                    <span className="font-serif text-3xl text-[#6E5225] tabular-nums font-semibold">
                       {block.numeral}
                     </span>
                     <span
                       aria-hidden="true"
-                      className="h-[1px] flex-1 max-w-[64px] bg-[#9B7A45]/45"
+                      className="h-[1px] flex-1 max-w-[64px] bg-[#6E5225]/45"
                     />
                   </div>
-                  <h3 className="mt-3 font-serif text-2xl sm:text-[1.85rem] leading-snug font-medium text-[#514064]">
+                  <h3 className="mt-3 font-serif text-[clamp(1.5rem,1.9vw,1.875rem)] leading-snug font-semibold text-[#352744]">
                     {block.heading}
                   </h3>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-[#4A4752]">
+                  <p className="mt-2.5 text-[clamp(1rem,1.1vw,1.125rem)] leading-[1.72] text-[#514064]">
                     {block.summary}
                   </p>
                 </div>
 
                 {/* Right Ruled Folio Entries */}
-                <div className="lg:col-span-8 divide-y divide-[#514064]/15 border-t border-b border-[#514064]/15">
+                <div className="lg:col-span-8 divide-y divide-[#514064]/20 border-t border-b border-[#514064]/20">
                   {block.items.map((item) => (
                     <div key={item.title} className="py-5 first:pt-4 last:pb-4">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h4 className="font-serif text-xl sm:text-2xl font-medium text-[#1E1D24]">
+                        <h4 className="font-serif text-[clamp(1.375rem,1.65vw,1.625rem)] font-semibold text-[#352744]">
                           {item.title}
                         </h4>
                         {item.meta && (
-                          <span className="text-xs uppercase tracking-[0.14em] text-[#735BA3] font-semibold">
+                          <span className="text-[13px] sm:text-[14px] uppercase tracking-[0.1em] text-[#5E478C] font-semibold">
                             {item.meta}
                           </span>
                         )}
                       </div>
-                      <p className="mt-0.5 text-sm font-medium text-[#3D5A4C]">
+                      <p className="mt-0.5 text-[15px] font-medium text-[#334E41]">
                         {item.organisation}
                       </p>
-                      <p className="mt-2 text-[15px] leading-[1.75] text-[#4A4752]">
+                      <p className="mt-2 text-[clamp(1rem,1.1vw,1.125rem)] leading-[1.75] text-[#352744]">
                         {item.detail}
                       </p>
                     </div>

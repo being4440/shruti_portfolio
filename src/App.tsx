@@ -73,7 +73,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="journal-paper-canvas min-h-screen text-[#1E1D24]">
+      <div className="journal-paper-canvas min-h-screen text-[#352744]">
         {/* Subtle handmade paper grain & fold creases */}
         <div className="paper-grain-overlay" aria-hidden="true" />
         <div className="paper-creases-overlay" aria-hidden="true" />

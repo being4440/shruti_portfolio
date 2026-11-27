@@ -9,9 +9,9 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="spread-parchment border-t border-[#1E1D24]/15 px-5 sm:px-8 lg:px-14 py-20 sm:py-24"
+      className="spread-parchment border-t border-[#352744]/15 px-5 sm:px-8 lg:px-14 py-20 sm:py-24"
     >
-      <div className="mx-auto w-full max-w-[1180px]">
+      <div className="mx-auto w-full max-w-[1200px]">
         <SectionHeading
           kicker={ABOUT_CONTENT.kicker}
           title={ABOUT_CONTENT.title}
@@ -27,41 +27,40 @@ export function AboutSection() {
             whileInView={{opacity: 1, y: 0}}
             viewport={{once: true, margin: '-70px'}}
             transition={{duration: 0.6, ease: [0.22, 1, 0.36, 1]}}
-            className="lg:col-span-6 relative"
+            className="lg:col-span-7 relative"
           >
-            {/* Subtle offset mauve paper sheet beneath */}
             <div
               aria-hidden="true"
               className="hidden sm:block absolute inset-0 translate-x-2.5 translate-y-2.5 stationery-card card-mauve elevation-1"
             />
             <div className="relative stationery-card card-ivory elevation-2 p-7 sm:p-10 space-y-5">
-              <p className="font-serif italic text-2xl sm:text-[1.75rem] leading-snug text-[#514064]">
+              <p className="font-serif italic text-[clamp(1.5rem,2vw,1.95rem)] leading-snug text-[#514064]">
                 {ABOUT_CONTENT.openingQuote}
               </p>
 
-              <div className="h-[1px] w-full bg-[#514064]/15" />
+              <div className="h-[1px] w-full bg-[#514064]/20" />
 
-              <div className="space-y-4">
+              <div className="space-y-4 max-w-[66ch]">
                 {ABOUT_CONTENT.paragraphs.map((para) => (
                   <p
                     key={para}
-                    className="text-base sm:text-[17px] leading-[1.82] text-[#4A4752]"
+                    className="text-[clamp(1.0625rem,1.15vw,1.1875rem)] leading-[1.82] text-[#352744]"
                   >
                     {para}
                   </p>
                 ))}
               </div>
 
-              <div className="pt-2 border-t border-[#514064]/15">
-                <p className="font-serif italic text-xl sm:text-[1.45rem] leading-relaxed text-[#735BA3]">
+              <div className="pt-3 border-t border-[#514064]/20">
+                <p className="font-serif italic text-[clamp(1.25rem,1.6vw,1.55rem)] leading-relaxed text-[#5E478C]">
                   {ABOUT_CONTENT.closingQuote}
                 </p>
               </div>
             </div>
           </motion.div>
 
-          {/* Smaller Layered Stationery Note Cards for Three Guiding Headings */}
-          <div className="lg:col-span-6 space-y-5">
+          {/* Layered Stationery Note Cards for Three Guiding Headings */}
+          <div className="lg:col-span-5 space-y-5">
             {ABOUT_CONTENT.principles.map((p, idx) => (
               <motion.div
                 key={p.number}
@@ -75,13 +74,13 @@ export function AboutSection() {
                 }}
                 className={`stationery-card ${
                   cardSurfaceClasses[idx % cardSurfaceClasses.length]
-                } elevation-1 stationery-card-lift p-6 sm:p-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-baseline`}
+                } elevation-1 stationery-card-lift p-6 sm:p-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-baseline`}
               >
-                <span className="sm:col-span-2 font-serif text-3xl text-[#514064] tabular-nums font-medium">
+                <span className="sm:col-span-2 font-serif text-3xl text-[#514064] tabular-nums font-semibold">
                   {p.number}
                 </span>
                 <div className="sm:col-span-10">
-                  <h3 className="font-serif text-2xl sm:text-[1.9rem] leading-snug font-medium text-[#1E1D24]">
+                  <h3 className="font-serif text-[clamp(1.5rem,1.85vw,1.875rem)] leading-snug font-semibold text-[#352744]">
                     {p.statement}
                   </h3>
                 </div>

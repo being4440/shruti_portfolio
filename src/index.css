@@ -18,20 +18,21 @@
   --color-card-mauve: #D8D0E8;
   --color-card-plum: #514064;
 
-  --color-ink-primary: #1E1D24;
-  --color-ink-secondary: #4A4752;
-  --color-ink-muted: #6E6A75;
+  /* WCAG AA High-Contrast Plum & Violet Ink Hierarchy */
+  --color-ink-primary: #352744;
+  --color-ink-secondary: #514064;
+  --color-ink-muted: #72627F;
 
-  --color-lavender-accent: #735BA3;
-  --color-sage-ink: #3D5A4C;
-  --color-terracotta: #B86B5B;
+  --color-lavender-accent: #5E478C;
+  --color-sage-ink: #334E41;
+  --color-terracotta: #8F4A3C;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     background-color: #FAF7F2;
-    color: #1E1D24;
+    color: #352744;
     font-family: var(--font-sans);
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
@@ -41,15 +42,15 @@
   body {
     margin: 0;
     background-color: #FAF7F2;
-    color: #1E1D24;
-    font-size: 1rem;
-    line-height: 1.7;
+    color: #352744;
+    font-size: 1.0625rem;
+    line-height: 1.72;
     overflow-x: hidden;
   }
 
   ::selection {
     background-color: #D6C8E8;
-    color: #1E1D24;
+    color: #352744;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -74,7 +75,7 @@
    COHERENT UPPER-LEFT STUDIO LIGHTING & 3-LEVEL SHADOWS
    ===================================================== */
 
-/* Level 1 — Soft Surface Shadow (ordinary cards, note slips) */
+/* Level 1 — Soft Surface Shadow */
 .elevation-1 {
   border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow:
@@ -84,7 +85,7 @@
     0 8px 18px rgba(53, 39, 68, 0.065);
 }
 
-/* Level 2 — Floating Card Shadow (project spreads, experience documents, hero layers) */
+/* Level 2 — Floating Card Shadow */
 .elevation-2 {
   border: 1px solid rgba(255, 255, 255, 0.75);
   box-shadow:
@@ -95,7 +96,7 @@
     0 24px 48px rgba(53, 39, 68, 0.045);
 }
 
-/* Level 3 — Feature Element Shadow (Grand Butterfly, hero centerpiece) */
+/* Level 3 — Feature Element Shadow */
 .elevation-3 {
   filter:
     drop-shadow(0 10px 12px rgba(53, 39, 68, 0.11))
@@ -137,22 +138,22 @@
 /* Restrained Card Colour Variations */
 .card-ivory {
   background-color: #F5F0E9;
-  color: #1E1D24;
+  color: #352744;
 }
 
 .card-lavender {
   background-color: #F0E9F8;
-  color: #1E1D24;
+  color: #352744;
 }
 
 .card-blush {
   background-color: #F6EAF0;
-  color: #1E1D24;
+  color: #352744;
 }
 
 .card-mauve {
   background-color: #D8D0E8;
-  color: #1E1D24;
+  color: #352744;
 }
 
 .card-plum {
@@ -241,14 +242,214 @@
   }
 }
 
-/* Editorial drop cap */
-.editorial-dropcap::first-letter {
-  font-family: var(--font-serif);
-  font-size: 3.6rem;
-  font-weight: 500;
-  line-height: 0.86;
-  float: left;
-  padding-right: 0.7rem;
-  padding-top: 0.25rem;
-  color: #1E1D24;
+/* =====================================================
+   ORGANIC ORIGAMI BUTTERFLY WING MOTION
+   Smooth gentle resting breath + occasional soft flutter
+   around wing-body hinges, paused when offscreen
+   ===================================================== */
+
+@keyframes butterfly-upper-left {
+  0% {
+    transform: translateZ(2px) rotateY(15deg);
+  }
+  12% {
+    transform: translateZ(2px) rotateY(22deg);
+  }
+  26% {
+    transform: translateZ(2px) rotateY(14deg);
+  }
+  40% {
+    transform: translateZ(2px) rotateY(18deg);
+  }
+  52% {
+    transform: translateZ(2px) rotateY(15deg);
+  }
+  59% {
+    transform: translateZ(2px) rotateY(33deg);
+  }
+  65% {
+    transform: translateZ(2px) rotateY(17deg);
+  }
+  71% {
+    transform: translateZ(2px) rotateY(29deg);
+  }
+  80% {
+    transform: translateZ(2px) rotateY(14deg);
+  }
+  91% {
+    transform: translateZ(2px) rotateY(17deg);
+  }
+  100% {
+    transform: translateZ(2px) rotateY(15deg);
+  }
+}
+
+@keyframes butterfly-upper-right {
+  0% {
+    transform: translateZ(2px) rotateY(-15deg);
+  }
+  12% {
+    transform: translateZ(2px) rotateY(-22deg);
+  }
+  26% {
+    transform: translateZ(2px) rotateY(-14deg);
+  }
+  40% {
+    transform: translateZ(2px) rotateY(-18deg);
+  }
+  52% {
+    transform: translateZ(2px) rotateY(-15deg);
+  }
+  59% {
+    transform: translateZ(2px) rotateY(-33deg);
+  }
+  65% {
+    transform: translateZ(2px) rotateY(-17deg);
+  }
+  71% {
+    transform: translateZ(2px) rotateY(-29deg);
+  }
+  80% {
+    transform: translateZ(2px) rotateY(-14deg);
+  }
+  91% {
+    transform: translateZ(2px) rotateY(-17deg);
+  }
+  100% {
+    transform: translateZ(2px) rotateY(-15deg);
+  }
+}
+
+@keyframes butterfly-lower-left {
+  0% {
+    transform: translateZ(-4px) rotateY(11deg);
+  }
+  14% {
+    transform: translateZ(-4px) rotateY(16.5deg);
+  }
+  28% {
+    transform: translateZ(-4px) rotateY(10.5deg);
+  }
+  42% {
+    transform: translateZ(-4px) rotateY(13.5deg);
+  }
+  53% {
+    transform: translateZ(-4px) rotateY(11deg);
+  }
+  60% {
+    transform: translateZ(-4px) rotateY(24deg);
+  }
+  66% {
+    transform: translateZ(-4px) rotateY(12.5deg);
+  }
+  72% {
+    transform: translateZ(-4px) rotateY(21deg);
+  }
+  82% {
+    transform: translateZ(-4px) rotateY(10.5deg);
+  }
+  92% {
+    transform: translateZ(-4px) rotateY(12.5deg);
+  }
+  100% {
+    transform: translateZ(-4px) rotateY(11deg);
+  }
+}
+
+@keyframes butterfly-lower-right {
+  0% {
+    transform: translateZ(-4px) rotateY(-11deg);
+  }
+  14% {
+    transform: translateZ(-4px) rotateY(-16.5deg);
+  }
+  28% {
+    transform: translateZ(-4px) rotateY(-10.5deg);
+  }
+  42% {
+    transform: translateZ(-4px) rotateY(-13.5deg);
+  }
+  53% {
+    transform: translateZ(-4px) rotateY(-11deg);
+  }
+  60% {
+    transform: translateZ(-4px) rotateY(-24deg);
+  }
+  66% {
+    transform: translateZ(-4px) rotateY(-12.5deg);
+  }
+  72% {
+    transform: translateZ(-4px) rotateY(-21deg);
+  }
+  82% {
+    transform: translateZ(-4px) rotateY(-10.5deg);
+  }
+  92% {
+    transform: translateZ(-4px) rotateY(-12.5deg);
+  }
+  100% {
+    transform: translateZ(-4px) rotateY(-11deg);
+  }
+}
+
+@keyframes mini-wing-flutter {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  18% {
+    transform: scaleX(0.92);
+  }
+  34% {
+    transform: scaleX(1);
+  }
+  58% {
+    transform: scaleX(1);
+  }
+  65% {
+    transform: scaleX(0.84);
+  }
+  71% {
+    transform: scaleX(0.97);
+  }
+  77% {
+    transform: scaleX(0.88);
+  }
+  86% {
+    transform: scaleX(1);
+  }
+}
+
+.butterfly-flutter-upper-left {
+  animation: butterfly-upper-left 13.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.butterfly-flutter-upper-right {
+  animation: butterfly-upper-right 13.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.08s infinite;
+}
+
+.butterfly-flutter-lower-left {
+  animation: butterfly-lower-left 13.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.18s infinite;
+}
+
+.butterfly-flutter-lower-right {
+  animation: butterfly-lower-right 13.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.24s infinite;
+}
+
+.mini-wing-left-animate {
+  animation: mini-wing-flutter 11.5s ease-in-out infinite;
+}
+
+.mini-wing-right-animate {
+  animation: mini-wing-flutter 11.7s ease-in-out 0.12s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .butterfly-flutter-upper-left,
+  .butterfly-flutter-upper-right,
+  .butterfly-flutter-lower-left,
+  .butterfly-flutter-lower-right,
+  .mini-wing-left-animate,
+  .mini-wing-right-animate {
+    animation: none !important;
+  }
 }

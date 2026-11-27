@@ -26,19 +26,6 @@ export interface WorkExperienceEntry {
   relatedProject?: RelatedWorkProject;
 }
 
-export interface AssociatedPortfolioProject {
-  id: string;
-  clarificationNote: string;
-  title: string;
-  category: string;
-  summary: string;
-  fullDescription: string;
-  functionality: string[];
-  technologies: string[];
-  githubUrl: string;
-  demoUrl?: string;
-}
-
 export interface ProgramEntry {
   id: string;
   title: string;
@@ -150,28 +137,6 @@ export const WORK_EXPERIENCE: WorkExperienceEntry[] = [
       githubUrl: 'https://github.com/being4440/Aura-E-COMMERCE',
       demoUrl: 'https://aura-e-commerce-vt3c.onrender.com/',
     },
-  },
-];
-
-export const ASSOCIATED_WORK_PORTFOLIO: AssociatedPortfolioProject[] = [
-  {
-    id: 'society-repair-management',
-    clarificationNote:
-      'Independent software development and database management project placed alongside the MyTravWay-related work portfolio area—not developed for MyTravWay or as part of the MyTravWay internship.',
-    title: 'Society Repair Management System',
-    category: 'Software Development / Database Management',
-    summary:
-      'A residential society maintenance management application designed to organise repair requests and administrative workflows.',
-    fullDescription:
-      'Desktop database management application structured around separate resident and administrator workflows, backed by a MySQL relational schema to handle registration, authentication, maintenance logging, personnel allocation, and request status tracking.',
-    functionality: [
-      'Resident and administrator modules',
-      'Repair-personnel assignment and availability tracking',
-      'Request-status management across maintenance workflows',
-      'Password authentication with SHA256 hashing',
-    ],
-    technologies: ['Python', 'Tkinter', 'MySQL', 'SHA256 Password Hashing'],
-    githubUrl: 'https://github.com/being4440/Society_Repair_Management_System',
   },
 ];
 

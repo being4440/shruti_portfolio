@@ -41,53 +41,55 @@ export function Timeline({entries}: TimelineProps) {
                 aria-hidden="true"
                 className={`absolute -left-[33.5px] sm:-left-[45.5px] top-8 w-2.5 h-2.5 rotate-45 border border-[#514064] ${
                   entry.statusBadge === 'Ongoing'
-                    ? 'bg-[#3D5A4C]'
+                    ? 'bg-[#334E41]'
                     : 'bg-[#D6C8E8]'
                 }`}
               />
 
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="text-xs uppercase tracking-[0.16em] text-[#735BA3] font-semibold tabular-nums">
+                  <span className="text-[13px] sm:text-[14px] uppercase tracking-[0.12em] text-[#5E478C] font-semibold tabular-nums">
                     {entry.duration}
                   </span>
                   {entry.statusBadge && (
                     <span
-                      className={`px-2 py-0.5 rounded-[3px] text-[11px] uppercase tracking-[0.14em] font-semibold border ${
+                      className={`px-2.5 py-0.5 rounded-[3px] text-[13px] uppercase tracking-[0.1em] font-semibold border ${
                         entry.statusBadge === 'Ongoing'
-                          ? 'bg-[#EDF1EC] text-[#3D5A4C] border-[#3D5A4C]/30'
-                          : 'bg-[#F0E9F8] text-[#514064] border-[#514064]/20'
+                          ? 'bg-[#EDF1EC] text-[#334E41] border-[#334E41]/35'
+                          : 'bg-[#F0E9F8] text-[#514064] border-[#514064]/25'
                       }`}
                     >
                       {entry.statusBadge}
                     </span>
                   )}
                 </div>
-                <span className="text-sm text-[#4A4752]">{entry.location}</span>
+                <span className="text-[14px] font-medium text-[#514064]">
+                  {entry.location}
+                </span>
               </div>
 
-              <h3 className="mt-2.5 font-serif text-3xl font-medium text-[#514064]">
+              <h3 className="mt-3 font-serif text-[clamp(1.65rem,2vw,1.95rem)] font-semibold text-[#352744]">
                 {entry.role}
               </h3>
-              <p className="mt-1 text-base font-medium text-[#1E1D24]">
+              <p className="mt-1 text-[clamp(1rem,1.15vw,1.125rem)] font-medium text-[#514064]">
                 {entry.organisation}
                 {entry.department ? ` · ${entry.department}` : ''}
               </p>
 
-              <p className="mt-3 text-base leading-[1.8] text-[#4A4752] max-w-2xl">
+              <p className="mt-3.5 text-[clamp(1.0625rem,1.15vw,1.1875rem)] leading-[1.78] text-[#352744] max-w-2xl">
                 {entry.description}
               </p>
 
               <div className="mt-5">
-                <p className="text-xs uppercase tracking-[0.16em] text-[#514064] font-semibold mb-2">
+                <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-[#514064] font-semibold mb-2.5">
                   {entry.responsibilitiesHeading}
                 </p>
-                <ul className="space-y-2 text-[15px] leading-relaxed text-[#4A4752]">
+                <ul className="space-y-2 text-[clamp(1rem,1.1vw,1.125rem)] leading-[1.7] text-[#352744]">
                   {entry.responsibilities.map((resp) => (
                     <li key={resp} className="flex items-start gap-2.5">
                       <span
                         aria-hidden="true"
-                        className="mt-2.5 w-2 h-[1px] bg-[#514064] shrink-0"
+                        className="mt-3 w-2 h-[1px] bg-[#514064] shrink-0"
                       />
                       <span>{resp}</span>
                     </li>
@@ -97,44 +99,44 @@ export function Timeline({entries}: TimelineProps) {
 
               {/* Linked Related Technical Project (TravWay 360 for MyTravWay, Aura for HPCL) */}
               {rp && (
-                <div className="mt-7 stationery-card card-lavender elevation-1 p-5 sm:p-6 border-l-2 border-[#735BA3]">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-[0.16em]">
+                <div className="mt-7 stationery-card card-lavender elevation-1 p-5 sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] sm:text-[14px] uppercase tracking-[0.12em]">
                     <span className="text-[#514064] font-semibold">
                       {entry.relatedProjectHeading || rp.category}
                     </span>
                   </div>
 
-                  <h4 className="mt-2 font-serif text-2xl sm:text-[1.85rem] font-medium text-[#514064]">
+                  <h4 className="mt-2 font-serif text-[clamp(1.5rem,1.85vw,1.875rem)] font-semibold text-[#352744]">
                     {rp.title}
                   </h4>
 
-                  <p className="mt-2.5 text-[15.5px] leading-[1.75] text-[#1E1D24]/90">
+                  <p className="mt-2.5 text-[clamp(1rem,1.1vw,1.125rem)] leading-[1.75] text-[#352744]">
                     {rp.summary}
                   </p>
 
                   {rp.accuracyNote && (
-                    <p className="mt-2 text-xs leading-relaxed text-[#6E6A75] italic">
+                    <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#72627F] italic">
                       {rp.accuracyNote}
                     </p>
                   )}
 
-                  <p className="mt-3 text-sm font-medium text-[#3D5A4C]">
+                  <p className="mt-3 text-[14px] font-medium text-[#334E41]">
                     {rp.technologies.join(' · ')}
                   </p>
 
                   {isProjectExpanded && (
-                    <div className="mt-4 pt-4 border-t border-[#514064]/15 space-y-3 text-[15px] leading-relaxed text-[#4A4752]">
+                    <div className="mt-4 pt-4 border-t border-[#514064]/20 space-y-3 text-[clamp(1rem,1.1vw,1.125rem)] leading-[1.72] text-[#352744]">
                       <p>{rp.fullDescription}</p>
                       <div>
-                        <p className="text-xs uppercase tracking-[0.14em] text-[#514064] font-semibold mb-2">
+                        <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.12em] text-[#514064] font-semibold mb-2">
                           Documented Features
                         </p>
-                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1.5">
                           {rp.functionality.map((item) => (
                             <li key={item} className="flex items-start gap-2">
                               <span
                                 aria-hidden="true"
-                                className="mt-2.5 w-2 h-[1px] bg-[#735BA3] shrink-0"
+                                className="mt-3 w-2 h-[1px] bg-[#5E478C] shrink-0"
                               />
                               <span>{item}</span>
                             </li>
@@ -144,15 +146,15 @@ export function Timeline({entries}: TimelineProps) {
                     </div>
                   )}
 
-                  <div className="mt-5 pt-4 border-t border-[#514064]/15 flex flex-wrap items-center justify-between gap-3">
+                  <div className="mt-5 pt-4 border-t border-[#514064]/20 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-3">
                       <a
                         href={rp.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] border border-[#514064]/35 bg-[#FAF7F2]/80 text-xs font-medium uppercase tracking-[0.1em] text-[#514064] hover:bg-[#514064] hover:text-white transition-colors"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#514064] bg-[#FAF7F2] text-[15px] font-medium text-[#352744] hover:bg-[#514064] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#352744]"
                       >
-                        <Github className="w-3.5 h-3.5" />
+                        <Github className="w-4 h-4" />
                         <span>GitHub Repository</span>
                       </a>
 
@@ -161,9 +163,9 @@ export function Timeline({entries}: TimelineProps) {
                           href={rp.demoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] bg-[#735BA3] text-white text-xs font-medium uppercase tracking-[0.1em] hover:bg-[#514064] transition-colors"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-[#5E478C] text-white text-[15px] font-medium hover:bg-[#514064] transition-colors focus-visible:outline-2 focus-visible:outline-[#352744]"
                         >
-                          <ExternalLink className="w-3.5 h-3.5" />
+                          <ExternalLink className="w-4 h-4" />
                           <span>Live Demo</span>
                         </a>
                       )}
@@ -173,22 +175,22 @@ export function Timeline({entries}: TimelineProps) {
                       type="button"
                       aria-expanded={isProjectExpanded}
                       onClick={() => toggleProject(entry.id)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#735BA3] hover:text-[#514064] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#5E478C] hover:text-[#352744] transition-colors cursor-pointer px-2 py-1 focus-visible:outline-2 focus-visible:outline-[#514064]"
                     >
                       <span>
                         {isProjectExpanded ? 'Hide Project' : 'View Project'}
                       </span>
                       {isProjectExpanded ? (
-                        <ChevronUp className="w-3.5 h-3.5" />
+                        <ChevronUp className="w-4 h-4" />
                       ) : (
-                        <ChevronDown className="w-3.5 h-3.5" />
+                        <ChevronDown className="w-4 h-4" />
                       )}
                     </button>
                   </div>
                 </div>
               )}
 
-              <p className="mt-5 pt-3.5 border-t border-[#514064]/15 text-sm font-medium tracking-wide text-[#514064]">
+              <p className="mt-5 pt-3.5 border-t border-[#514064]/20 text-[14px] font-medium tracking-wide text-[#514064]">
                 {entry.technologies.join(' · ')}
               </p>
             </motion.article>

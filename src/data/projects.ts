@@ -15,6 +15,7 @@ export interface ProjectEntry {
   accuracyNote?: string;
   documentedFeatures?: string[];
   stack: string[];
+  classificationLabel?: string;
   diagramType:
     | 'bottleneck'
     | 'drought'
@@ -24,7 +25,8 @@ export interface ProjectEntry {
     | 'hanoi'
     | 'exchange'
     | 'cubesat'
-    | 'iot';
+    | 'iot'
+    | 'repair';
   githubUrl?: string;
   githubLabel?: string;
   demoUrl?: string;
@@ -273,5 +275,31 @@ export const PROJECTS: ProjectEntry[] = [
     diagramType: 'cubesat',
     githubUrl: 'https://github.com/being4440',
     githubLabel: 'GitHub Profile',
+  },
+  {
+    id: 'society-repair-management',
+    index: 'Plate 10',
+    title: 'Society Repair Management System',
+    subtitle: 'Residential Maintenance & Administrative Workflow Application',
+    category: 'PERSONAL PROJECT · SOFTWARE DEVELOPMENT & DATABASE MANAGEMENT',
+    classificationLabel: 'Independent Personal Project',
+    description:
+      'An independent personal learning project developed to explore how software can simplify residential society maintenance operations. The application provides a structured way to manage repair requests and organise administrative workflows.',
+    fullDescription:
+      'Desktop database management application structured around separate resident and administrator workflows, backed by a MySQL relational schema to handle registration, authentication, maintenance logging, personnel allocation, and request status tracking.',
+    problemAddressed:
+      'Coordinating resident repair submissions, personnel availability, and administrative status updates systematically through a unified relational database application.',
+    contribution:
+      'Developed the Python and Tkinter desktop interface alongside the MySQL relational schema, role-separated modules, and SHA-256 password authentication.',
+    documentedFeatures: [
+      'Resident and administrator modules',
+      'Repair-personnel assignment and availability tracking',
+      'Request-status management across maintenance workflows',
+      'Password authentication with SHA-256 hashing',
+    ],
+    stack: ['Python', 'Tkinter', 'MySQL', 'SHA-256 Password Hashing'],
+    diagramType: 'repair',
+    githubUrl: 'https://github.com/being4440/Society_Repair_Management_System',
+    githubLabel: 'GitHub',
   },
 ];
