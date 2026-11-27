@@ -26,7 +26,8 @@ export interface ProjectEntry {
     | 'exchange'
     | 'cubesat'
     | 'iot'
-    | 'repair';
+    | 'repair'
+    | 'aura';
   githubUrl?: string;
   githubLabel?: string;
   demoUrl?: string;
@@ -40,7 +41,7 @@ export const PROJECTS: ProjectEntry[] = [
     index: 'Plate 01',
     title: 'Chikitsa Pravah',
     subtitle: 'Predictive Hospital Flow & Bottleneck Intelligence',
-    developed: '2026 · SYRUS Hackathon, Team Intruders',
+    developed: '2026 · Team Intruders',
     category: 'Applied AI / ML · Healthcare Operations',
     featured: true,
     description:
@@ -106,8 +107,46 @@ export const PROJECTS: ProjectEntry[] = [
       'https://drive.google.com/file/d/1mD7OcFXznwgcqhHbgleags09Acj5H7CC/view?usp=drivesdk',
   },
   {
-    id: 'drought-analysis',
+    id: 'aura-ecommerce',
     index: 'Plate 03',
+    title: 'AURA — Full-Stack E-Commerce Platform',
+    subtitle: 'Customer Storefront & Administrative Operations System',
+    developed: 'Developed during HPCL Project Traineeship (Jun–Jul 2026)',
+    category: 'Full-Stack Development / E-Commerce · HPCL Internship Project',
+    featured: true,
+    description:
+      'A full-stack MERN e-commerce platform developed during the Information Systems traineeship at Hindustan Petroleum Corporation Limited (HPCL), uniting a customer shopping experience with an administrative management portal.',
+    fullDescription:
+      'Built with a React and Redux Toolkit customer storefront paired with an Express/Node.js REST backend and MongoDB persistence, supporting authentication, catalogue browsing, cart and wishlist workflows, Stripe and Cash on Delivery checkout, Cloudinary media handling, and administrative inventory/order tracking.',
+    problemAddressed:
+      'Coordinating customer ordering workflows, catalogue updates, payment options, and administrative inventory visibility inside one cohesive web application.',
+    contribution:
+      'Architected and implemented the full-stack customer and admin modules across React.js, Redux Toolkit, Express.js, Node.js, and MongoDB.',
+    documentedFeatures: [
+      'Authentication and role-aware user management with CRUD operations',
+      'Product catalogue, reviews, shopping cart, and wishlist workflows',
+      'Checkout supporting Stripe integration and Cash on Delivery',
+      'Admin dashboard for product administration, inventory, and order tracking',
+    ],
+    stack: [
+      'React.js',
+      'Redux Toolkit',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Tailwind CSS',
+      'Framer Motion',
+      'Stripe',
+      'Cloudinary',
+    ],
+    diagramType: 'aura',
+    githubUrl: 'https://github.com/being4440/Aura-E-COMMERCE',
+    githubLabel: 'GitHub',
+    demoUrl: 'https://aura-e-commerce-vt3c.onrender.com/',
+  },
+  {
+    id: 'drought-analysis',
+    index: 'Plate 04',
     title: 'Drought Analysis and Classification',
     subtitle: 'Weighted Rainfall Index & IMD Severity Classifier',
     category: 'Data Science / Environmental Analytics',
@@ -132,7 +171,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'travway-360',
-    index: 'Plate 04',
+    index: 'Plate 05',
     title: 'TravWay 360',
     subtitle: 'Interactive 360° Destination Exploration Prototype',
     category: 'Travel Technology / Interactive Web Development / 3D Experiences',
@@ -159,7 +198,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'eternal-kaleidoscope',
-    index: 'Plate 05',
+    index: 'Plate 06',
     title: 'Eternal Kaleidoscope',
     subtitle: '12-Panel Interactive 3D Visual Experience',
     category: 'Creative Coding / Interactive 3D Web Development',
@@ -186,7 +225,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'prism-of-memories',
-    index: 'Plate 06',
+    index: 'Plate 07',
     title: 'Prism of Memories',
     subtitle: 'Cinematic 3D Prism, Shatter & Particle Finale',
     category: 'Creative Development / 3D Animation / Interactive Experiences',
@@ -213,7 +252,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'tower-of-hanoi-wasm',
-    index: 'Plate 07',
+    index: 'Plate 08',
     title: 'Tower of Hanoi: C and WebAssembly',
     subtitle: 'Recursive Algorithm & Interactive Browser Execution',
     category: 'Algorithms / Systems Programming / WebAssembly',
@@ -239,7 +278,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'smartbin-iot',
-    index: 'Plate 08',
+    index: 'Plate 09',
     title: 'SmartBin',
     subtitle:
       'IoT-Based Smart Community Dustbin Monitoring & Route Optimization System',
@@ -253,13 +292,18 @@ export const PROJECTS: ProjectEntry[] = [
       'Unmonitored community waste bins frequently overflow ahead of scheduled municipal rounds, creating local sanitation bottlenecks and inefficient collection routes.',
     contribution:
       'Co-developed the IoT smart dustbin monitoring concept and municipal waste-collection route optimization workflow tailored to community needs.',
-    stack: ['IoT Systems', 'Dustbin Fill-Level Monitoring', 'Route Optimization', 'Civic Sustainability'],
+    stack: [
+      'IoT Systems',
+      'Dustbin Fill-Level Monitoring',
+      'Route Optimization',
+      'Civic Sustainability',
+    ],
     diagramType: 'iot',
     privateStatusLabel: 'Private Repository · Not Publicly Deployed',
   },
   {
     id: 'cosmiq-orbitra',
-    index: 'Plate 09',
+    index: 'Plate 10',
     title: 'CosmIQ / Orbitra',
     subtitle: 'CubeSat Constellation Learning Application',
     category: 'Space Technology · Interactive Learning',
@@ -278,7 +322,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'society-repair-management',
-    index: 'Plate 10',
+    index: 'Plate 11',
     title: 'Society Repair Management System',
     subtitle: 'Residential Maintenance & Administrative Workflow Application',
     category: 'PERSONAL PROJECT · SOFTWARE DEVELOPMENT & DATABASE MANAGEMENT',

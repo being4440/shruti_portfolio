@@ -184,6 +184,17 @@ export function HomeSection({onNavigate}: HomeSectionProps) {
                     ({PROFILE.academic.cgpaNote})
                   </span>
                 </p>
+                <ul className="mt-3 space-y-1.5 text-[clamp(0.95rem,1.05vw,1.0625rem)] text-[#514064]">
+                  {PROFILE.academic.schooling.map((line) => (
+                    <li key={line} className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2.5 w-2 h-[1px] bg-[#5E478C] shrink-0"
+                      />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="pt-5 border-t border-[#514064]/20">

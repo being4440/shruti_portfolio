@@ -214,6 +214,49 @@ function ProjectVisualPlate({project}: {project: ProjectEntry}) {
             </text>
           </svg>
         )}
+
+        {project.diagramType === 'aura' && (
+          <svg viewBox="0 0 300 130" className="w-full max-w-[280px] h-auto" aria-hidden="true">
+            <rect x="20" y="26" width="84" height="58" rx="3" fill="#FAF7F2" stroke="#514064" strokeWidth="1.1" />
+            <text x="62" y="46" textAnchor="middle" fill="#352744" fontSize="9.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
+              Storefront
+            </text>
+            <text x="62" y="61" textAnchor="middle" fill="#514064" fontSize="8" fontFamily="DM Sans, sans-serif">
+              Catalogue · Cart
+            </text>
+            <text x="62" y="74" textAnchor="middle" fill="#5E478C" fontSize="8" fontFamily="DM Sans, sans-serif">
+              Stripe · COD
+            </text>
+
+            <rect x="120" y="26" width="60" height="58" rx="3" fill="#EDF1EC" stroke="#334E41" strokeWidth="1.1" />
+            <text x="150" y="48" textAnchor="middle" fill="#334E41" fontSize="9" fontWeight="600" fontFamily="DM Sans, sans-serif">
+              REST API
+            </text>
+            <text x="150" y="62" textAnchor="middle" fill="#352744" fontSize="8" fontFamily="DM Sans, sans-serif">
+              Express
+            </text>
+            <text x="150" y="74" textAnchor="middle" fill="#514064" fontSize="8" fontFamily="DM Sans, sans-serif">
+              MongoDB
+            </text>
+
+            <rect x="196" y="26" width="84" height="58" rx="3" fill="#F0E9F8" stroke="#514064" strokeWidth="1.1" />
+            <text x="238" y="46" textAnchor="middle" fill="#352744" fontSize="9.5" fontWeight="600" fontFamily="DM Sans, sans-serif">
+              Admin Panel
+            </text>
+            <text x="238" y="61" textAnchor="middle" fill="#514064" fontSize="8" fontFamily="DM Sans, sans-serif">
+              Inventory · CRUD
+            </text>
+            <text x="238" y="74" textAnchor="middle" fill="#8F4A3C" fontSize="8" fontFamily="DM Sans, sans-serif">
+              Order Tracking
+            </text>
+
+            <line x1="104" y1="55" x2="120" y2="55" stroke="#5E478C" strokeWidth="1.2" />
+            <line x1="180" y1="55" x2="196" y2="55" stroke="#334E41" strokeWidth="1.2" />
+            <text x="150" y="112" textAnchor="middle" fill="#514064" fontSize="9" fontFamily="DM Sans, sans-serif">
+              MERN Stack · Redux Toolkit · Cloudinary
+            </text>
+          </svg>
+        )}
       </div>
 
       <div className="flex items-center justify-between gap-3 text-[13px] text-[#514064]">

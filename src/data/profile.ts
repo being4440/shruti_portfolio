@@ -71,7 +71,7 @@ export const PROFILE: ProfileConfig = {
     college:
       "Vivekanand Education Society's Institute of Technology (VESIT), Mumbai",
     cgpa: '9.43',
-    cgpaNote: 'through Semester 4 (2024–2028)',
+    cgpaNote: 'through Semester IV (2024–2028)',
     schooling: [
       'Class XII (CBSE) · D.A.V. Public School, Nerul · 92.2% (2024)',
       'Class X (CBSE) · D.A.V. Public School, Nerul · 96.6% (2022)',

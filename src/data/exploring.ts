@@ -13,7 +13,7 @@ export const EXPLORING_ENTRIES: ExploringEntry[] = [
     id: 'pytorch-ml',
     topic: 'AI / ML & PyTorch',
     date: 'Ongoing · 2026',
-    note: 'Deepening hands-on fluency in PyTorch—moving from tabular gradient-boosted models like XGBoost toward neural architectures, training loops, and representation learning.',
+    note: 'Deepening hands-on fluency in PyTorch—moving from tabular gradient-boosted workflows toward neural architectures, training loops, and representation learning.',
     linkLabel: 'GitHub Experiments',
     linkUrl: 'https://github.com/being4440',
   },
@@ -25,9 +25,9 @@ export const EXPLORING_ENTRIES: ExploringEntry[] = [
   },
   {
     id: 'space-tech',
-    topic: 'Space Technology & Small-Satellite Systems',
+    topic: 'Small-Satellite Systems & Orbital Mechanics',
     date: 'Continuing Study',
-    note: 'Building on the Agnirva Space Internship Program—studying CubeSat constellations, orbital mechanics, and educational visualizations like CosmIQ / Orbitra.',
+    note: 'Continuing independent study in satellite subsystems, orbital geometry, and constellation visibility modeling.',
   },
   {
     id: 'creative-code',

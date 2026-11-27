@@ -4,6 +4,7 @@ import {NAV_SECTIONS, SectionId} from './data/profile';
 import {ChessNavigation} from './components/ChessNavigation';
 import {HomeSection} from './sections/HomeSection';
 import {AboutSection} from './sections/AboutSection';
+import {MakingOfMeSection} from './sections/MakingOfMeSection';
 import {ExperienceSection} from './sections/ExperienceSection';
 import {ProjectsSection} from './sections/ProjectsSection';
 import {AchievementsSection} from './sections/AchievementsSection';
@@ -88,6 +89,7 @@ export default function App() {
         <main className="relative z-10 md:pl-[68px] lg:pl-[78px]">
           <HomeSection onNavigate={handleSelectSection} />
           <AboutSection />
+          <MakingOfMeSection />
           <ExperienceSection />
           <ProjectsSection />
           <AchievementsSection />
