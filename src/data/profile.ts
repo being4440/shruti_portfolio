@@ -4,7 +4,7 @@ export type SectionId =
   | 'experience'
   | 'projects'
   | 'achievements'
-  | 'beyond'
+  | 'leadership'
   | 'exploring'
   | 'contact';
 
@@ -20,7 +20,7 @@ export const NAV_SECTIONS: NavSection[] = [
   {id: 'experience', label: 'Work Experience', numeral: '03'},
   {id: 'projects', label: 'Projects', numeral: '04'},
   {id: 'achievements', label: 'Achievements', numeral: '05'},
-  {id: 'beyond', label: 'Beyond Code', numeral: '06'},
+  {id: 'leadership', label: 'Leadership & Community', numeral: '06'},
   {id: 'exploring', label: 'Currently Exploring', numeral: '07'},
   {id: 'contact', label: 'Contact', numeral: '08'},
 ];
@@ -135,9 +135,15 @@ export const ABOUT_CONTENT = {
   kicker: '02 · About Me',
   title: 'A Mind That Likes to Explore.',
   annotation: 'notes on curiosity & craft',
-  lead: 'Before a line of code is written or a problem is modeled, there is usually a quiet question sitting on paper. I am drawn to the intersections where different disciplines speak to one another—where predictive modeling meets human operations, where a folded paper crease illuminates satellite deployment, and where a chess endgame mirrors patient system design.',
-  narrative:
-    'Whether I am training an XGBoost classifier on hospital queues, learning orbital geometry, folding modular polyhedra, or sketching in a notebook, I treat technical engineering and creative practice as extensions of the same curiosity. I prefer building from first principles, observing closely, and letting genuine wonder guide what I learn next.',
+  openingQuote: '“Curiosity rarely stays in one place.”',
+  paragraphs: [
+    'Some days, it looks like a problem on a screen. Other days, it is a chessboard, a sheet of paper, or a question about how something works.',
+    "I like noticing connections between things that don't seem related at first — a chess move and a design decision, a paper fold and a satellite, a mathematical idea and a real-world problem.",
+    "I don't think everything has to lead somewhere straight away. Sometimes, the most interesting things begin with simply wanting to understand.",
+    "And that's probably what keeps me learning, building, and trying things I haven't tried before.",
+  ],
+  closingQuote:
+    '“I like the space between what I know and what I haven\'t figured out yet.”',
   principles: [
     {
       number: '01.',

@@ -7,7 +7,7 @@ import {AboutSection} from './sections/AboutSection';
 import {ExperienceSection} from './sections/ExperienceSection';
 import {ProjectsSection} from './sections/ProjectsSection';
 import {AchievementsSection} from './sections/AchievementsSection';
-import {BeyondCodeSection} from './sections/BeyondCodeSection';
+import {LeadershipSection} from './sections/LeadershipSection';
 import {ExploringSection} from './sections/ExploringSection';
 import {ContactSection} from './sections/ContactSection';
 
@@ -91,7 +91,7 @@ export default function App() {
           <ExperienceSection />
           <ProjectsSection />
           <AchievementsSection />
-          <BeyondCodeSection />
+          <LeadershipSection />
           <ExploringSection />
           <ContactSection />
         </main>

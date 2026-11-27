@@ -34,42 +34,28 @@ export function AboutSection() {
               aria-hidden="true"
               className="hidden sm:block absolute inset-0 translate-x-2.5 translate-y-2.5 stationery-card card-mauve elevation-1"
             />
-            <div className="relative stationery-card card-ivory elevation-2 p-7 sm:p-10 space-y-6">
-              <p className="editorial-dropcap text-base sm:text-[17.5px] leading-[1.85] text-[#1E1D24]">
-                {ABOUT_CONTENT.lead}
-              </p>
-              <div className="h-[1px] w-full bg-[#514064]/15" />
-              <p className="text-base sm:text-[17.5px] leading-[1.85] text-[#4A4752]">
-                {ABOUT_CONTENT.narrative}
+            <div className="relative stationery-card card-ivory elevation-2 p-7 sm:p-10 space-y-5">
+              <p className="font-serif italic text-2xl sm:text-[1.75rem] leading-snug text-[#514064]">
+                {ABOUT_CONTENT.openingQuote}
               </p>
 
-              {/* Subtle fold & star line annotation */}
-              <div className="pt-2 flex items-center gap-4">
-                <svg
-                  viewBox="0 0 160 36"
-                  className="w-36 h-9 text-[#514064]"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M4 24 Q52 6 100 20 T154 12"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    strokeDasharray="3 4"
-                  />
-                  <polygon
-                    points="120,10 134,18 120,26 106,18"
-                    fill="#F0E9F8"
-                    stroke="#514064"
-                    strokeWidth="1"
-                  />
-                </svg>
-                <span
-                  style={{fontFamily: 'var(--font-note)'}}
-                  className="text-xl text-[#735BA3]"
-                >
-                  curiosity leads the method
-                </span>
+              <div className="h-[1px] w-full bg-[#514064]/15" />
+
+              <div className="space-y-4">
+                {ABOUT_CONTENT.paragraphs.map((para) => (
+                  <p
+                    key={para}
+                    className="text-base sm:text-[17px] leading-[1.82] text-[#4A4752]"
+                  >
+                    {para}
+                  </p>
+                ))}
+              </div>
+
+              <div className="pt-2 border-t border-[#514064]/15">
+                <p className="font-serif italic text-xl sm:text-[1.45rem] leading-relaxed text-[#735BA3]">
+                  {ABOUT_CONTENT.closingQuote}
+                </p>
               </div>
             </div>
           </motion.div>
