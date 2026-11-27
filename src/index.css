@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-note: "Caveat", cursive;
+
+  /* Luxury Paper & Lavender Reverie System */
+  --color-lavender-base: #E9DFF5;
+  --color-lavender-highlight: #F5F0FA;
+  --color-lavender-mid: #D6C8E8;
+  --color-lavender-recess: #B8A6D0;
+  --color-lavender-shadow: #A995B8;
+
+  --color-card-ivory: #F5F0E9;
+  --color-card-lavender: #F0E9F8;
+  --color-card-blush: #F6EAF0;
+  --color-card-mauve: #D8D0E8;
+  --color-card-plum: #514064;
+
+  --color-ink-primary: #1E1D24;
+  --color-ink-secondary: #4A4752;
+  --color-ink-muted: #6E6A75;
+
+  --color-lavender-accent: #735BA3;
+  --color-sage-ink: #3D5A4C;
+  --color-terracotta: #B86B5B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF7F2;
+    color: #1E1D24;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #FAF7F2;
+    color: #1E1D24;
+    font-size: 1rem;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #D6C8E8;
+    color: #1E1D24;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Global subtle fine paper grain */
+.paper-grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='finePaperFibres'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.42  0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23finePaperFibres)'/%3E%3C/svg%3E");
+}
+
+/* =====================================================
+   COHERENT UPPER-LEFT STUDIO LIGHTING & 3-LEVEL SHADOWS
+   ===================================================== */
+
+/* Level 1 — Soft Surface Shadow (ordinary cards, note slips) */
+.elevation-1 {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 1px 0 0 rgba(255, 255, 255, 0.45),
+    0 2px 6px rgba(53, 39, 68, 0.045),
+    0 8px 18px rgba(53, 39, 68, 0.065);
+}
+
+/* Level 2 — Floating Card Shadow (project spreads, experience documents, hero layers) */
+.elevation-2 {
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 1px 0 0 rgba(255, 255, 255, 0.5),
+    0 4px 10px rgba(53, 39, 68, 0.055),
+    0 12px 28px rgba(53, 39, 68, 0.095),
+    0 24px 48px rgba(53, 39, 68, 0.045);
+}
+
+/* Level 3 — Feature Element Shadow (Grand Butterfly, hero centerpiece) */
+.elevation-3 {
+  filter:
+    drop-shadow(0 10px 12px rgba(53, 39, 68, 0.11))
+    drop-shadow(0 24px 28px rgba(53, 39, 68, 0.09));
+}
+
+/* Subtle Paper Card Texture + Tactile Desk-Lift Hover */
+.stationery-card {
+  border-radius: 6px;
+  position: relative;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, transparent 45%, rgba(53, 39, 68, 0.025) 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cardGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.33  0 0 0 0 0.25  0 0 0 0 0.42  0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cardGrain)'/%3E%3C/svg%3E");
+  transition:
+    transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 350ms ease,
+    border-color 350ms ease;
+}
+
+@media (hover: hover) {
+  .stationery-card-lift:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.92);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 1px 0 0 rgba(255, 255, 255, 0.65),
+      0 8px 16px rgba(53, 39, 68, 0.065),
+      0 20px 38px rgba(53, 39, 68, 0.12),
+      0 30px 56px rgba(53, 39, 68, 0.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stationery-card-lift:hover {
+    transform: none;
+  }
+}
+
+/* Restrained Card Colour Variations */
+.card-ivory {
+  background-color: #F5F0E9;
+  color: #1E1D24;
+}
+
+.card-lavender {
+  background-color: #F0E9F8;
+  color: #1E1D24;
+}
+
+.card-blush {
+  background-color: #F6EAF0;
+  color: #1E1D24;
+}
+
+.card-mauve {
+  background-color: #D8D0E8;
+  color: #1E1D24;
+}
+
+.card-plum {
+  background-color: #514064;
+  color: #FAF7F2;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 6px 14px rgba(53, 39, 68, 0.14),
+    0 18px 34px rgba(53, 39, 68, 0.16);
+}
+
+/* Section Paper Spreads */
+.spread-cream {
+  background-color: #FAF7F2;
+}
+
+.spread-parchment {
+  background-color: #F2ECE1;
+}
+
+.spread-sage {
+  background-color: #EDF1EC;
+}
+
+.spread-rose {
+  background-color: #F6ECE9;
+}
+
+.spread-linen {
+  background-color: #EAE3D5;
+}
+
+/* Single Editorial Oval Portrait Mount */
+.profile-portrait {
+  width: 256px;
+  height: 336px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  background-color: #F5F0E9;
+  border: 4px solid #FFFDF9;
+  box-shadow:
+    -2px -2px 6px rgba(255, 255, 255, 0.55),
+    0 2px 5px rgba(53, 39, 68, 0.06),
+    4px 10px 20px rgba(53, 39, 68, 0.11),
+    10px 22px 42px rgba(53, 39, 68, 0.13);
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease;
+}
+
+@media (min-width: 640px) {
+  .profile-portrait {
+    width: 272px;
+    height: 356px;
+  }
+}
+
+.profile-portrait img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+@media (hover: hover) {
+  .profile-portrait:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      -2px -2px 8px rgba(255, 255, 255, 0.65),
+      0 4px 8px rgba(53, 39, 68, 0.08),
+      6px 14px 26px rgba(53, 39, 68, 0.14),
+      12px 26px 48px rgba(53, 39, 68, 0.16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-portrait {
+    transition: none;
+  }
+
+  .profile-portrait:hover {
+    transform: none;
+  }
+}
+
+/* Editorial drop cap */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.6rem;
+  font-weight: 500;
+  line-height: 0.86;
+  float: left;
+  padding-right: 0.7rem;
+  padding-top: 0.25rem;
+  color: #1E1D24;
+}
