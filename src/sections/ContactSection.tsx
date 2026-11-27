@@ -59,9 +59,9 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Right Three Minimal Contact Links */}
+            {/* Right Minimal Translucent Lavender Glass Contact Panel */}
             <div className="lg:col-span-5">
-              <div className="stationery-card card-lavender elevation-1 p-6 sm:p-8 space-y-5">
+              <div className="glass-lavender p-6 sm:p-8 space-y-5">
                 <p className="text-[13px] uppercase tracking-[0.16em] text-[#514064] font-semibold">
                   Direct Channels
                 </p>
@@ -79,7 +79,7 @@ export function ContactSection() {
                       type="button"
                       onClick={handleCopyEmail}
                       aria-label="Copy email address"
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[4px] border border-[#514064]/35 bg-[#FAF7F2] text-[13.5px] font-medium text-[#514064] hover:text-[#352744] hover:border-[#352744] transition-colors cursor-pointer"
+                      className="glass-pill inline-flex items-center gap-1.5 px-3 py-2 rounded-[4px] text-[13.5px] font-medium text-[#514064] hover:text-[#352744] cursor-pointer"
                     >
                       {copied ? (
                         <>
@@ -102,7 +102,7 @@ export function ContactSection() {
                       href={PROFILE.links.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center px-5 py-2.5 rounded-[4px] border border-[#514064] bg-[#FAF7F2] text-[15px] font-medium text-[#352744] hover:bg-[#514064] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#352744]"
+                      className="glass-pill inline-flex items-center justify-center px-5 py-2.5 rounded-[4px] text-[15px] font-medium text-[#352744] hover:bg-[#514064] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#352744]"
                     >
                       LinkedIn
                     </a>
@@ -111,7 +111,7 @@ export function ContactSection() {
                       href={PROFILE.links.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center px-5 py-2.5 rounded-[4px] border border-[#514064] bg-[#FAF7F2] text-[15px] font-medium text-[#352744] hover:bg-[#514064] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#352744]"
+                      className="glass-pill inline-flex items-center justify-center px-5 py-2.5 rounded-[4px] text-[15px] font-medium text-[#352744] hover:bg-[#514064] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#352744]"
                     >
                       GitHub
                     </a>

@@ -11,12 +11,10 @@ export interface WorkExperienceEntry {
   organisation: string;
   location: string;
   duration: string;
-  statusBadge?: 'Ongoing' | 'Completed';
-  description: string;
-  responsibilitiesHeading: string;
+  statusBadge: 'Ongoing' | 'Completed';
+  sealCode: string;
   responsibilities: string[];
   technologies: string[];
-  projectReferenceNote?: string;
   projectReferenceLinks?: WorkProjectLink;
 }
 
@@ -25,32 +23,16 @@ export const WORK_EXPERIENCE: WorkExperienceEntry[] = [
     id: 'mytravway-intern',
     role: 'Web Developer Intern',
     organisation: 'MyTravWay',
-    location: 'Remote (with occasional in-person meetings)',
-    duration: 'Started 20 November 2026 · Initial 3-month period',
+    location: 'Remote',
+    duration: 'Nov 2026 – Present · 3-month term',
     statusBadge: 'Ongoing',
-    description:
-      'Ongoing internship focused on developing and refining pages, flows, SEO metadata, and admin-managed content for the MyTravWay travel website.',
-    responsibilitiesHeading: 'Offer Letter Responsibilities',
+    sealCode: 'MTW · 26',
     responsibilities: [
-      'Building and improving website pages and features using React and Vite.',
-      'Working on trip pages, the booking flow, and the About page.',
-      'Keeping the website mobile-friendly and accessible.',
-      'Fixing bugs and improving the user experience.',
-      'Working on SEO titles, meta descriptions, headings, structured data, and sitemap.',
-      'Improving the Google Search Console presence.',
-      'Adding and editing trips, photos, and content through the admin panel.',
-      'Coordinating with the founder and project manager.',
-      'Testing changes before deployment and documenting updates.',
+      'Building and refining trip pages, booking flows, and responsive React interfaces.',
+      'Optimising SEO metadata, structured data, sitemap, and Search Console presence.',
+      'Managing trip listings, media, and content updates via the admin panel.',
     ],
-    technologies: [
-      'React',
-      'Vite',
-      'SEO & Structured Data',
-      'Sitemap & Search Console',
-      'Admin Panel Content',
-    ],
-    projectReferenceNote:
-      'Companion prototype: TravWay 360 — detailed in the Projects section below.',
+    technologies: ['React', 'Vite', 'SEO & Structured Data', 'Admin Panel'],
   },
   {
     id: 'hpcl-trainee',
@@ -58,27 +40,14 @@ export const WORK_EXPERIENCE: WorkExperienceEntry[] = [
     department: 'Information Systems Department',
     organisation: 'Hindustan Petroleum Corporation Limited (HPCL)',
     location: 'Mumbai',
-    duration: '1 June 2026 – 30 July 2026',
+    duration: 'Jun 2026 – Jul 2026',
     statusBadge: 'Completed',
-    description:
-      'Completed a project trainee engagement in HPCL’s Information Systems Department, delivering AURA (a full-stack e-commerce platform detailed in Featured Projects).',
-    responsibilitiesHeading: 'Certificate-Verified Project Scope',
+    sealCode: 'HPCL · 26',
     responsibilities: [
-      'User management with CRUD operations.',
-      'Admin dashboard.',
-      'Product catalogue.',
-      'Shopping cart.',
-      'Inventory management.',
-      'Order management and tracking.',
+      'Delivered the AURA e-commerce web application during the IS Department traineeship.',
+      'Implemented role-based user CRUD, REST APIs, inventory, and order tracking.',
     ],
-    technologies: [
-      'Node.js (Backend)',
-      'MongoDB (Database)',
-      'Express.js (REST APIs)',
-      'React.js (Frontend)',
-    ],
-    projectReferenceNote:
-      'Primary internship deliverable: AURA — Full-Stack E-Commerce Platform (detailed in Featured Projects).',
+    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
     projectReferenceLinks: {
       label: 'AURA',
       githubUrl: 'https://github.com/being4440/Aura-E-COMMERCE',

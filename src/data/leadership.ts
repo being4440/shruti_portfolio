@@ -1,83 +1,53 @@
-export interface CommunityItem {
-  title: string;
-  organisation: string;
-  meta?: string;
-  detail: string;
-}
-
-export interface LeadershipBlock {
+export interface LeadershipEntry {
   id: string;
   numeral: string;
-  heading: string;
-  summary: string;
+  title: string;
+  context: string;
+  detail: string;
   surface: 'card-ivory' | 'card-lavender' | 'card-blush';
-  items: CommunityItem[];
 }
 
 export const LEADERSHIP_INTRO = {
   kicker: '06 · Leadership & Community',
   title: 'Leadership & Community',
-  annotation: 'collaboration, initiative & campus contribution',
-  subtitle:
-    'Experiences beyond individual work — contributing, collaborating and taking initiative.',
-  openingStatement:
-    'Working across student technical councils, event organisation teams, and civic initiatives has shaped how I coordinate with peers, take responsibility under timelines, and collaborate across disciplines.',
+  annotation: 'collaboration & campus initiative',
 };
 
-export const LEADERSHIP_BLOCKS: LeadershipBlock[] = [
+export const LEADERSHIP_ENTRIES: LeadershipEntry[] = [
   {
-    id: 'technical-community',
+    id: 'questit-council',
     numeral: '01',
-    heading: 'Technical Community Engagement',
-    summary:
-      'Contributing to departmental student initiatives, event coordination, and peer-driven technical activity at VESIT.',
+    title: 'QuestIT — VESIT IT Department Council',
+    context: 'Departmental Student Council',
+    detail:
+      'Supporting student-led technical initiatives and departmental activities within VESIT’s IT council.',
     surface: 'card-ivory',
-    items: [
-      {
-        title: 'QuestIT — VESIT IT Department Council',
-        organisation: 'Vivekanand Education Society’s Institute of Technology',
-        meta: 'Departmental Student Council',
-        detail:
-          'Participating in technical community initiatives and departmental student activities coordinated under QuestIT.',
-      },
-      {
-        title: 'Genesis Hackathon — Event Organisation & Coordination',
-        organisation: 'VESIT Technical Community',
-        meta: 'Organising & Coordination',
-        detail:
-          'Involved in planning, coordinating, and supporting event logistics for the Genesis Hackathon.',
-      },
-      {
-        title: 'Collaborative Technical Initiatives',
-        organisation: 'Student Technical Communities',
-        meta: 'Peer Collaboration',
-        detail:
-          'Contributing to peer technical sessions, team-based sprints, and student engineering activities alongside fellow undergraduates.',
-      },
-    ],
   },
   {
-    id: 'teamwork-civic-coordination',
+    id: 'genesis-hackathon',
     numeral: '02',
-    heading: 'Teamwork & Civic Coordination',
-    summary:
-      'Coordinating across technical, artistic, and civic roles during multidisciplinary team builds and institutional outreach.',
+    title: 'Genesis Hackathon — Event Organisation',
+    context: 'VESIT Technical Community',
+    detail:
+      'Coordinating planning, logistics, and participant operations for the campus hackathon.',
     surface: 'card-lavender',
-    items: [
-      {
-        title: 'Multidisciplinary Sprint Collaboration',
-        organisation: 'Interdisciplinary Student Teams',
-        meta: 'Cross-Functional Teamwork',
-        detail:
-          'Collaborating across backend engineering, data modelling, and interface design roles to scope and present cohesive solutions under tight event schedules.',
-      },
-      {
-        title: 'Community Engagement Field Coordination',
-        organisation: 'VESIT Semester IV Community Engagement Programme',
-        meta: 'Civic Outreach',
-        detail:
-          'Engaged with municipal solid-waste management stakeholders to gather field requirements for community-level smart waste monitoring.',
-      },
-    ],
+  },
+  {
+    id: 'bmc-solid-waste',
+    numeral: '03',
+    title: 'Community Engagement — BMC Solid Waste Management Initiative',
+    context: 'Project Swechchha · VESIT',
+    detail:
+      'Engaging with municipal solid-waste stakeholders to gather field insights for community waste monitoring.',
+    surface: 'card-blush',
+  },
+  {
+    id: 'multidisciplinary-collab',
+    numeral: '04',
+    title: 'Multidisciplinary Team Collaboration',
+    context: 'Hackathons & Engineering Sprints',
+    detail:
+      'Working across backend, data modelling, and UI roles to ship cohesive prototypes under tight timelines.',
+    surface: 'card-ivory',
   },
 ];

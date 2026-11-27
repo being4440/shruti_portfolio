@@ -3,7 +3,7 @@ import {ABOUT_CONTENT, PROFILE} from '../data/profile';
 import {SectionHeading} from '../components/SectionHeading';
 
 export function AboutSection() {
-  const cardSurfaceClasses = ['card-lavender', 'card-blush', 'card-ivory'];
+  const cardSurfaceClasses = ['glass-lavender', 'glass-blush', 'glass-ivory'];
 
   return (
     <section
@@ -21,7 +21,7 @@ export function AboutSection() {
         />
 
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Larger Ivory Paper Panel for Main Readable Biography */}
+          {/* Frosted Glass Quote Panel Layered over Mauve Paper */}
           <motion.div
             initial={{opacity: 0, y: 12}}
             whileInView={{opacity: 1, y: 0}}
@@ -33,7 +33,7 @@ export function AboutSection() {
               aria-hidden="true"
               className="hidden sm:block absolute inset-0 translate-x-2.5 translate-y-2.5 stationery-card card-mauve elevation-1"
             />
-            <div className="relative stationery-card card-ivory elevation-2 p-7 sm:p-10 space-y-5">
+            <div className="relative glass-ivory p-7 sm:p-10 space-y-5">
               <p className="font-serif italic text-[clamp(1.5rem,2vw,1.95rem)] leading-snug text-[#514064]">
                 {ABOUT_CONTENT.openingQuote}
               </p>
@@ -59,7 +59,7 @@ export function AboutSection() {
             </div>
           </motion.div>
 
-          {/* Layered Stationery Note Cards for Three Guiding Headings */}
+          {/* Compact Translucent Principle Cards */}
           <div className="lg:col-span-5 space-y-5">
             {ABOUT_CONTENT.principles.map((p, idx) => (
               <motion.div
@@ -72,9 +72,9 @@ export function AboutSection() {
                   delay: idx * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className={`stationery-card ${
+                className={`${
                   cardSurfaceClasses[idx % cardSurfaceClasses.length]
-                } elevation-1 stationery-card-lift p-6 sm:p-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-baseline`}
+                } glass-hover-lift p-6 sm:p-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-baseline`}
               >
                 <span className="sm:col-span-2 font-serif text-3xl text-[#514064] tabular-nums font-semibold">
                   {p.number}

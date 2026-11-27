@@ -10,15 +10,15 @@ import {
 } from '@react-pdf/renderer';
 import {ABOUT_CONTENT, PROFILE} from '../data/profile';
 import {WORK_EXPERIENCE} from '../data/experience';
+import {SKILL_CATEGORIES} from '../data/skills';
 import {PROJECTS} from '../data/projects';
 import {
-  ACADEMIC_ACHIEVEMENTS,
-  ADDITIONAL_ACHIEVEMENTS,
   CERTIFICATE_ARCHIVE,
-  CERTIFICATIONS_AND_LEARNING,
-  COMPETITIONS_AND_RECOGNITION,
+  EXPANDED_ACHIEVEMENTS_AND_CERTIFICATES,
+  MAJOR_RECOGNITIONS,
+  SELECTED_CERTIFICATIONS,
 } from '../data/achievements';
-import {LEADERSHIP_BLOCKS, LEADERSHIP_INTRO} from '../data/leadership';
+import {LEADERSHIP_ENTRIES, LEADERSHIP_INTRO} from '../data/leadership';
 import {EXPLORING_ENTRIES} from '../data/exploring';
 import {MAKING_OF_ME_CHAPTERS} from '../data/timeline';
 import {PdfOrigamiButterfly} from './PdfOrigamiButterfly';
@@ -97,7 +97,6 @@ const C = {
 };
 
 const s = StyleSheet.create({
-  // Cover Page (A4 Landscape)
   coverPage: {
     backgroundColor: C.lavenderBase,
     fontFamily: 'DMSans',
@@ -219,8 +218,6 @@ const s = StyleSheet.create({
     color: C.darkViolet,
     marginTop: 8,
   },
-
-  // Portrait Content Pages
   page: {
     backgroundColor: C.cream,
     fontFamily: 'DMSans',
@@ -263,8 +260,6 @@ const s = StyleSheet.create({
     fontSize: 8,
     color: C.mutedViolet,
   },
-
-  // Section Headings
   sectionHeader: {
     marginBottom: 12,
     paddingBottom: 7,
@@ -298,58 +293,54 @@ const s = StyleSheet.create({
     marginTop: 3,
     lineHeight: 1.45,
   },
-
-  // Cards & Boxes
   cardIvory: {
     backgroundColor: C.ivory,
     borderWidth: 0.75,
     borderColor: C.border,
     borderRadius: 4,
-    padding: 13,
-    marginBottom: 10,
+    padding: 12,
+    marginBottom: 9,
   },
   cardLavender: {
     backgroundColor: C.lavender,
     borderWidth: 0.75,
     borderColor: C.border,
     borderRadius: 4,
-    padding: 13,
-    marginBottom: 10,
+    padding: 12,
+    marginBottom: 9,
   },
   cardBlush: {
     backgroundColor: C.blush,
     borderWidth: 0.75,
     borderColor: C.border,
     borderRadius: 4,
-    padding: 13,
-    marginBottom: 10,
+    padding: 12,
+    marginBottom: 9,
   },
   cardPlum: {
     backgroundColor: C.darkViolet,
     borderRadius: 4,
-    padding: 14,
-    marginBottom: 10,
+    padding: 13,
+    marginBottom: 9,
   },
-
-  // Typography Helpers
   h3: {
     fontFamily: 'CormorantGaramond',
     fontWeight: 600,
-    fontSize: 15.5,
+    fontSize: 15,
     color: C.plum,
     marginBottom: 2,
   },
   h4: {
     fontFamily: 'CormorantGaramond',
     fontWeight: 600,
-    fontSize: 13.5,
+    fontSize: 13,
     color: C.darkViolet,
     marginBottom: 2,
   },
   italicSub: {
     fontFamily: 'CormorantGaramond',
     fontStyle: 'italic',
-    fontSize: 12,
+    fontSize: 11.5,
     color: C.darkViolet,
     marginBottom: 4,
   },
@@ -361,20 +352,20 @@ const s = StyleSheet.create({
     fontWeight: 700,
   },
   body: {
-    fontSize: 9.5,
-    lineHeight: 1.55,
+    fontSize: 9.3,
+    lineHeight: 1.5,
     color: C.plum,
   },
   bodyMuted: {
-    fontSize: 9,
-    lineHeight: 1.5,
+    fontSize: 8.8,
+    lineHeight: 1.45,
     color: C.darkViolet,
   },
   stackLine: {
-    fontSize: 8.5,
+    fontSize: 8.3,
     fontWeight: 500,
     color: C.sageInk,
-    marginTop: 5,
+    marginTop: 4,
   },
   noteItalic: {
     fontSize: 8.2,
@@ -383,17 +374,10 @@ const s = StyleSheet.create({
     marginTop: 4,
     lineHeight: 1.4,
   },
-  evidenceText: {
-    fontSize: 8.3,
-    fontWeight: 500,
-    color: C.sageInk,
-    marginTop: 4,
-    lineHeight: 1.4,
-  },
   bulletRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    marginBottom: 2.5,
+    marginBottom: 2,
   },
   bulletDot: {
     width: 10,
@@ -403,8 +387,8 @@ const s = StyleSheet.create({
   },
   bulletText: {
     flex: 1,
-    fontSize: 9,
-    lineHeight: 1.45,
+    fontSize: 8.9,
+    lineHeight: 1.42,
     color: C.plum,
   },
   rowBetween: {
@@ -412,7 +396,7 @@ const s = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'flex-start',
     gap: 12,
-    marginBottom: 3,
+    marginBottom: 2,
   },
   rowLeft: {
     flex: 1,
@@ -426,35 +410,34 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 12,
-    marginTop: 6,
+    marginTop: 5,
     paddingTop: 5,
     borderTopWidth: 0.5,
     borderTopColor: C.borderLight,
   },
   linkText: {
-    fontSize: 8.5,
+    fontSize: 8.4,
     color: C.accentViolet,
     textDecoration: 'underline',
     fontWeight: 500,
   },
   privateTag: {
-    fontSize: 8.3,
+    fontSize: 8.2,
     color: C.mutedViolet,
     fontStyle: 'italic',
-    marginTop: 5,
+    marginTop: 4,
   },
-
   twoCol: {
     flexDirection: 'row',
-    gap: 12,
+    gap: 10,
   },
   colHalf: {
     flex: 1,
   },
   portraitImg: {
-    width: 96,
-    height: 126,
-    borderRadius: 48,
+    width: 90,
+    height: 118,
+    borderRadius: 45,
     objectFit: 'cover',
     borderWidth: 2,
     borderColor: C.white,
@@ -463,7 +446,7 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'baseline',
     gap: 8,
-    paddingVertical: 6,
+    paddingVertical: 5,
     borderBottomWidth: 0.5,
     borderBottomColor: C.borderLight,
   },
@@ -476,15 +459,10 @@ export interface PortfolioPdfDocumentProps {
 export function PortfolioPdfDocument({
   portraitDataUrl,
 }: PortfolioPdfDocumentProps) {
-  const featuredThree = PROJECTS.filter((p) => p.featured);
-  const otherProjects = PROJECTS.filter((p) => !p.featured);
-
-  const featuredWinner = COMPETITIONS_AND_RECOGNITION.find(
-    (item) => item.kind === 'winner',
-  );
-  const otherRecognitionEntries = COMPETITIONS_AND_RECOGNITION.filter(
-    (item) => item.kind !== 'winner',
-  );
+  const featured = PROJECTS.filter((p) => p.featured);
+  const moreProjects = PROJECTS.filter((p) => !p.featured);
+  const syrusWin = MAJOR_RECOGNITIONS.find((item) => item.kind === 'winner');
+  const otherMajor = MAJOR_RECOGNITIONS.filter((item) => item.kind !== 'winner');
 
   return (
     <Document
@@ -493,32 +471,27 @@ export function PortfolioPdfDocument({
       subject="Portfolio Edition 2026 — Beyond the Expected"
       creator="Shruti Awasthi"
     >
-      {/* ============================================================
-          1. COVER PAGE (A4 LANDSCAPE — accommodates fully unfolded butterfly)
-         ============================================================ */}
+      {/* COVER PAGE */}
       <Page size="A4" orientation="landscape" style={s.coverPage}>
         <View style={s.coverFrame}>
           <View style={s.coverLeft}>
             <View>
-              <Text style={s.coverKicker}>
-                Personal Portfolio · Edition 2026
-              </Text>
+              <Text style={s.coverKicker}>Personal Portfolio · Edition 2026</Text>
               <Text style={s.coverName}>{PROFILE.name}</Text>
               <Text style={s.coverTheme}>
                 {PROFILE.themeTitle} — &ldquo;{PROFILE.tagline}&rdquo;
               </Text>
               <View style={s.coverRule} />
-              <Text style={s.coverRole}>
-                Engineer · Strategist · Explorer
-              </Text>
+              <Text style={s.coverRole}>Engineer · Strategist · Explorer</Text>
               <Text style={s.coverBody}>{PROFILE.supportingIntro}</Text>
 
               <View style={s.coverMetaBox}>
                 <Text style={s.coverMetaTitle}>Edition Contents</Text>
                 <Text style={s.coverMetaText}>
-                  About · Education · Work Experience · Featured &amp; Personal
-                  Projects · Academic Achievements · Competitions ·
-                  Certifications · Leadership · Currently Exploring · Contact
+                  About · Personal Timeline · Academic Foundation · Work
+                  Experience · Skills · Selected &amp; Additional Projects ·
+                  Achievements &amp; Certifications · Leadership · Exploring ·
+                  Contact
                 </Text>
               </View>
             </View>
@@ -548,9 +521,7 @@ export function PortfolioPdfDocument({
         </View>
       </Page>
 
-      {/* ============================================================
-          PORTRAIT EDITION PAGES
-         ============================================================ */}
+      {/* PORTRAIT PAGES */}
       <Page size="A4" orientation="portrait" style={s.page} wrap>
         <View fixed style={s.runningHeader}>
           <Text style={s.runningHeaderText}>
@@ -571,7 +542,7 @@ export function PortfolioPdfDocument({
           />
         </View>
 
-        {/* SECTION 2: ABOUT ME */}
+        {/* ABOUT ME */}
         <View style={s.sectionHeader} minPresenceAhead={80}>
           <Text style={s.sectionKicker}>{ABOUT_CONTENT.kicker}</Text>
           <Text style={s.sectionTitle}>{ABOUT_CONTENT.title}</Text>
@@ -596,13 +567,13 @@ export function PortfolioPdfDocument({
               <Text
                 style={[
                   s.italicSub,
-                  {fontSize: 13.5, color: C.plum, marginBottom: 6},
+                  {fontSize: 13, color: C.plum, marginBottom: 5},
                 ]}
               >
                 {ABOUT_CONTENT.openingQuote}
               </Text>
               {ABOUT_CONTENT.paragraphs.map((para) => (
-                <Text key={para} style={[s.body, {marginBottom: 5}]}>
+                <Text key={para} style={[s.body, {marginBottom: 4}]}>
                   {para}
                 </Text>
               ))}
@@ -610,9 +581,9 @@ export function PortfolioPdfDocument({
                 style={[
                   s.italicSub,
                   {
-                    fontSize: 12.5,
+                    fontSize: 12,
                     color: C.accentViolet,
-                    marginTop: 4,
+                    marginTop: 3,
                     marginBottom: 0,
                   },
                 ]}
@@ -624,7 +595,7 @@ export function PortfolioPdfDocument({
         </View>
 
         <View style={s.cardLavender} wrap={false}>
-          <Text style={[s.kickerSmall, {marginBottom: 4}]}>
+          <Text style={[s.kickerSmall, {marginBottom: 3}]}>
             Guiding Approach
           </Text>
           {ABOUT_CONTENT.principles.map((p, idx) => (
@@ -641,7 +612,7 @@ export function PortfolioPdfDocument({
                 style={{
                   fontFamily: 'CormorantGaramond',
                   fontWeight: 600,
-                  fontSize: 14,
+                  fontSize: 13.5,
                   color: C.darkViolet,
                   width: 24,
                 }}
@@ -655,13 +626,14 @@ export function PortfolioPdfDocument({
           ))}
         </View>
 
+        {/* TIMELINE */}
         <View style={s.cardBlush} wrap={false}>
           <Text style={[s.kickerSmall, {marginBottom: 4}]}>
-            The Making of Me · Personal Growth Timeline
+            The Making of Me · Personal Timeline
           </Text>
-          {MAKING_OF_ME_CHAPTERS.map((ch, idx) => (
+          {MAKING_OF_ME_CHAPTERS.map((m, idx) => (
             <View
-              key={ch.id}
+              key={m.id}
               style={{
                 paddingVertical: 4,
                 borderTopWidth: idx === 0 ? 0.5 : 0.4,
@@ -669,26 +641,29 @@ export function PortfolioPdfDocument({
               }}
             >
               <View style={s.rowBetween}>
-                <Text style={[s.rowLeft, {fontSize: 9.2, fontWeight: 700, color: C.plum}]}>
-                  {ch.phaseTitle}
+                <Text
+                  style={[
+                    s.rowLeft,
+                    {fontSize: 9.2, fontWeight: 700, color: C.plum},
+                  ]}
+                >
+                  {m.title}
                 </Text>
-                <Text style={[s.rowRight, {fontSize: 8, color: C.accentViolet}]}>
-                  {ch.era} · {ch.disciplines.join(' · ')}
+                <Text
+                  style={[s.rowRight, {fontSize: 8.2, color: C.accentViolet}]}
+                >
+                  {m.year}
                 </Text>
               </View>
-              <Text style={[s.bodyMuted, {fontSize: 8.6}]}>
-                {ch.turningPoint}
-              </Text>
+              <Text style={[s.bodyMuted, {fontSize: 8.5}]}>{m.summary}</Text>
             </View>
           ))}
         </View>
 
-        {/* SECTION 3: ACADEMIC BACKGROUND */}
+        {/* ACADEMIC FOUNDATION */}
         <View style={s.sectionHeaderSpaced} minPresenceAhead={80}>
-          <Text style={s.sectionKicker}>03 · Academic Background</Text>
-          <Text style={s.sectionTitle}>
-            Academic Foundation &amp; Disciplines.
-          </Text>
+          <Text style={s.sectionKicker}>02c · Academic Foundation</Text>
+          <Text style={s.sectionTitle}>Education &amp; Disciplines.</Text>
         </View>
 
         <View style={s.cardIvory} wrap={false}>
@@ -699,24 +674,9 @@ export function PortfolioPdfDocument({
             </Text>
           </View>
           <Text style={[s.bodyMuted, {fontWeight: 500}]}>
-            {PROFILE.academic.college}
+            {PROFILE.academic.college} ({PROFILE.academic.cgpaNote})
           </Text>
-          <Text style={[s.body, {marginTop: 3}]}>
-            Academic Record: CGPA {PROFILE.academic.cgpa} (
-            {PROFILE.academic.cgpaNote})
-          </Text>
-
-          <View
-            style={{
-              marginTop: 7,
-              paddingTop: 6,
-              borderTopWidth: 0.5,
-              borderTopColor: C.borderLight,
-            }}
-          >
-            <Text style={[s.kickerSmall, {marginBottom: 3}]}>
-              Prior Schooling
-            </Text>
+          <View style={{marginTop: 5}}>
             {PROFILE.academic.schooling.map((line) => (
               <View key={line} style={s.bulletRow}>
                 <Text style={s.bulletDot}>—</Text>
@@ -724,40 +684,19 @@ export function PortfolioPdfDocument({
               </View>
             ))}
           </View>
-
-          <View
-            style={{
-              marginTop: 6,
-              paddingTop: 6,
-              borderTopWidth: 0.5,
-              borderTopColor: C.borderLight,
-            }}
-          >
-            <Text
-              style={[s.kickerSmall, {color: C.terracotta, marginBottom: 3}]}
-            >
-              Disciplines &amp; Curiosities
-            </Text>
-            <Text style={s.bodyMuted}>{PROFILE.interests.join(' · ')}</Text>
-          </View>
         </View>
 
-        {/* SECTION 4: WORK EXPERIENCE */}
+        {/* WORK EXPERIENCE */}
         <View style={s.sectionHeaderSpaced} minPresenceAhead={90}>
-          <Text style={s.sectionKicker}>04 · Work Experience</Text>
+          <Text style={s.sectionKicker}>03 · Work Experience</Text>
           <Text style={s.sectionTitle}>Where I&rsquo;ve Worked.</Text>
-          <Text style={s.sectionSubtitle}>
-            Industrial engineering traineeship and ongoing web development
-            internship, kept separate from coursework and personal projects.
-          </Text>
         </View>
 
         {WORK_EXPERIENCE.map((entry) => (
           <View key={entry.id} style={s.cardIvory} wrap={false}>
             <View style={s.rowBetween}>
               <Text style={[s.kickerSmall, s.rowLeft]}>
-                {entry.duration}
-                {entry.statusBadge ? ` · ${entry.statusBadge}` : ''}
+                {entry.duration} · {entry.statusBadge}
               </Text>
               <Text style={[s.bodyMuted, s.rowRight]}>{entry.location}</Text>
             </View>
@@ -771,37 +710,47 @@ export function PortfolioPdfDocument({
               {entry.organisation}
               {entry.department ? ` · ${entry.department}` : ''}
             </Text>
-            <Text style={[s.body, {marginBottom: 5}]}>{entry.description}</Text>
-
-            <Text style={[s.kickerSmall, {marginBottom: 3, marginTop: 2}]}>
-              {entry.responsibilitiesHeading}
-            </Text>
             {entry.responsibilities.map((r) => (
               <View key={r} style={s.bulletRow}>
                 <Text style={s.bulletDot}>•</Text>
                 <Text style={s.bulletText}>{r}</Text>
               </View>
             ))}
-
-            {entry.projectReferenceNote && (
-              <Text style={s.noteItalic}>{entry.projectReferenceNote}</Text>
-            )}
-
             <Text style={s.stackLine}>{entry.technologies.join(' · ')}</Text>
           </View>
         ))}
 
-        {/* SECTION 5: THREE FEATURED PROJECTS */}
-        <View style={s.sectionHeaderSpaced} minPresenceAhead={240}>
-          <Text style={s.sectionKicker}>05 · Three Featured Projects</Text>
-          <Text style={s.sectionTitle}>Featured Technical Works.</Text>
-          <Text style={s.sectionSubtitle}>
-            Applied machine learning, sustainability platform architecture, and
-            full-stack e-commerce engineering.
-          </Text>
+        {/* SKILLS */}
+        <View style={s.sectionHeaderSpaced} minPresenceAhead={80}>
+          <Text style={s.sectionKicker}>03b · Technical Toolkit</Text>
+          <Text style={s.sectionTitle}>Technologies &amp; Tools.</Text>
         </View>
 
-        {featuredThree.map((project, idx) => (
+        <View style={s.cardLavender} wrap={false}>
+          {SKILL_CATEGORIES.map((cat, idx) => (
+            <View
+              key={cat.id}
+              style={{
+                paddingVertical: 4,
+                borderTopWidth: idx === 0 ? 0 : 0.5,
+                borderTopColor: C.borderLight,
+              }}
+            >
+              <Text style={s.kickerSmall}>{cat.category}</Text>
+              <Text style={[s.body, {marginTop: 1}]}>
+                {cat.skills.join(' · ')}
+              </Text>
+            </View>
+          ))}
+        </View>
+
+        {/* SELECTED PROJECTS (4) */}
+        <View style={s.sectionHeaderSpaced} minPresenceAhead={140}>
+          <Text style={s.sectionKicker}>04 · Selected Work</Text>
+          <Text style={s.sectionTitle}>Major Projects.</Text>
+        </View>
+
+        {featured.map((project, idx) => (
           <View
             key={project.id}
             style={idx % 2 === 0 ? s.cardLavender : s.cardBlush}
@@ -809,35 +758,16 @@ export function PortfolioPdfDocument({
           >
             <View style={s.rowBetween}>
               <Text style={[s.kickerSmall, s.rowLeft]}>
-                {project.index} · {project.category}
+                Plate {project.index}
+                {project.badge ? ` · ${project.badge}` : ''}
               </Text>
-              {project.developed && (
-                <Text style={[s.bodyMuted, s.rowRight]}>
-                  {project.developed}
-                </Text>
-              )}
+              <Text style={[s.bodyMuted, s.rowRight]}>{project.subtitle}</Text>
             </View>
             <Text style={s.h3}>{project.title}</Text>
-            <Text style={s.italicSub}>{project.subtitle}</Text>
             <Text style={s.body}>{project.description}</Text>
-            <Text style={[s.bodyMuted, {marginTop: 3}]}>
-              <Text style={{fontWeight: 700, color: C.plum}}>
-                Implementation:{' '}
-              </Text>
-              {project.contribution}
-            </Text>
-            {project.evidenceNote && (
-              <Text style={s.evidenceText}>{project.evidenceNote}</Text>
-            )}
-            {project.accuracyNote && (
-              <Text style={s.noteItalic}>{project.accuracyNote}</Text>
-            )}
             <Text style={s.stackLine}>{project.stack.join(' · ')}</Text>
 
-            {project.privateStatusLabel &&
-            !project.githubUrl &&
-            !project.demoUrl &&
-            !project.videoUrl ? (
+            {project.privateStatusLabel && !project.githubUrl && !project.demoUrl ? (
               <Text style={s.privateTag}>{project.privateStatusLabel}</Text>
             ) : (
               <View style={s.linkRow}>
@@ -851,378 +781,234 @@ export function PortfolioPdfDocument({
                     Live Demo
                   </Link>
                 )}
-                {project.videoUrl && (
-                  <Link src={project.videoUrl} style={s.linkText}>
-                    Watch Demo Video
-                  </Link>
-                )}
               </View>
             )}
           </View>
         ))}
 
-        {/* SECTION 6: OTHER PROJECTS */}
-        <View style={s.sectionHeaderSpaced} minPresenceAhead={220}>
-          <Text style={s.sectionKicker}>06 · Other Projects</Text>
-          <Text style={s.sectionTitle}>
-            Analytics, 3D Web, Systems &amp; Personal Builds.
-          </Text>
-        </View>
-
-        {otherProjects.map((project, idx) => (
-          <View
-            key={project.id}
-            style={idx % 2 === 0 ? s.cardIvory : s.cardLavender}
-            wrap={false}
-          >
-            <View style={s.rowBetween}>
-              <Text style={[s.kickerSmall, s.rowLeft]}>
-                {project.index} · {project.category}
-              </Text>
-              {(project.developed || project.classificationLabel) && (
-                <Text style={[s.bodyMuted, s.rowRight]}>
-                  {project.developed || project.classificationLabel}
-                </Text>
-              )}
-            </View>
-            <Text style={s.h3}>{project.title}</Text>
-            <Text style={s.italicSub}>{project.subtitle}</Text>
-            <Text style={s.body}>{project.description}</Text>
-            <Text style={[s.bodyMuted, {marginTop: 3}]}>
-              <Text style={{fontWeight: 700, color: C.plum}}>Details: </Text>
-              {project.fullDescription}
-            </Text>
-            {project.accuracyNote && (
-              <Text style={s.noteItalic}>{project.accuracyNote}</Text>
-            )}
-            <Text style={s.stackLine}>{project.stack.join(' · ')}</Text>
-
-            {project.privateStatusLabel &&
-            !project.githubUrl &&
-            !project.demoUrl &&
-            !project.videoUrl ? (
-              <Text style={s.privateTag}>{project.privateStatusLabel}</Text>
-            ) : (
-              <View style={s.linkRow}>
-                {project.githubUrl && (
-                  <Link src={project.githubUrl} style={s.linkText}>
-                    {project.githubLabel === 'GitHub Profile'
-                      ? 'GitHub Profile'
-                      : 'GitHub Repository'}
-                  </Link>
-                )}
-                {project.demoUrl && (
-                  <Link src={project.demoUrl} style={s.linkText}>
-                    Live Demo
-                  </Link>
-                )}
-                {project.videoUrl && (
-                  <Link src={project.videoUrl} style={s.linkText}>
-                    Watch Demo Video
-                  </Link>
-                )}
-              </View>
-            )}
-          </View>
-        ))}
-
-        {/* SECTION 7: ACHIEVEMENTS, CERTIFICATIONS & EXTRACURRICULARS */}
-        <View style={s.sectionHeaderSpaced} minPresenceAhead={90}>
-          <Text style={s.sectionKicker}>
-            07 · Achievements &amp; Technical Learning
-          </Text>
-          <Text style={s.sectionTitle}>
-            Academic Honours, Competitions &amp; Certifications.
-          </Text>
-        </View>
-
-        {/* 7A. Academic Achievements */}
+        {/* MORE PROJECTS */}
         <View style={s.cardIvory}>
           <View wrap={false} minPresenceAhead={60}>
-            <Text style={[s.h3, {marginBottom: 4}]}>Academic Achievements</Text>
+            <Text style={[s.h4, {marginBottom: 4}]}>More Projects</Text>
           </View>
-          {ACADEMIC_ACHIEVEMENTS.map((item, idx) => (
+          {moreProjects.map((project, idx) => (
             <View
-              key={item.id}
+              key={project.id}
               wrap={false}
               style={{
-                paddingVertical: 5,
-                borderTopWidth: idx === 0 ? 0.6 : 0.5,
+                paddingVertical: 4,
+                borderTopWidth: idx === 0 ? 0.5 : 0.4,
                 borderTopColor: C.borderLight,
-              }}
-            >
-              <View style={s.rowBetween}>
-                <Text style={[s.rowLeft, {fontSize: 9.5, fontWeight: 700, color: C.plum}]}>
-                  {item.title}
-                </Text>
-                <Text style={[s.rowRight, {fontSize: 8.3, color: C.darkViolet}]}>
-                  {item.badge} · {item.date}
-                </Text>
-              </View>
-              <Text style={{fontSize: 8.5, color: C.sageInk}}>
-                {item.organisation}
-              </Text>
-              <Text style={[s.body, {fontSize: 8.8, marginTop: 2}]}>
-                {item.description}
-              </Text>
-            </View>
-          ))}
-        </View>
-
-        {/* 7B. Competitions & Recognition */}
-        {featuredWinner && (
-          <View style={s.cardPlum} wrap={false}>
-            <View style={s.rowBetween}>
-              <Text style={[s.kickerSmall, s.rowLeft, {color: '#DCCEF0'}]}>
-                {featuredWinner.badge}
-              </Text>
-              <Text style={[s.rowRight, {fontSize: 8.5, color: '#E9DFF5'}]}>
-                {featuredWinner.date}
-              </Text>
-            </View>
-            <Text
-              style={{
-                fontFamily: 'CormorantGaramond',
-                fontWeight: 600,
-                fontSize: 17,
-                color: '#FAF7F2',
-                marginTop: 3,
-              }}
-            >
-              {featuredWinner.title}
-            </Text>
-            {featuredWinner.subtitle && (
-              <Text style={{fontSize: 9.2, color: '#DCCEF0', marginTop: 2}}>
-                {featuredWinner.subtitle}
-              </Text>
-            )}
-            <Text style={{fontSize: 8.8, color: '#E9DFF5', marginTop: 3}}>
-              Organised by: {featuredWinner.organisation}
-            </Text>
-            {featuredWinner.trackOrProject && (
-              <Text style={{fontSize: 8.5, color: '#F5F0FA', marginTop: 3}}>
-                {featuredWinner.trackOrProject}
-              </Text>
-            )}
-            <Text
-              style={{
-                fontSize: 9.2,
-                color: '#FAF7F2',
-                marginTop: 4,
-                lineHeight: 1.5,
-              }}
-            >
-              {featuredWinner.description}
-            </Text>
-          </View>
-        )}
-
-        {otherRecognitionEntries.map((item, idx) => (
-          <View
-            key={item.id}
-            style={idx % 2 === 0 ? s.cardBlush : s.cardLavender}
-            wrap={false}
-          >
-            <View style={s.rowBetween}>
-              <Text style={[s.kickerSmall, s.rowLeft, {color: C.terracotta}]}>
-                {item.badge}
-              </Text>
-              <Text style={[s.bodyMuted, s.rowRight]}>{item.date}</Text>
-            </View>
-            <Text style={s.h4}>{item.title}</Text>
-            {item.subtitle && <Text style={s.italicSub}>{item.subtitle}</Text>}
-            <Text style={[s.bodyMuted, {fontWeight: 500, color: C.sageInk}]}>
-              {item.organisation}
-            </Text>
-            <Text style={[s.body, {marginTop: 3}]}>{item.description}</Text>
-          </View>
-        ))}
-
-        {/* 7C. Certifications & Technical Learning */}
-        <View style={s.cardIvory}>
-          <View wrap={false} minPresenceAhead={70}>
-            <View style={s.rowBetween}>
-              <Text style={[s.h3, s.rowLeft]}>
-                Certifications &amp; Technical Learning
-              </Text>
-              <Link
-                src={CERTIFICATE_ARCHIVE.url}
-                style={[s.linkText, {flexShrink: 0}]}
-              >
-                View Certificate Archive
-              </Link>
-            </View>
-            <Text style={[s.bodyMuted, {marginBottom: 8}]}>
-              {CERTIFICATE_ARCHIVE.note}
-            </Text>
-          </View>
-          {CERTIFICATIONS_AND_LEARNING.map((cert, idx) => (
-            <View
-              key={cert.id}
-              wrap={false}
-              style={{
-                paddingVertical: 5,
-                paddingHorizontal: idx % 2 === 0 ? 0 : 4,
-                borderTopWidth: 0.5,
-                borderTopColor: C.borderLight,
-                backgroundColor: idx % 2 === 0 ? 'transparent' : C.cream,
               }}
             >
               <View style={s.rowBetween}>
                 <Text
                   style={[
                     s.rowLeft,
-                    {fontSize: 9.5, fontWeight: 700, color: C.plum},
+                    {fontSize: 9.3, fontWeight: 700, color: C.plum},
+                  ]}
+                >
+                  {project.title}
+                </Text>
+                <Text style={[s.rowRight, {fontSize: 8.2, color: C.sageInk}]}>
+                  {project.stack.join(' · ')}
+                </Text>
+              </View>
+              <Text style={[s.bodyMuted, {fontSize: 8.5}]}>
+                {project.description}
+              </Text>
+            </View>
+          ))}
+        </View>
+
+        {/* ACHIEVEMENTS & CERTIFICATIONS */}
+        <View style={s.sectionHeaderSpaced} minPresenceAhead={90}>
+          <Text style={s.sectionKicker}>
+            05 · Achievements &amp; Certifications
+          </Text>
+          <Text style={s.sectionTitle}>Milestones &amp; Credentials.</Text>
+        </View>
+
+        {syrusWin && (
+          <View style={s.cardPlum} wrap={false}>
+            <View style={s.rowBetween}>
+              <Text style={[s.kickerSmall, s.rowLeft, {color: '#DCCEF0'}]}>
+                {syrusWin.badge}
+              </Text>
+              <Text style={[s.rowRight, {fontSize: 8.5, color: '#E9DFF5'}]}>
+                {syrusWin.date}
+              </Text>
+            </View>
+            <Text
+              style={{
+                fontFamily: 'CormorantGaramond',
+                fontWeight: 600,
+                fontSize: 16,
+                color: '#FAF7F2',
+                marginTop: 2,
+              }}
+            >
+              {syrusWin.title}
+            </Text>
+            <Text style={{fontSize: 8.8, color: '#E9DFF5', marginTop: 2}}>
+              {syrusWin.organisation} · {syrusWin.detail}
+            </Text>
+          </View>
+        )}
+
+        <View style={s.cardIvory} wrap={false}>
+          {otherMajor.map((item, idx) => (
+            <View
+              key={item.id}
+              style={{
+                paddingVertical: 4,
+                borderTopWidth: idx === 0 ? 0 : 0.5,
+                borderTopColor: C.borderLight,
+              }}
+            >
+              <View style={s.rowBetween}>
+                <Text
+                  style={[
+                    s.rowLeft,
+                    {fontSize: 9.3, fontWeight: 700, color: C.plum},
+                  ]}
+                >
+                  {item.title}
+                </Text>
+                <Text
+                  style={[s.rowRight, {fontSize: 8.2, color: C.darkViolet}]}
+                >
+                  {item.organisation} · {item.date}
+                </Text>
+              </View>
+              <Text style={s.bodyMuted}>{item.detail}</Text>
+            </View>
+          ))}
+        </View>
+
+        <View style={s.cardLavender} wrap={false}>
+          <View style={s.rowBetween}>
+            <Text style={[s.h4, s.rowLeft]}>Selected Certifications</Text>
+            <Link src={CERTIFICATE_ARCHIVE.url} style={s.linkText}>
+              Certificate Archive
+            </Link>
+          </View>
+          {SELECTED_CERTIFICATIONS.map((cert, idx) => (
+            <View
+              key={cert.id}
+              style={{
+                paddingVertical: 3.5,
+                borderTopWidth: idx === 0 ? 0.5 : 0.4,
+                borderTopColor: C.borderLight,
+              }}
+            >
+              <View style={s.rowBetween}>
+                <Text
+                  style={[
+                    s.rowLeft,
+                    {fontSize: 9, fontWeight: 700, color: C.plum},
                   ]}
                 >
                   {cert.title}
                 </Text>
                 <Text
-                  style={[
-                    s.rowRight,
-                    {fontSize: 8.3, color: C.darkViolet},
-                  ]}
+                  style={[s.rowRight, {fontSize: 8, color: C.accentViolet}]}
                 >
-                  {cert.kindLabel} · {cert.dateOrSession}
+                  {cert.provider} · {cert.date}
                 </Text>
               </View>
-              <Text style={{fontSize: 8.6, color: C.sageInk, marginTop: 1}}>
-                {cert.provider}
-                {cert.recognition ? ` — ${cert.recognition}` : ''}
-                {cert.credentialId ? ` · Credential ID: ${cert.credentialId}` : ''}
-              </Text>
+              {cert.note && <Text style={s.bodyMuted}>{cert.note}</Text>}
             </View>
           ))}
         </View>
 
-        {/* 7D. Additional Achievements */}
-        <View style={s.cardLavender}>
-          <View wrap={false} minPresenceAhead={60}>
-            <Text style={[s.h3, {marginBottom: 4}]}>Additional Achievements</Text>
+        <View style={s.cardIvory}>
+          <View wrap={false} minPresenceAhead={50}>
+            <Text style={[s.kickerSmall, {marginBottom: 4}]}>
+              Additional Workshops, Hackathons &amp; Extracurriculars
+            </Text>
           </View>
-          {ADDITIONAL_ACHIEVEMENTS.map((item) => (
+          {EXPANDED_ACHIEVEMENTS_AND_CERTIFICATES.map((item) => (
             <View
               key={item.id}
               wrap={false}
               style={{
-                paddingVertical: 4.5,
-                borderTopWidth: 0.5,
+                paddingVertical: 3,
+                borderTopWidth: 0.4,
                 borderTopColor: C.borderLight,
               }}
             >
               <View style={s.rowBetween}>
-                <Text style={[s.rowLeft, {fontSize: 9.3, fontWeight: 700, color: C.plum}]}>
-                  {item.title}
+                <Text style={[s.rowLeft, {fontSize: 8.6, color: C.plum}]}>
+                  {item.category} · {item.title}
                 </Text>
-                <Text style={[s.rowRight, {fontSize: 8.2, color: C.accentViolet}]}>
-                  {item.category} · {item.date}
+                <Text
+                  style={[s.rowRight, {fontSize: 8, color: C.mutedViolet}]}
+                >
+                  {item.issuer} · {item.date}
                 </Text>
               </View>
-              <Text style={{fontSize: 8.4, color: C.sageInk}}>
-                {item.organisation} — {item.description}
-              </Text>
             </View>
           ))}
         </View>
 
-        {/* SECTION 8: LEADERSHIP & COMMUNITY */}
+        {/* LEADERSHIP */}
         <View style={s.sectionHeaderSpaced} minPresenceAhead={90}>
-          <Text style={s.sectionKicker}>08 · Leadership &amp; Community</Text>
+          <Text style={s.sectionKicker}>06 · Leadership &amp; Community</Text>
           <Text style={s.sectionTitle}>{LEADERSHIP_INTRO.title}</Text>
-          <Text style={s.sectionSubtitle}>{LEADERSHIP_INTRO.subtitle}</Text>
         </View>
 
-        <Text style={[s.body, {marginBottom: 8}]}>
-          {LEADERSHIP_INTRO.openingStatement}
-        </Text>
-
-        {LEADERSHIP_BLOCKS.map((block) => (
-          <View
-            key={block.id}
-            style={
-              block.surface === 'card-lavender'
-                ? s.cardLavender
-                : block.surface === 'card-blush'
-                  ? s.cardBlush
-                  : s.cardIvory
-            }
-            wrap={false}
-          >
-            <Text style={s.kickerSmall}>
-              {block.numeral} · {block.heading}
-            </Text>
-            <Text style={[s.bodyMuted, {marginTop: 2, marginBottom: 6}]}>
-              {block.summary}
-            </Text>
-            {block.items.map((item, idx) => (
-              <View
-                key={item.title}
-                style={{
-                  paddingTop: 5,
-                  marginTop: idx === 0 ? 0 : 5,
-                  borderTopWidth: 0.5,
-                  borderTopColor: C.borderLight,
-                }}
-              >
-                <View style={s.rowBetween}>
-                  <Text
-                    style={[
-                      s.rowLeft,
-                      {fontSize: 9.5, fontWeight: 700, color: C.plum},
-                    ]}
-                  >
-                    {item.title}
-                  </Text>
-                  {item.meta && (
-                    <Text
-                      style={[
-                        s.rowRight,
-                        {fontSize: 8, color: C.accentViolet},
-                      ]}
-                    >
-                      {item.meta}
-                    </Text>
-                  )}
-                </View>
-                <Text style={{fontSize: 8.5, color: C.sageInk}}>
-                  {item.organisation}
+        <View style={s.cardIvory} wrap={false}>
+          {LEADERSHIP_ENTRIES.map((item, idx) => (
+            <View
+              key={item.id}
+              style={{
+                paddingVertical: 4,
+                borderTopWidth: idx === 0 ? 0 : 0.5,
+                borderTopColor: C.borderLight,
+              }}
+            >
+              <View style={s.rowBetween}>
+                <Text
+                  style={[
+                    s.rowLeft,
+                    {fontSize: 9.3, fontWeight: 700, color: C.plum},
+                  ]}
+                >
+                  {item.title}
                 </Text>
-                <Text style={[s.body, {fontSize: 8.8, marginTop: 2}]}>
-                  {item.detail}
+                <Text
+                  style={[s.rowRight, {fontSize: 8.2, color: C.accentViolet}]}
+                >
+                  {item.context}
                 </Text>
               </View>
-            ))}
-          </View>
-        ))}
+              <Text style={s.bodyMuted}>{item.detail}</Text>
+            </View>
+          ))}
+        </View>
 
-        {/* SECTION 9: CURRENTLY EXPLORING */}
+        {/* CURRENTLY EXPLORING */}
         <View wrap={false}>
           <View style={s.sectionHeaderSpaced}>
-            <Text style={s.sectionKicker}>09 · Currently Exploring</Text>
-            <Text style={s.sectionTitle}>What&rsquo;s Keeping Me Curious.</Text>
+            <Text style={s.sectionKicker}>07 · Currently Exploring</Text>
+            <Text style={s.sectionTitle}>Active Curiosities.</Text>
           </View>
 
           <View style={s.twoCol}>
             <View style={s.colHalf}>
               {EXPLORING_ENTRIES.filter((_, i) => i % 2 === 0).map((entry) => (
                 <View key={entry.id} style={s.cardIvory}>
-                  <Text style={s.kickerSmall}>{entry.date}</Text>
+                  <Text style={s.kickerSmall}>{entry.tag}</Text>
                   <Text style={[s.h4, {marginTop: 2}]}>{entry.topic}</Text>
                   <Text style={s.body}>{entry.note}</Text>
-                  {entry.linkUrl && (
-                    <View style={s.linkRow}>
-                      <Link src={entry.linkUrl} style={s.linkText}>
-                        {entry.linkLabel || 'Explore'}
-                      </Link>
-                    </View>
-                  )}
                 </View>
               ))}
             </View>
             <View style={s.colHalf}>
               {EXPLORING_ENTRIES.filter((_, i) => i % 2 === 1).map((entry) => (
                 <View key={entry.id} style={s.cardLavender}>
-                  <Text style={s.kickerSmall}>{entry.date}</Text>
+                  <Text style={s.kickerSmall}>{entry.tag}</Text>
                   <Text style={[s.h4, {marginTop: 2}]}>{entry.topic}</Text>
                   <Text style={s.body}>{entry.note}</Text>
                 </View>
@@ -1231,21 +1017,16 @@ export function PortfolioPdfDocument({
           </View>
         </View>
 
-        {/* SECTION 10: CONTACT INFORMATION & RELEVANT LINKS */}
+        {/* CONTACT */}
         <View wrap={false}>
           <View style={s.sectionHeaderSpaced}>
-            <Text style={s.sectionKicker}>10 · Contact &amp; Links</Text>
+            <Text style={s.sectionKicker}>08 · Contact &amp; Links</Text>
             <Text style={s.sectionTitle}>
               A note, a question, or an interesting idea?
             </Text>
           </View>
 
           <View style={s.cardBlush}>
-            <Text style={[s.body, {marginBottom: 8}]}>
-              I&rsquo;m always happy to connect with people who enjoy building
-              things, exchanging ideas, and exploring something new.
-            </Text>
-
             <View style={{gap: 4}}>
               <Text style={s.body}>
                 <Text style={{fontWeight: 700}}>Email: </Text>
@@ -1272,23 +1053,6 @@ export function PortfolioPdfDocument({
                 </Link>
               </Text>
             </View>
-
-            <Text
-              style={[
-                s.italicSub,
-                {
-                  marginTop: 10,
-                  paddingTop: 8,
-                  borderTopWidth: 0.6,
-                  borderTopColor: C.border,
-                  color: C.plum,
-                  marginBottom: 0,
-                },
-              ]}
-            >
-              &ldquo;Made with curiosity, creativity and a little bit of
-              strategy.&rdquo; — {PROFILE.name} · 2026
-            </Text>
           </View>
         </View>
       </Page>

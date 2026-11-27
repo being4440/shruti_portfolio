@@ -15,10 +15,10 @@ export function ProjectsSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <SectionHeading
             kicker="04 · Projects"
-            title="Things I've Built."
+            title="Selected Work."
             headingId="projects-heading"
-            annotation="from machine learning to 3D web"
-            subtitle="Applied machine learning, environmental analytics, interactive 3D web experiences, WebAssembly, and sustainability prototypes—documented like journal plates."
+            annotation="four builds, full code on GitHub"
+            subtitle="Explore repositories and READMEs on GitHub for architecture and technical details."
           />
 
           <a

@@ -6,6 +6,7 @@ import {HomeSection} from './sections/HomeSection';
 import {AboutSection} from './sections/AboutSection';
 import {MakingOfMeSection} from './sections/MakingOfMeSection';
 import {ExperienceSection} from './sections/ExperienceSection';
+import {SkillsSection} from './sections/SkillsSection';
 import {ProjectsSection} from './sections/ProjectsSection';
 import {AchievementsSection} from './sections/AchievementsSection';
 import {LeadershipSection} from './sections/LeadershipSection';
@@ -91,6 +92,7 @@ export default function App() {
           <AboutSection />
           <MakingOfMeSection />
           <ExperienceSection />
+          <SkillsSection />
           <ProjectsSection />
           <AchievementsSection />
           <LeadershipSection />

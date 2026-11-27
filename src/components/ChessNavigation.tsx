@@ -85,17 +85,12 @@ export function ChessNavigation({
 
   return (
     <>
-      {/* Desktop Thin Fixed Vertical Chessboard Rail */}
+      {/* Desktop Thin Fixed Vertical Chessboard Rail inside Frosted Lavender Glass */}
       <aside
         aria-label="Section navigation chessboard"
-        className="hidden md:flex fixed left-3.5 lg:left-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center select-none"
+        className="hidden md:flex fixed left-3 lg:left-4 top-1/2 -translate-y-1/2 z-40 flex-col items-center select-none glass-lavender p-2 rounded-[10px]"
       >
-        <div
-          className="relative border border-[#352744] bg-[#352744] p-[1.5px]"
-          style={{
-            boxShadow: '0 8px 20px -6px rgba(53, 39, 68, 0.24)',
-          }}
-        >
+        <div className="relative border border-[#352744]/85 bg-[#352744] p-[1.5px] rounded-[3px]">
           <nav className="relative flex flex-col">
             {NAV_SECTIONS.map((section, idx) => {
               const isDarkSquare = idx % 2 === 0;
@@ -116,8 +111,8 @@ export function ChessNavigation({
                     style={{width: SQUARE_SIZE, height: SQUARE_SIZE}}
                     className={`relative flex items-center justify-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#352744] cursor-pointer ${
                       isDarkSquare
-                        ? 'bg-[#634D8F] hover:bg-[#514064]'
-                        : 'bg-[#FAF7F2] hover:bg-[#EFE9DF]'
+                        ? 'bg-[#634D8F]/90 hover:bg-[#514064]'
+                        : 'bg-[#FAF7F2]/92 hover:bg-[#EFE9DF]'
                     }`}
                   >
                     <span
@@ -131,28 +126,21 @@ export function ChessNavigation({
                     {isActive && (
                       <span
                         aria-hidden="true"
-                        className={`absolute inset-[2px] border pointer-events-none ${
-                          isDarkSquare
-                            ? 'border-[#FAF7F2]/85'
-                            : 'border-[#514064]/85'
-                        }`}
+                        className="absolute inset-[2px] border border-[#C9B5E8] bg-[#C9B5E8]/25 shadow-[inset_0_0_8px_rgba(255,255,255,0.55)] pointer-events-none"
                       />
                     )}
                   </button>
 
-                  {/* Hover Section Label (14-16px readable navigation labels) */}
+                  {/* Frosted Glass Hover Section Label */}
                   <div
                     role="tooltip"
-                    className={`pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3.5 py-2 bg-[#FFFFFF] border border-[#352744]/30 text-[#352744] whitespace-nowrap transition-all duration-200 ${
+                    className={`pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3.5 px-3.5 py-2 glass-ivory rounded-[6px] text-[#352744] whitespace-nowrap transition-all duration-200 ${
                       isHovered
                         ? 'opacity-100 translate-x-0'
                         : 'opacity-0 -translate-x-1.5'
                     }`}
-                    style={{
-                      boxShadow: '0 8px 20px -6px rgba(53, 39, 68, 0.2)',
-                    }}
                   >
-                    <span className="text-[14px] tracking-wider uppercase text-[#5E478C] mr-2 tabular-nums font-semibold">
+                    <span className="text-[13.5px] tracking-wider uppercase text-[#5E478C] mr-2 tabular-nums font-semibold">
                       {section.numeral}
                     </span>
                     <span className="font-serif text-[16px] font-semibold text-[#352744]">
@@ -188,25 +176,20 @@ export function ChessNavigation({
           download={PROFILE.resume.downloadFilename}
           aria-label="Download Shruti Awasthi Resume PDF"
           title="Download Resume"
-          className="mt-2 w-9 h-9 flex items-center justify-center bg-[#FFFFFF] border border-[#352744]/35 text-[#352744] hover:bg-[#5E478C] hover:text-white hover:border-[#5E478C] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#352744]"
+          className="mt-2 w-9 h-9 flex items-center justify-center rounded-[4px] bg-[#FAF7F2]/80 border border-[#514064]/30 text-[#352744] hover:bg-[#5E478C] hover:text-white hover:border-[#5E478C] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#352744]"
         >
           <Download className="w-4 h-4" />
         </a>
       </aside>
 
-      {/* Mobile Slim Horizontal Floating Chessboard Strip */}
+      {/* Mobile Slim Horizontal Floating Frosted Lavender Chessboard Strip */}
       <nav
         aria-label="Mobile section navigation chessboard"
         className="md:hidden fixed bottom-2.5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-20px)] max-w-[430px] select-none"
       >
-        <div
-          className="bg-[#FFFFFF]/95 backdrop-blur-[2px] border border-[#352744]/30 px-2.5 pt-2 pb-1.5"
-          style={{
-            boxShadow: '0 8px 22px -6px rgba(53, 39, 68, 0.22)',
-          }}
-        >
+        <div className="glass-lavender px-2.5 pt-2 pb-1.5 rounded-[10px]">
           <div className="flex items-center gap-2">
-            <div className="relative flex-1 grid grid-cols-8 border border-[#352744] bg-[#352744] p-[1px]">
+            <div className="relative flex-1 grid grid-cols-8 border border-[#352744] bg-[#352744] p-[1px] rounded-[3px]">
               {NAV_SECTIONS.map((section, idx) => {
                 const isDarkSquare = idx % 2 === 0;
                 const isActive = section.id === activeSection;
@@ -218,7 +201,7 @@ export function ChessNavigation({
                     aria-label={`Navigate to ${section.label}`}
                     aria-current={isActive ? 'page' : undefined}
                     className={`relative h-8 flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-[#352744] ${
-                      isDarkSquare ? 'bg-[#634D8F]' : 'bg-[#FAF7F2]'
+                      isDarkSquare ? 'bg-[#634D8F]/90' : 'bg-[#FAF7F2]/92'
                     }`}
                   >
                     <span
@@ -252,7 +235,7 @@ export function ChessNavigation({
               download={PROFILE.resume.downloadFilename}
               aria-label="Download Resume PDF"
               title="Download Resume"
-              className="w-8 h-8 shrink-0 flex items-center justify-center bg-[#5E478C] text-white hover:bg-[#352744] transition-colors"
+              className="w-8 h-8 shrink-0 rounded-[4px] flex items-center justify-center bg-[#5E478C] text-white hover:bg-[#352744] transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
             </a>

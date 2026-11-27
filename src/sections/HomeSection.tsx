@@ -82,9 +82,55 @@ export function HomeSection({onNavigate}: HomeSectionProps) {
 
         {/* HERO SPLIT: Layered Ivory & Blush Paper Intro on LEFT, Grand Origami Butterfly on RIGHT */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center pt-10 lg:pt-14">
-          {/* RIGHT ON DESKTOP: Grand 3D Butterfly */}
-          <div className="lg:col-span-5 lg:order-2 flex justify-center lg:justify-end">
-            <OrigamiButterfly onSettled={handleButterflySettled} />
+          {/* RIGHT ON DESKTOP: Grand 3D Butterfly with Delicate Orbital Glass Accents */}
+          <div className="lg:col-span-5 lg:order-2 relative flex justify-center lg:justify-end">
+            {/* Subtle orbital glass ring behind the butterfly */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            >
+              <div className="w-[300px] h-[300px] sm:w-[360px] sm:h-[360px] rounded-full border border-[#A99ACF]/35 bg-[#E9DFF5]/20 backdrop-blur-[4px] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]" />
+              <svg
+                viewBox="0 0 380 380"
+                className="absolute w-[330px] h-[330px] sm:w-[390px] sm:h-[390px] opacity-65"
+              >
+                <ellipse
+                  cx="190"
+                  cy="190"
+                  rx="176"
+                  ry="88"
+                  transform="rotate(-22 190 190)"
+                  fill="none"
+                  stroke="#A99ACF"
+                  strokeWidth="0.9"
+                  strokeDasharray="4 6"
+                />
+                <circle cx="52" cy="144" r="3.5" fill="#C9B5E8" />
+                <circle cx="328" cy="236" r="2.5" fill="#5E478C" />
+              </svg>
+            </div>
+
+            {/* Small floating frosted-glass accents */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:flex items-center gap-2 absolute top-3 right-4 lg:right-2 z-20 px-3 py-1.5 rounded-full glass-pill text-[11.5px] tracking-[0.14em] uppercase text-[#514064] font-medium"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#5E478C]" />
+              <span>origami · 3D fold</span>
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="hidden sm:block absolute bottom-4 left-2 lg:left-4 z-20 px-3 py-1 rounded-full glass-blush text-[11.5px] tracking-[0.12em] text-[#514064]"
+            >
+              <span style={{fontFamily: 'var(--font-note)'}} className="text-base text-[#5E478C]">
+                strategy &amp; curiosity
+              </span>
+            </div>
+
+            <div className="relative z-10">
+              <OrigamiButterfly onSettled={handleButterflySettled} />
+            </div>
           </div>
 
           {/* LEFT ON DESKTOP: Layered Fine Stationery Sheet holding the Introduction */}

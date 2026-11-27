@@ -137,10 +137,8 @@ export const ABOUT_CONTENT = {
   annotation: 'notes on curiosity & craft',
   openingQuote: '“Curiosity rarely stays in one place.”',
   paragraphs: [
-    'Some days, it looks like a problem on a screen. Other days, it is a chessboard, a sheet of paper, or a question about how something works.',
-    "I like noticing connections between things that don't seem related at first — a chess move and a design decision, a paper fold and a satellite, a mathematical idea and a real-world problem.",
-    "I don't think everything has to lead somewhere straight away. Sometimes, the most interesting things begin with simply wanting to understand.",
-    "And that's probably what keeps me learning, building, and trying things I haven't tried before.",
+    'Some days it looks like a problem on a screen; other days it is a chessboard, a folded sheet of paper, or a question about how satellites trace the sky.',
+    'I enjoy finding quiet connections between engineering, mathematics, chess, origami, art, and space—where an algorithm feels like strategy and geometry feels like craft. Not everything has to lead somewhere immediately; often the best work begins with simply wanting to understand.',
   ],
   closingQuote:
     '“I like the space between what I know and what I haven\'t figured out yet.”',

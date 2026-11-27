@@ -1,38 +1,42 @@
 export interface ExploringEntry {
   id: string;
   topic: string;
-  date: string;
+  tag: string;
   note: string;
+  motif: 'pytorch' | 'geospatial' | 'orbital' | 'origami';
   linkLabel?: string;
   linkUrl?: string;
-  imageUrl?: string;
 }
 
 export const EXPLORING_ENTRIES: ExploringEntry[] = [
   {
     id: 'pytorch-ml',
     topic: 'AI / ML & PyTorch',
-    date: 'Ongoing · 2026',
-    note: 'Deepening hands-on fluency in PyTorch—moving from tabular gradient-boosted workflows toward neural architectures, training loops, and representation learning.',
-    linkLabel: 'GitHub Experiments',
+    tag: 'Ongoing · 2026',
+    note: 'Neural architectures, training loops, and representation learning.',
+    motif: 'pytorch',
+    linkLabel: 'GitHub',
     linkUrl: 'https://github.com/being4440',
   },
   {
     id: 'satellite-geospatial',
     topic: 'Satellite Imagery & Geospatial Intelligence',
-    date: 'Current Focus',
-    note: 'Exploring how multi-spectral Earth-observation imagery and spatial geometry reveal urban patterns, environmental change, and resource flows.',
+    tag: 'Current Focus',
+    note: 'Multi-spectral Earth observation and spatial pattern analysis.',
+    motif: 'geospatial',
   },
   {
     id: 'space-tech',
     topic: 'Small-Satellite Systems & Orbital Mechanics',
-    date: 'Continuing Study',
-    note: 'Continuing independent study in satellite subsystems, orbital geometry, and constellation visibility modeling.',
+    tag: 'Continuing Study',
+    note: 'CubeSat subsystems, orbital geometry, and constellation visibility.',
+    motif: 'orbital',
   },
   {
     id: 'creative-code',
     topic: 'Origami Geometry & Creative Computing',
-    date: 'Journal Notes',
-    note: 'Investigating how folding algorithms, CSS 3D kinematics, and tactile illustration can make technical interfaces feel human and memorable.',
+    tag: 'Journal Notes',
+    note: 'Folding mathematics, 3D motion, and tactile web craft.',
+    motif: 'origami',
   },
 ];
