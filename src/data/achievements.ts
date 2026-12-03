@@ -42,6 +42,15 @@ export const MAJOR_RECOGNITIONS: MajorRecognition[] = [
     detail: 'Team Intruders · 400+ registered teams',
   },
   {
+    id: 'inter-ves-chess-winner',
+    kind: 'winner',
+    badge: 'Chess Champion · 1st Prize',
+    title: 'Inter-VES Chess Competition — First Prize',
+    organisation: 'Vivekanand Education Society (VES)',
+    date: 'First Prize',
+    detail: 'Inter-VES Chess Competition Winner',
+  },
+  {
     id: 'ioqm-2022-23',
     kind: 'olympiad',
     badge: 'Mathematics Olympiad',

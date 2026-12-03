@@ -3,6 +3,7 @@ import {AnimatePresence, motion} from 'motion/react';
 import {
   Award,
   ChevronDown,
+  Crown,
   ExternalLink,
   FolderArchive,
   GraduationCap,
@@ -20,7 +21,7 @@ import {SectionHeading} from '../components/SectionHeading';
 export function AchievementsSection() {
   const [showArchiveList, setShowArchiveList] = useState(false);
 
-  const syrusWin = MAJOR_RECOGNITIONS.find((item) => item.kind === 'winner');
+  const winners = MAJOR_RECOGNITIONS.filter((item) => item.kind === 'winner');
   const otherMajor = MAJOR_RECOGNITIONS.filter((item) => item.kind !== 'winner');
 
   return (
@@ -51,32 +52,48 @@ export function AchievementsSection() {
           </a>
         </div>
 
-        {/* MAJOR RECOGNITIONS (5) */}
+        {/* MAJOR RECOGNITIONS */}
         <div className="mt-12 space-y-6">
-          {syrusWin && (
-            <motion.article
-              initial={{opacity: 0, y: 12}}
-              whileInView={{opacity: 1, y: 0}}
-              viewport={{once: true, margin: '-50px'}}
-              transition={{duration: 0.5, ease: [0.22, 1, 0.36, 1]}}
-              className="stationery-card card-plum stationery-card-lift p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-            >
-              <div>
-                <div className="flex items-center gap-2 text-[12.5px] uppercase tracking-[0.14em] text-[#E9DFF5] font-semibold">
-                  <Trophy className="w-4 h-4" />
-                  <span>{syrusWin.badge}</span>
-                </div>
-                <h3 className="mt-2 font-serif text-[clamp(1.65rem,2.2vw,2.05rem)] font-semibold text-[#FAF7F2]">
-                  {syrusWin.title}
-                </h3>
-                <p className="mt-1 text-[15px] text-[#E9DFF5]">
-                  {syrusWin.organisation} · {syrusWin.detail}
-                </p>
-              </div>
-              <span className="self-start sm:self-center text-[13.5px] uppercase tracking-[0.14em] text-[#F5F0FA] font-semibold tabular-nums shrink-0">
-                {syrusWin.date}
-              </span>
-            </motion.article>
+          {winners.length > 0 && (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              {winners.map((winItem, idx) => {
+                const isChess = winItem.id.includes('chess');
+                return (
+                  <motion.article
+                    key={winItem.id}
+                    initial={{opacity: 0, y: 12}}
+                    whileInView={{opacity: 1, y: 0}}
+                    viewport={{once: true, margin: '-50px'}}
+                    transition={{
+                      duration: 0.5,
+                      delay: idx * 0.06,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="stationery-card card-plum stationery-card-lift p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  >
+                    <div>
+                      <div className="flex items-center gap-2 text-[12.5px] uppercase tracking-[0.14em] text-[#E9DFF5] font-semibold">
+                        {isChess ? (
+                          <Crown className="w-4 h-4 shrink-0" />
+                        ) : (
+                          <Trophy className="w-4 h-4 shrink-0" />
+                        )}
+                        <span>{winItem.badge}</span>
+                      </div>
+                      <h3 className="mt-2 font-serif text-[clamp(1.45rem,1.9vw,1.85rem)] leading-snug font-semibold text-[#FAF7F2]">
+                        {winItem.title}
+                      </h3>
+                      <p className="mt-1 text-[14.5px] text-[#E9DFF5]">
+                        {winItem.organisation} · {winItem.detail}
+                      </p>
+                    </div>
+                    <span className="self-start sm:self-center text-[13px] uppercase tracking-[0.14em] text-[#F5F0FA] font-semibold tabular-nums shrink-0">
+                      {winItem.date}
+                    </span>
+                  </motion.article>
+                );
+              })}
+            </div>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

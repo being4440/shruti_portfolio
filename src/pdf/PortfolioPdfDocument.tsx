@@ -461,7 +461,7 @@ export function PortfolioPdfDocument({
 }: PortfolioPdfDocumentProps) {
   const featured = PROJECTS.filter((p) => p.featured);
   const moreProjects = PROJECTS.filter((p) => !p.featured);
-  const syrusWin = MAJOR_RECOGNITIONS.find((item) => item.kind === 'winner');
+  const winners = MAJOR_RECOGNITIONS.filter((item) => item.kind === 'winner');
   const otherMajor = MAJOR_RECOGNITIONS.filter((item) => item.kind !== 'winner');
 
   return (
@@ -830,14 +830,14 @@ export function PortfolioPdfDocument({
           <Text style={s.sectionTitle}>Milestones &amp; Credentials.</Text>
         </View>
 
-        {syrusWin && (
-          <View style={s.cardPlum} wrap={false}>
+        {winners.map((winItem) => (
+          <View key={winItem.id} style={s.cardPlum} wrap={false}>
             <View style={s.rowBetween}>
               <Text style={[s.kickerSmall, s.rowLeft, {color: '#DCCEF0'}]}>
-                {syrusWin.badge}
+                {winItem.badge}
               </Text>
               <Text style={[s.rowRight, {fontSize: 8.5, color: '#E9DFF5'}]}>
-                {syrusWin.date}
+                {winItem.date}
               </Text>
             </View>
             <Text
@@ -849,13 +849,13 @@ export function PortfolioPdfDocument({
                 marginTop: 2,
               }}
             >
-              {syrusWin.title}
+              {winItem.title}
             </Text>
             <Text style={{fontSize: 8.8, color: '#E9DFF5', marginTop: 2}}>
-              {syrusWin.organisation} · {syrusWin.detail}
+              {winItem.organisation} · {winItem.detail}
             </Text>
           </View>
-        )}
+        ))}
 
         <View style={s.cardIvory} wrap={false}>
           {otherMajor.map((item, idx) => (
