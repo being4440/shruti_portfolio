@@ -5,6 +5,7 @@ import {SectionHeading} from '../components/SectionHeading';
 import {Footer} from '../components/Footer';
 import {MiniOrigamiButterfly} from '../components/MiniOrigamiButterfly';
 import {PortfolioPdfButton} from '../components/PortfolioPdfButton';
+import {CuriosityFieldGuide} from '../components/CuriosityFieldGuide';
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
@@ -121,6 +122,8 @@ export function ContactSection() {
             </div>
           </div>
         </div>
+
+        <CuriosityFieldGuide />
 
         <Footer />
       </div>
