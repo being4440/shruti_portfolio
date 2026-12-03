@@ -60,8 +60,7 @@ function readStoredDiscoveries(): DiscoveryState {
       'chessboard-alive': parsed['chessboard-alive'] === true,
       'butterfly-effect': parsed['butterfly-effect'] === true,
       piano: parsed.piano === true,
-      // Fibonacci is not yet implemented; keep uncompleted until built
-      fibonacci: false,
+      fibonacci: parsed.fibonacci === true,
     };
   } catch {
     return DEFAULT_STATE;
@@ -203,8 +202,35 @@ export function FieldGuideDiscoveryProvider({
     return () => observer.disconnect();
   }, [isPianoOpen, markDiscovered]);
 
+  // 6. Fibonacci: genuine completion only when depth >= 8 and >= 2 visual modes explored
+  useEffect(() => {
+    const onFibonacciExplore = (event: Event) => {
+      const detail = (
+        event as CustomEvent<{depth?: number; patternCount?: number}>
+      ).detail;
+      if (
+        detail &&
+        typeof detail.depth === 'number' &&
+        detail.depth >= 8 &&
+        typeof detail.patternCount === 'number' &&
+        detail.patternCount >= 2
+      ) {
+        markDiscovered('fibonacci');
+      }
+    };
+    window.addEventListener('curiosity:fibonacci-explored', onFibonacciExplore);
+    return () =>
+      window.removeEventListener(
+        'curiosity:fibonacci-explored',
+        onFibonacciExplore,
+      );
+  }, [markDiscovered]);
+
   const value = useMemo<FieldGuideDiscoveryContextValue>(() => {
-    const discoveredCount = Object.values(discovered).filter(Boolean).length;
+    const discoveredCount = Math.min(
+      6,
+      Object.values(discovered).filter(Boolean).length,
+    );
     return {
       discovered,
       discoveredCount,

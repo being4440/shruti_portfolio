@@ -1,13 +1,12 @@
 import {useState, type CSSProperties} from 'react';
+import {AnimatePresence, motion} from 'motion/react';
 import {
   Check,
   ChevronDown,
   CircleDashed,
-  Clock,
-  Crown,
-  KeyboardMusic,
+  Layers,
+  Music,
   Origami,
-  ScrollText,
   Shell,
   Sparkles,
 } from 'lucide-react';
@@ -21,7 +20,6 @@ interface FieldGuideEntry {
   id: FieldGuideEntryId;
   name: string;
   instruction: string;
-  implemented: boolean;
   iconKey:
     | 'paper-universe'
     | 'chaos-mode'
@@ -36,8 +34,7 @@ const FIELD_GUIDE_ENTRIES: FieldGuideEntry[] = [
     id: 'paper-universe',
     name: 'Paper Universe',
     instruction:
-      'Open A Final Experiment at the bottom of the page, click Crumble This Portfolio, and watch it fold into a paper ball.',
-    implemented: true,
+      'Open Paper Universe in the Playground and watch the portfolio crumble into a paper ball.',
     iconKey: 'paper-universe',
   },
   {
@@ -45,42 +42,56 @@ const FIELD_GUIDE_ENTRIES: FieldGuideEntry[] = [
     name: 'Chaos Mode',
     instruction:
       'Click the main portfolio logo 5 times within 3 seconds, or press Shift + C.',
-    implemented: true,
     iconKey: 'chaos-mode',
   },
   {
     id: 'chessboard-alive',
     name: 'Chessboard Is Alive',
     instruction:
-      'Find the tiny chess knight near the footer and click it 3 times within 3 seconds, or type knight.',
-    implemented: true,
+      'Find the tiny chess knight near the footer and click it 3 times, or type knight.',
     iconKey: 'chessboard-alive',
   },
   {
     id: 'butterfly-effect',
     name: 'Butterfly Effect',
     instruction:
-      'Click the 3D butterfly 5 times within 3 seconds, or press Shift + B.',
-    implemented: true,
+      'Click the existing 3D butterfly 5 times within 3 seconds, or press Shift + B.',
     iconKey: 'butterfly-effect',
   },
   {
     id: 'piano',
     name: 'Piano',
     instruction:
-      'Type C → E → G → C on your keyboard to reveal the hidden piano.',
-    implemented: true,
+      'Type C → E → G → C on your keyboard to reveal the hidden piano. Then play its musical sequence to unlock the message.',
     iconKey: 'piano',
   },
   {
     id: 'fibonacci',
     name: 'Fibonacci',
     instruction:
-      'Not yet implemented in this portfolio — no Fibonacci experiment is active yet.',
-    implemented: false,
+      'Open Fibonacci in the Playground, increase recursion depth to 8 or more, and explore at least two visual patterns.',
     iconKey: 'fibonacci',
   },
 ];
+
+function ChessKnightIcon({className}: {className?: string}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M7 20h10" />
+      <path d="M8 20c0-3.5 1.8-5.2 2.4-7.2-1.8.4-3.1.2-4-.7-.5-.5-.6-1.4-.1-2.2L9.4 5.5 10.5 3l3.1 1.7c2.9.8 4.9 3.6 4.9 7.3 0 3.2-1.5 5.4-1.5 8" />
+      <circle cx="10.5" cy="7.5" r="0.6" fill="currentColor" />
+    </svg>
+  );
+}
 
 function EntryIcon({
   iconKey,
@@ -91,15 +102,15 @@ function EntryIcon({
 }) {
   switch (iconKey) {
     case 'paper-universe':
-      return <ScrollText className={className} aria-hidden="true" />;
+      return <Layers className={className} aria-hidden="true" />;
     case 'chaos-mode':
       return <Sparkles className={className} aria-hidden="true" />;
     case 'chessboard-alive':
-      return <Crown className={className} aria-hidden="true" />;
+      return <ChessKnightIcon className={className} />;
     case 'butterfly-effect':
       return <Origami className={className} aria-hidden="true" />;
     case 'piano':
-      return <KeyboardMusic className={className} aria-hidden="true" />;
+      return <Music className={className} aria-hidden="true" />;
     case 'fibonacci':
       return <Shell className={className} aria-hidden="true" />;
   }
@@ -117,6 +128,8 @@ interface GuideThemePalette {
   iconBg: string;
   doneInk: string;
   doneBg: string;
+  completionBg: string;
+  completionBorder: string;
 }
 
 const GUIDE_PALETTES: Record<PortfolioTheme, GuideThemePalette> = {
@@ -132,6 +145,8 @@ const GUIDE_PALETTES: Record<PortfolioTheme, GuideThemePalette> = {
     iconBg: '#E8D9F5',
     doneInk: '#2F5B48',
     doneBg: 'rgba(51, 78, 65, 0.1)',
+    completionBg: 'rgba(232, 217, 245, 0.65)',
+    completionBorder: 'rgba(118, 81, 143, 0.34)',
   },
   'midnight-ocean': {
     surfaceBg: '#151F5C',
@@ -145,6 +160,8 @@ const GUIDE_PALETTES: Record<PortfolioTheme, GuideThemePalette> = {
     iconBg: '#1C2C70',
     doneInk: '#8DF0C8',
     doneBg: 'rgba(141, 240, 200, 0.14)',
+    completionBg: 'rgba(28, 44, 112, 0.72)',
+    completionBorder: 'rgba(132, 164, 255, 0.36)',
   },
   'minty-pop': {
     surfaceBg: '#F4FFFA',
@@ -158,6 +175,8 @@ const GUIDE_PALETTES: Record<PortfolioTheme, GuideThemePalette> = {
     iconBg: '#DDF7EE',
     doneInk: '#26614F',
     doneBg: 'rgba(56, 124, 104, 0.12)',
+    completionBg: 'rgba(221, 247, 238, 0.72)',
+    completionBorder: 'rgba(56, 124, 104, 0.32)',
   },
 };
 
@@ -166,6 +185,7 @@ export function CuriosityFieldGuide() {
   const {theme} = useTheme();
   const {discovered, discoveredCount, totalCount} = useFieldGuideDiscovery();
   const c = GUIDE_PALETTES[theme] ?? GUIDE_PALETTES.lavender;
+  const allDiscovered = discoveredCount === totalCount;
 
   return (
     <div
@@ -186,7 +206,7 @@ export function CuriosityFieldGuide() {
           color: c.heading,
           backgroundColor: isExpanded ? c.surfaceHoverBg : 'transparent',
         }}
-        className="w-full px-5 py-4 sm:px-7 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer rounded-[8px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="w-full px-5 py-4 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer rounded-[8px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         <div className="min-w-0 space-y-1">
           <h3 className="font-serif italic text-[1.28rem] sm:text-[1.45rem] leading-snug font-semibold text-balance">
@@ -196,17 +216,17 @@ export function CuriosityFieldGuide() {
             style={{color: c.muted}}
             className="text-[13.5px] sm:text-[14.5px] leading-relaxed"
           >
-            Six little experiments are hiding around this portfolio. Here&rsquo;s
+            Six little experiments are hiding around this portfolio. Here&apos;s
             how to find them.
           </p>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
           <span
             style={{color: c.accent}}
-            className="text-[12.5px] sm:text-[13px] font-semibold tracking-[0.04em] tabular-nums whitespace-nowrap"
+            className="text-[12.5px] sm:text-[13px] font-semibold tracking-[0.02em] tabular-nums whitespace-nowrap"
           >
-            {discoveredCount}/{totalCount} discovered
+            Your curiosity log: {discoveredCount} / {totalCount} discovered.
           </span>
           <ChevronDown
             style={{color: c.accent}}
@@ -275,7 +295,7 @@ export function CuriosityFieldGuide() {
                           <Check className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Discovered</span>
                         </span>
-                      ) : entry.implemented ? (
+                      ) : (
                         <span
                           style={{color: c.muted}}
                           className="inline-flex items-center gap-1 text-[11.5px] font-medium tracking-[0.03em] whitespace-nowrap opacity-80"
@@ -286,22 +306,12 @@ export function CuriosityFieldGuide() {
                           />
                           <span>Hidden</span>
                         </span>
-                      ) : (
-                        <span
-                          style={{color: c.muted}}
-                          className="inline-flex items-center gap-1 text-[11.5px] font-medium tracking-[0.03em] whitespace-nowrap opacity-75"
-                        >
-                          <Clock className="w-3 h-3" aria-hidden="true" />
-                          <span>Not active yet</span>
-                        </span>
                       )}
                     </div>
 
                     <p
                       style={{color: c.body}}
-                      className={`text-[13.5px] sm:text-[14px] leading-[1.55] ${
-                        entry.implemented ? '' : 'opacity-80'
-                      }`}
+                      className="text-[13.5px] sm:text-[14px] leading-[1.55]"
                     >
                       {entry.instruction}
                     </p>
@@ -310,6 +320,39 @@ export function CuriosityFieldGuide() {
               );
             })}
           </ul>
+
+          {/* Subtle Completion Banner (only when all 6 experiments are genuinely discovered) */}
+          <AnimatePresence>
+            {allDiscovered && (
+              <motion.div
+                key="field-guide-complete"
+                initial={{opacity: 0, y: 8}}
+                animate={{opacity: 1, y: 0}}
+                exit={{opacity: 0}}
+                transition={{duration: 0.45, ease: [0.22, 1, 0.36, 1]}}
+                style={{
+                  backgroundColor: c.completionBg,
+                  borderColor: c.completionBorder,
+                }}
+                className="mt-4 rounded-[8px] border px-4 py-3.5 sm:px-5 sm:py-4 text-center space-y-1"
+                aria-live="polite"
+              >
+                <p
+                  style={{color: c.heading}}
+                  className="font-serif italic text-[1.12rem] sm:text-[1.24rem] font-semibold leading-snug"
+                >
+                  Well, you certainly don&apos;t just scroll through things.
+                </p>
+                <p
+                  style={{color: c.muted}}
+                  className="text-[13px] sm:text-[13.5px] leading-relaxed"
+                >
+                  Six little experiments. One very curious visitor. Thanks for
+                  exploring.
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       )}
     </div>
