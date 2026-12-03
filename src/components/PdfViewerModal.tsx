@@ -19,7 +19,8 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 interface PdfViewerModalProps {
   isOpen: boolean;
   onClose: () => void;
-  pdfUrl: string;
+  pdfUrl: string | null;
+  isGenerating?: boolean;
   downloadFilename: string;
   title: string;
 }
@@ -111,6 +112,7 @@ export function PdfViewerModal({
   isOpen,
   onClose,
   pdfUrl,
+  isGenerating = false,
   downloadFilename,
   title,
 }: PdfViewerModalProps) {
@@ -183,6 +185,14 @@ export function PdfViewerModal({
   // Load PDF document
   useEffect(() => {
     if (!isOpen) return;
+
+    if (!pdfUrl) {
+      setIsLoadingDoc(true);
+      setErrorMessage(null);
+      setPdfDoc(null);
+      setNumPages(0);
+      return;
+    }
 
     let cancelled = false;
     let loadedDoc: pdfjsLib.PDFDocumentProxy | null = null;
@@ -311,8 +321,8 @@ export function PdfViewerModal({
         className="w-[min(100%,1000px)] md:min-w-[680px] h-[min(92vh,920px)] min-h-0 flex flex-col rounded-[10px] overflow-hidden bg-[#F5F0E9] border border-[#A99ACF]/55 shadow-[0_24px_60px_rgba(53,39,68,0.28)]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Compact Lavender Glassmorphic Toolbar */}
-        <header className="glass-lavender rounded-none border-0 border-b border-[#514064]/18 px-3 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+        {/* Top Compact Lavender Toolbar */}
+        <header className="bg-[#EDE3F7] border-b border-[#C9B6DC] px-3 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <h2
               id="pdf-viewer-title"
@@ -382,27 +392,36 @@ export function PdfViewerModal({
             </div>
 
             {/* Download Real PDF */}
-            <a
-              href={pdfUrl}
-              download={downloadFilename}
-              className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#514064] text-white text-[13px] font-medium hover:bg-[#352744] transition-colors whitespace-nowrap"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download PDF</span>
-            </a>
+            {pdfUrl ? (
+              <a
+                href={pdfUrl}
+                download={downloadFilename}
+                className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#514064] text-white text-[13px] font-medium hover:bg-[#352744] transition-colors whitespace-nowrap"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download PDF</span>
+              </a>
+            ) : (
+              <span className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#514064]/50 text-white text-[13px] font-medium whitespace-nowrap">
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <span>Preparing...</span>
+              </span>
+            )}
 
             {/* Open in New Tab */}
-            <a
-              href={pdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open PDF in a new tab"
-              title="Open PDF in a new tab"
-              className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-[#514064]/35 bg-[#FAF7F2]/90 text-[13px] font-medium text-[#352744] hover:bg-[#E9DFF5] transition-colors whitespace-nowrap"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Open Tab</span>
-            </a>
+            {pdfUrl && (
+              <a
+                href={pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open PDF in a new tab"
+                title="Open PDF in a new tab"
+                className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-[#514064]/35 bg-[#FAF7F2]/90 text-[13px] font-medium text-[#352744] hover:bg-[#E9DFF5] transition-colors whitespace-nowrap"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Open Tab</span>
+              </a>
+            )}
 
             {/* Close */}
             <button
@@ -421,40 +440,44 @@ export function PdfViewerModal({
           ref={stageRef}
           className="flex-1 min-h-0 min-w-0 w-full overflow-y-auto overflow-x-auto bg-gradient-to-b from-[#EFE9F5] via-[#F5F0E9] to-[#EDE5F4] p-3 sm:p-6 flex flex-col"
         >
-          {isLoadingDoc && (
+          {(isLoadingDoc || isGenerating) && (
             <div className="my-auto mx-auto flex flex-col items-center gap-3 text-[#514064] py-12">
               <Loader2 className="w-7 h-7 animate-spin text-[#5E478C]" />
               <p className="font-serif italic text-xl">
-                Opening document pages...
+                {isGenerating
+                  ? 'Preparing latest Lavender portfolio PDF...'
+                  : 'Opening document pages...'}
               </p>
             </div>
           )}
 
-          {errorMessage && !isLoadingDoc && (
+          {errorMessage && !isLoadingDoc && !isGenerating && (
             <div className="my-auto mx-auto max-w-md stationery-card card-ivory elevation-2 p-6 text-center space-y-4">
               <FileWarning className="w-8 h-8 text-[#8F4A3C] mx-auto" />
               <p className="text-[15px] leading-relaxed text-[#352744]">
                 {errorMessage}
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <a
-                  href={pdfUrl}
-                  download={downloadFilename}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] bg-[#514064] text-white text-[14px] font-medium hover:bg-[#352744]"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download PDF</span>
-                </a>
-                <a
-                  href={pdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] border border-[#514064] text-[#352744] text-[14px] font-medium hover:bg-[#E9DFF5]"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  <span>Open in New Tab</span>
-                </a>
-              </div>
+              {pdfUrl && (
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  <a
+                    href={pdfUrl}
+                    download={downloadFilename}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] bg-[#514064] text-white text-[14px] font-medium hover:bg-[#352744]"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Download PDF</span>
+                  </a>
+                  <a
+                    href={pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] border border-[#514064] text-[#352744] text-[14px] font-medium hover:bg-[#E9DFF5]"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    <span>Open in New Tab</span>
+                  </a>
+                </div>
+              )}
             </div>
           )}
 

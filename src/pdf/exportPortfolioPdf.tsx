@@ -43,27 +43,46 @@ async function ensureFontsPreloaded(origin: string): Promise<void> {
   );
 }
 
+let cachedBlobUrlPromise: Promise<string> | null = null;
+
 /**
- * Generates and downloads Shruti_Awasthi_Portfolio.pdf with embedded fonts,
- * portrait asset, clickable hyperlinks, and the static fully-unfolded origami butterfly.
+ * Generates the latest portfolio PDF strictly in the Lavender theme
+ * (independent of the active web theme) and returns a reusable object URL.
+ */
+export function getOrCreatePortfolioPdfBlobUrl(): Promise<string> {
+  if (cachedBlobUrlPromise) return cachedBlobUrlPromise;
+
+  cachedBlobUrlPromise = (async () => {
+    const origin = window.location.origin;
+    registerPortfolioPdfFonts(origin);
+
+    const primaryPortraitPath =
+      PROFILE.portraitUrl || PROFILE.portraitPhotos[0]?.src || null;
+
+    const [portraitDataUrl] = await Promise.all([
+      primaryPortraitPath ? loadImageAsDataUrl(primaryPortraitPath) : null,
+      ensureFontsPreloaded(origin),
+    ]);
+
+    const blob = await pdf(
+      <PortfolioPdfDocument portraitDataUrl={portraitDataUrl} />,
+    ).toBlob();
+
+    return URL.createObjectURL(blob);
+  })().catch((err) => {
+    cachedBlobUrlPromise = null;
+    throw err;
+  });
+
+  return cachedBlobUrlPromise;
+}
+
+/**
+ * Generates and downloads Shruti_Awasthi_Portfolio_2026.pdf in the Lavender theme
+ * with embedded fonts, portrait asset, clickable hyperlinks, and unfolded origami butterfly.
  */
 export async function exportCompletePortfolioPdf(): Promise<void> {
-  const origin = window.location.origin;
-  registerPortfolioPdfFonts(origin);
-
-  const primaryPortraitPath =
-    PROFILE.portraitUrl || PROFILE.portraitPhotos[0]?.src || null;
-
-  const [portraitDataUrl] = await Promise.all([
-    primaryPortraitPath ? loadImageAsDataUrl(primaryPortraitPath) : null,
-    ensureFontsPreloaded(origin),
-  ]);
-
-  const blob = await pdf(
-    <PortfolioPdfDocument portraitDataUrl={portraitDataUrl} />,
-  ).toBlob();
-
-  const blobUrl = URL.createObjectURL(blob);
+  const blobUrl = await getOrCreatePortfolioPdfBlobUrl();
   const link = document.createElement('a');
   link.href = blobUrl;
   link.download = 'Shruti_Awasthi_Portfolio_2026.pdf';
@@ -71,8 +90,4 @@ export async function exportCompletePortfolioPdf(): Promise<void> {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-
-  window.setTimeout(() => {
-    URL.revokeObjectURL(blobUrl);
-  }, 4000);
 }

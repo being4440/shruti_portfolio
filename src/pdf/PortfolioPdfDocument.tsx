@@ -80,19 +80,19 @@ export function registerPortfolioPdfFonts(origin: string) {
 }
 
 const C = {
-  cream: '#FAF7F2',
-  ivory: '#F5F0E9',
-  lavender: '#F0E9F8',
-  lavenderBase: '#E9DFF5',
-  blush: '#F6EAF0',
-  plum: '#352744',
-  darkViolet: '#514064',
-  mutedViolet: '#72627F',
-  accentViolet: '#5E478C',
-  sageInk: '#334E41',
-  terracotta: '#8F4A3C',
-  border: '#C9BBD8',
-  borderLight: '#E1D8EC',
+  cream: '#F4ECFA',
+  ivory: '#FAF6FD',
+  lavender: '#E8D9F5',
+  lavenderBase: '#E9E1F5',
+  blush: '#F3E5F4',
+  plum: '#30243D',
+  darkViolet: '#76518F',
+  mutedViolet: '#594B68',
+  accentViolet: '#76518F',
+  sageInk: '#6D4E8E',
+  terracotta: '#8A4A7C',
+  border: '#C9B6DC',
+  borderLight: '#DDD0EF',
   white: '#FFFFFF',
 };
 
