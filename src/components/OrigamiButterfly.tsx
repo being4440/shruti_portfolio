@@ -484,17 +484,24 @@ export function OrigamiButterfly({
     sceneSyncRef.current = startOrRenderOnce;
 
     // ResizeObserver keeps projection crisp across responsive breakpoints
+    // Deferred via rAF so canvas dimension updates never re-trigger ResizeObserver in the same frame
+    let resizeRafId = 0;
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
       if (!entry || isDisposed) return;
       const w = Math.max(Math.round(entry.contentRect.width), 100);
       const h = Math.max(Math.round(entry.contentRect.height), 100);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h, false);
-      if (isStaticRef.current) {
-        renderer.render(scene, camera);
-      }
+      if (resizeRafId) cancelAnimationFrame(resizeRafId);
+      resizeRafId = requestAnimationFrame(() => {
+        resizeRafId = 0;
+        if (isDisposed) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+        if (isStaticRef.current) {
+          renderer.render(scene, camera);
+        }
+      });
     });
     resizeObserver.observe(mount);
 
@@ -504,6 +511,7 @@ export function OrigamiButterfly({
       isDisposed = true;
       sceneSyncRef.current = null;
       cancelAnimationFrame(frameId);
+      if (resizeRafId) cancelAnimationFrame(resizeRafId);
       window.clearTimeout(frameId);
       resizeObserver.disconnect();
 

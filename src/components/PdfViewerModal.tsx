@@ -136,16 +136,25 @@ export function PdfViewerModal({
     const stage = stageRef.current;
     if (!stage) return;
 
+    let rafId = 0;
     const measure = () => {
-      const padding = window.innerWidth < 640 ? 24 : 48;
-      const available = Math.max(260, stage.clientWidth - padding);
-      setContainerWidth(Math.min(available, 860));
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const padding = window.innerWidth < 640 ? 24 : 48;
+        const available = Math.max(260, stage.clientWidth - padding);
+        const nextWidth = Math.min(available, 860);
+        setContainerWidth((prev) => (prev === nextWidth ? prev : nextWidth));
+      });
     };
 
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(stage);
-    return () => observer.disconnect();
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, [isOpen]);
 
   // Lock body scroll and wire keyboard shortcuts while modal is open
