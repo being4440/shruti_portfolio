@@ -24,7 +24,7 @@ export const WORK_EXPERIENCE: WorkExperienceEntry[] = [
     role: 'Web Developer Intern',
     organisation: 'MyTravWay',
     location: 'Remote',
-    duration: 'Nov 2026 – Present · 3-month term',
+    duration: 'Nov 2026 – Present',
     statusBadge: 'Ongoing',
     sealCode: 'MTW · 26',
     responsibilities: [
