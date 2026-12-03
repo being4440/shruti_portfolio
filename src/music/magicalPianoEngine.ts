@@ -1,7 +1,6 @@
 import {
   CompositionNote,
-  MAGICAL_COMPOSITION,
-  MAGICAL_COMPOSITION_DURATION,
+  MAGIC_PERFORMANCES,
 } from './magicalComposition';
 
 interface ScheduledVoice {
@@ -59,6 +58,9 @@ export class MagicalPianoEngine {
   private masterGain: GainNode | null = null;
   private compressor: DynamicsCompressorNode | null = null;
 
+  private notes: CompositionNote[] = MAGIC_PERFORMANCES[0].notes;
+  private duration: number = MAGIC_PERFORMANCES[0].duration;
+
   private activeVoices = new Set<ScheduledVoice>();
   private nextNoteIndex = 0;
   private lookaheadTimer = 0;
@@ -77,6 +79,21 @@ export class MagicalPianoEngine {
   private onStateChangeCallback: ((snap: TimelineSnapshot) => void) | null =
     null;
 
+  public setPiece(piece: {notes: CompositionNote[]; duration: number}): void {
+    this.isPlaying = false;
+    this.isCompleted = false;
+    this.clearTimers();
+    this.stopScheduledVoices(0.025);
+    this.notes = piece.notes;
+    this.duration = piece.duration;
+    this.timelineTime = 0;
+    this.nextNoteIndex = 0;
+
+    const snap = this.getSnapshot();
+    this.onStateChangeCallback?.(snap);
+    this.onFrameCallback?.(snap);
+  }
+
   public subscribe(
     onFrame: (snap: TimelineSnapshot) => void,
     onStateChange: (snap: TimelineSnapshot) => void,
@@ -90,7 +107,7 @@ export class MagicalPianoEngine {
     let energy = 0;
     let lastNoteTime = -1;
 
-    for (const n of MAGICAL_COMPOSITION) {
+    for (const n of this.notes) {
       if (n.time <= this.timelineTime && n.time + Math.min(n.duration, 1.35) >= this.timelineTime) {
         const localProgress =
           (this.timelineTime - n.time) / Math.min(n.duration, 1.35);
@@ -107,7 +124,7 @@ export class MagicalPianoEngine {
       isMuted: this.isMuted,
       isCompleted: this.isCompleted,
       currentTime: this.timelineTime,
-      duration: MAGICAL_COMPOSITION_DURATION,
+      duration: this.duration,
       activeNotes,
       lastNoteTime,
       energy: Math.min(1, energy * 0.55),
@@ -179,7 +196,7 @@ export class MagicalPianoEngine {
   public async play(): Promise<void> {
     if (this.isPlaying) return;
 
-    if (this.isCompleted || this.timelineTime >= MAGICAL_COMPOSITION_DURATION) {
+    if (this.isCompleted || this.timelineTime >= this.duration) {
       this.timelineTime = 0;
       this.nextNoteIndex = 0;
       this.isCompleted = false;
@@ -252,14 +269,14 @@ export class MagicalPianoEngine {
   }
 
   public seek(targetTime: number): void {
-    const clamped = Math.max(0, Math.min(MAGICAL_COMPOSITION_DURATION, targetTime));
+    const clamped = Math.max(0, Math.min(this.duration, targetTime));
     const wasPlaying = this.isPlaying;
 
     this.clearTimers();
     this.stopScheduledVoices(0.05);
 
     this.timelineTime = clamped;
-    this.isCompleted = clamped >= MAGICAL_COMPOSITION_DURATION;
+    this.isCompleted = clamped >= this.duration;
     this.nextNoteIndex = this.findNextIndexAtOrAfter(clamped);
 
     if (wasPlaying && !this.isCompleted) {
@@ -282,12 +299,12 @@ export class MagicalPianoEngine {
   private findNextIndexAtOrAfter(timeSec: number): number {
     // At t=0 include initial notes; when resuming mid-piece strictly skip past already-passed notes
     const threshold = timeSec <= 0.001 ? -0.001 : timeSec;
-    for (let i = 0; i < MAGICAL_COMPOSITION.length; i++) {
-      if (MAGICAL_COMPOSITION[i].time >= threshold) {
+    for (let i = 0; i < this.notes.length; i++) {
+      if (this.notes[i].time >= threshold) {
         return i;
       }
     }
-    return MAGICAL_COMPOSITION.length;
+    return this.notes.length;
   }
 
   private scheduleAhead(): void {
@@ -300,8 +317,8 @@ export class MagicalPianoEngine {
     // Keep audioOffsetBase calibrated in case of minor RAF drift
     this.audioOffsetBase = nowCtx - currentMusicalPos;
 
-    while (this.nextNoteIndex < MAGICAL_COMPOSITION.length) {
-      const note = MAGICAL_COMPOSITION[this.nextNoteIndex];
+    while (this.nextNoteIndex < this.notes.length) {
+      const note = this.notes[this.nextNoteIndex];
       if (note.time > currentMusicalPos + horizonSec) break;
 
       const scheduleAt = Math.max(
@@ -440,12 +457,9 @@ export class MagicalPianoEngine {
       const dt = Math.min(0.1, Math.max(0, (nowMs - this.lastWallMs) / 1000));
       this.lastWallMs = nowMs;
 
-      this.timelineTime = Math.min(
-        MAGICAL_COMPOSITION_DURATION,
-        this.timelineTime + dt,
-      );
+      this.timelineTime = Math.min(this.duration, this.timelineTime + dt);
 
-      if (this.timelineTime >= MAGICAL_COMPOSITION_DURATION) {
+      if (this.timelineTime >= this.duration) {
         this.isPlaying = false;
         this.isCompleted = true;
         this.clearTimers();

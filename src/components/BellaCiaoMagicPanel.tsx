@@ -1,10 +1,12 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {AnimatePresence, motion} from 'motion/react';
 import {Pause, Play, RotateCcw, Sparkles, X} from 'lucide-react';
+import {PortfolioTheme, useTheme} from '../context/ThemeContext';
 import {
   MAGIC_BLACK_KEYS,
+  MAGIC_PERFORMANCES,
   MAGIC_WHITE_KEYS,
-  MAGICAL_COMPOSITION_DURATION,
+  MagicPerformancePiece,
 } from '../music/magicalComposition';
 import {
   MagicalPianoEngine,
@@ -28,6 +30,12 @@ interface SparkleParticle {
   glyph?: '♪' | '♫';
 }
 
+const SURROUND_GLOW: Record<PortfolioTheme, string> = {
+  lavender: 'rgba(18, 10, 32, 0.72)',
+  'midnight-ocean': 'rgba(6, 12, 34, 0.78)',
+  'minty-pop': 'rgba(22, 36, 33, 0.68)',
+};
+
 function formatMMSS(seconds: number): string {
   const clamped = Math.max(0, Math.round(seconds));
   const mins = Math.floor(clamped / 60);
@@ -41,6 +49,14 @@ export function BellaCiaoMagicPanel({
   isOpen,
   onClose,
 }: BellaCiaoMagicPanelProps) {
+  const {theme} = useTheme();
+  const backdropTint = SURROUND_GLOW[theme] ?? SURROUND_GLOW.lavender;
+
+  // Collection starts with Bella Ciao only; "✨ Add More Sprinkle" reveals A Little Wizardry
+  const [sprinkleExpanded, setSprinkleExpanded] = useState(false);
+  const [activePieceId, setActivePieceId] =
+    useState<MagicPerformancePiece['id']>('bella-ciao');
+
   const [isPlaying, setIsPlaying] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
   const [displaySecond, setDisplaySecond] = useState(0);
@@ -58,7 +74,20 @@ export function BellaCiaoMagicPanel({
   const lastSigRef = useRef('');
   const lastNoteTimeRef = useRef(-1);
   const particlesRef = useRef<SparkleParticle[]>([]);
-  const canvasDimsRef = useRef({w: 560, h: 360, dpr: 1});
+  const canvasDimsRef = useRef({w: 560, h: 420, dpr: 1});
+
+  const visiblePerformances = useMemo(
+    () =>
+      sprinkleExpanded ? MAGIC_PERFORMANCES : MAGIC_PERFORMANCES.slice(0, 1),
+    [sprinkleExpanded],
+  );
+
+  const activePiece = useMemo(
+    () =>
+      MAGIC_PERFORMANCES.find((p) => p.id === activePieceId) ??
+      MAGIC_PERFORMANCES[0],
+    [activePieceId],
+  );
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -85,7 +114,6 @@ export function BellaCiaoMagicPanel({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      // Settle / clear particles when stopped or closed
       if (!snap || (!snap.isPlaying && snap.currentTime === 0)) {
         particlesRef.current = [];
         ctx.restore();
@@ -96,22 +124,22 @@ export function BellaCiaoMagicPanel({
         snap.isPlaying &&
         !reducedMotionRef.current &&
         snap.lastNoteTime > lastNoteTimeRef.current &&
-        particlesRef.current.length < 34
+        particlesRef.current.length < 36
       ) {
         lastNoteTimeRef.current = snap.lastNoteTime;
         const burst = 1 + (snap.energy > 0.45 ? 1 : 0);
         for (let i = 0; i < burst; i++) {
           particlesRef.current.push({
-            x: 0.14 + Math.random() * 0.72,
+            x: 0.12 + Math.random() * 0.76,
             y: 0.62 + Math.random() * 0.14,
             vx: (Math.random() - 0.5) * 0.036,
             vy: -0.068 - Math.random() * 0.055,
             r: 1.3 + Math.random() * 1.9,
-            alpha: 0.52 + Math.random() * 0.36,
+            alpha: 0.54 + Math.random() * 0.36,
             life: 0,
             maxLife: 1.8 + Math.random() * 1.1,
             glyph:
-              i === 0 && Math.random() > 0.46
+              i === 0 && Math.random() > 0.45
                 ? Math.random() > 0.5
                   ? '♪'
                   : '♫'
@@ -126,7 +154,6 @@ export function BellaCiaoMagicPanel({
 
       if (!reducedMotionRef.current) {
         const alive: SparkleParticle[] = [];
-        // When paused, freeze particle progression cleanly
         const step = snap.isPlaying ? dt : 0;
 
         ctx.textAlign = 'center';
@@ -168,9 +195,11 @@ export function BellaCiaoMagicPanel({
     [],
   );
 
-  // Manage single AudioContext engine cleanly across mount/unmount & open/close
+  // Manage single AudioContext engine cleanly across open/close lifecycle
   useEffect(() => {
     if (!isOpen) {
+      setSprinkleExpanded(false);
+      setActivePieceId('bella-ciao');
       lastSecRef.current = 0;
       lastSigRef.current = '';
       lastNoteTimeRef.current = -1;
@@ -183,6 +212,7 @@ export function BellaCiaoMagicPanel({
     }
 
     const engine = new MagicalPianoEngine();
+    engine.setPiece(MAGIC_PERFORMANCES[0]);
     engineRef.current = engine;
     let lastDrawMs = performance.now();
 
@@ -218,7 +248,7 @@ export function BellaCiaoMagicPanel({
             : 1;
         ornamentRef.current.style.transform = `scale(${pulseScale})`;
         ornamentRef.current.style.opacity = snap.isPlaying
-          ? `${0.78 + snap.energy * 0.22}`
+          ? `${0.8 + snap.energy * 0.2}`
           : '0.68';
       }
     };
@@ -245,7 +275,7 @@ export function BellaCiaoMagicPanel({
     };
   }, [drawSparkles, isOpen]);
 
-  // Size particle canvas sharply to the overlay panel
+  // Size sparkle canvas to overlay container
   useEffect(() => {
     if (!isOpen) return;
     const panel = panelRef.current;
@@ -266,14 +296,13 @@ export function BellaCiaoMagicPanel({
     const ro = new ResizeObserver(resize);
     ro.observe(panel);
     return () => ro.disconnect();
-  }, [isOpen]);
+  }, [isOpen, sprinkleExpanded, activePieceId]);
 
   const handleClose = useCallback(() => {
     engineRef.current?.stopAndReset();
     onClose();
   }, [onClose]);
 
-  // Capture Escape so closing the magic panel immediately silences audio without dropping the user unexpectedly
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -286,6 +315,23 @@ export function BellaCiaoMagicPanel({
     window.addEventListener('keydown', onKeyDown, true);
     return () => window.removeEventListener('keydown', onKeyDown, true);
   }, [handleClose, isOpen]);
+
+  const handleSwitchPerformance = (piece: MagicPerformancePiece) => {
+    if (piece.id === activePieceId) return;
+    // Immediately stop previous performance before switching (no autoplay)
+    lastNoteTimeRef.current = -1;
+    particlesRef.current = [];
+    lastSecRef.current = 0;
+    lastSigRef.current = '';
+    setDisplaySecond(0);
+    setLitNotes({});
+    engineRef.current?.setPiece(piece);
+    setActivePieceId(piece.id);
+  };
+
+  const handleAddMoreSprinkle = () => {
+    setSprinkleExpanded(true);
+  };
 
   const handlePlayOrResume = () => {
     void engineRef.current?.play();
@@ -301,10 +347,8 @@ export function BellaCiaoMagicPanel({
     void engineRef.current?.replay();
   };
 
-  const totalLabel = useMemo(
-    () => formatMMSS(MAGICAL_COMPOSITION_DURATION),
-    [],
-  );
+  const totalDuration = activePiece.duration;
+  const totalLabel = formatMMSS(totalDuration);
   const whiteCount = MAGIC_WHITE_KEYS.length;
   const isPausedMidway = !isPlaying && displaySecond > 0 && !isCompleted;
 
@@ -312,12 +356,13 @@ export function BellaCiaoMagicPanel({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          key="bella-ciao-magic-overlay"
+          key="sprinkle-magic-overlay"
           initial={{opacity: 0}}
           animate={{opacity: 1}}
           exit={{opacity: 0}}
           transition={{duration: prefersReducedMotion ? 0.1 : 0.24}}
-          className="absolute inset-0 z-30 flex items-center justify-center p-3 sm:p-5 bg-[#1B122B]/72 backdrop-blur-[5px]"
+          style={{backgroundColor: backdropTint}}
+          className="absolute inset-0 z-30 flex items-center justify-center p-3 sm:p-5 backdrop-blur-[5px]"
           onClick={(e) => {
             if (e.target === e.currentTarget) handleClose();
           }}
@@ -325,7 +370,7 @@ export function BellaCiaoMagicPanel({
           <motion.div
             ref={panelRef}
             role="region"
-            aria-label="Bella Ciao magical piano performance"
+            aria-label="Sprinkle Some Magic musical collection"
             initial={
               prefersReducedMotion
                 ? {opacity: 0}
@@ -348,16 +393,16 @@ export function BellaCiaoMagicPanel({
               boxShadow:
                 '0 24px 56px -14px rgba(18, 10, 32, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
             }}
-            className="relative w-full max-w-[540px] rounded-[12px] border p-5 sm:p-6 overflow-hidden space-y-5"
+            className="relative w-full max-w-[560px] rounded-[12px] border p-4 sm:p-6 overflow-hidden space-y-4"
           >
-            {/* Floating Lavender & Gold Sparkle Particles */}
+            {/* Floating Lavender & Starlight Sparkle Particles */}
             <canvas
               ref={canvasRef}
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 w-full h-full"
             />
 
-            {/* Header with Subtle Pulsing Ornament & Close (×) */}
+            {/* Header Row */}
             <div className="relative z-10 flex items-start justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <div
@@ -377,8 +422,9 @@ export function BellaCiaoMagicPanel({
                   <p className="text-[10.5px] uppercase tracking-[0.2em] text-[#D8C2F8] font-semibold">
                     Sprinkle Some Magic
                   </p>
-                  <h4 className="font-serif italic text-[1.2rem] sm:text-[1.32rem] text-[#FAF6FE] leading-snug">
-                    Bella Ciao &middot; In A Minor
+                  <h4 className="font-serif italic text-[1.18rem] sm:text-[1.28rem] text-[#FAF6FE] leading-snug flex items-center gap-2">
+                    <span aria-hidden="true">{activePiece.icon}</span>
+                    <span>{activePiece.title}</span>
                   </h4>
                 </div>
               </div>
@@ -386,19 +432,57 @@ export function BellaCiaoMagicPanel({
               <button
                 type="button"
                 onClick={handleClose}
-                aria-label="Close magic performance"
+                aria-label="Close magic panel"
                 className="inline-flex items-center justify-center w-9 h-9 rounded-[7px] border border-[#D8C2F8]/30 bg-white/8 text-[#F3EAFF] hover:bg-white/15 cursor-pointer transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Delicate Miniature Piano Keybed Visual (A2..F5) */}
+            {/* Expandable Performance Switcher & "✨ Add More Sprinkle" */}
+            <div className="relative z-10 flex flex-wrap items-center gap-2">
+              {visiblePerformances.map((piece) => {
+                const selected = piece.id === activePieceId;
+                return (
+                  <button
+                    key={piece.id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => handleSwitchPerformance(piece)}
+                    style={{
+                      backgroundColor: selected
+                        ? 'rgba(226, 204, 255, 0.22)'
+                        : 'rgba(255, 255, 255, 0.06)',
+                      borderColor: selected
+                        ? 'rgba(245, 218, 149, 0.72)'
+                        : 'rgba(216, 194, 248, 0.24)',
+                      color: selected ? '#FAF6FE' : '#D9C7F5',
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-[8px] border text-[12.5px] font-medium cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    <span aria-hidden="true">{piece.icon}</span>
+                    <span>{piece.title}</span>
+                  </button>
+                );
+              })}
+
+              {!sprinkleExpanded && (
+                <button
+                  type="button"
+                  onClick={handleAddMoreSprinkle}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-[8px] border border-[#F5DA95]/40 bg-[#F5DA95]/10 hover:bg-[#F5DA95]/18 text-[#F5DA95] text-[12.5px] font-semibold cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <span>✨ Add More Sprinkle</span>
+                </button>
+              )}
+            </div>
+
+            {/* Selected Performance Description & Miniature Keybed Visual */}
             <div
               aria-hidden="true"
               className="relative z-10 rounded-[8px] p-2 border border-[#D8C2F8]/20 bg-black/28"
             >
-              <div className="relative w-full h-[68px] sm:h-[82px] overflow-hidden rounded-[4px]">
+              <div className="relative w-full h-[64px] sm:h-[78px] overflow-hidden rounded-[4px]">
                 <div
                   className="grid h-full w-full gap-[1.5px]"
                   style={{
@@ -456,13 +540,16 @@ export function BellaCiaoMagicPanel({
               </div>
             </div>
 
-            {/* Subtle Progress & 00:00 / 00:30 Counter */}
-            <div className="relative z-10 space-y-2">
+            {/* Progress Bar & 00:00 / 00:30 Time Display */}
+            <div
+              key={`player-progress-${activePiece.id}`}
+              className="relative z-10 space-y-2"
+            >
               <div
                 role="progressbar"
-                aria-label="Bella Ciao performance progress"
+                aria-label={`${activePiece.title} performance progress`}
                 aria-valuemin={0}
-                aria-valuemax={MAGICAL_COMPOSITION_DURATION}
+                aria-valuemax={totalDuration}
                 aria-valuenow={displaySecond}
                 className="relative h-1.5 w-full rounded-full bg-[#E5D3FF]/18 overflow-hidden"
               >
@@ -478,15 +565,15 @@ export function BellaCiaoMagicPanel({
                 />
               </div>
 
-              <div className="flex items-center justify-between text-[12px] text-[#DECFF6]">
-                <span className="italic opacity-85">
+              <div className="flex items-center justify-between gap-2 text-[12px] text-[#DECFF6]">
+                <span className="italic opacity-85 truncate">
                   {isPlaying
                     ? 'Playing gently…'
                     : isPausedMidway
-                      ? 'Paused in the middle of the measure'
+                      ? 'Paused at current measure'
                       : isCompleted
                         ? 'Fin — press Replay to hear it again'
-                        : 'Press Play whenever you are ready'}
+                        : activePiece.description}
                 </span>
                 <span className="font-mono tabular-nums text-[#FAF6FE] shrink-0">
                   {formatMMSS(displaySecond)} / {totalLabel}
@@ -494,34 +581,45 @@ export function BellaCiaoMagicPanel({
               </div>
             </div>
 
-            {/* Transport Controls: Play / Pause / Resume / Replay */}
-            <div className="relative z-10 flex flex-wrap items-center justify-center gap-2.5 pt-0.5">
+            {/* Per-Performance Controls: Play / Pause / Resume / Replay / Close */}
+            <div
+              key={`player-controls-${activePiece.id}`}
+              className="relative z-10 flex flex-wrap items-center justify-center gap-2.5 pt-0.5"
+            >
               {isPlaying ? (
                 <button
                   type="button"
                   onClick={handlePause}
+                  aria-label={`Pause ${activePiece.title}`}
                   style={{
                     background:
                       'linear-gradient(135deg, #E8D5FF 0%, #F5DFAA 100%)',
                     color: '#241836',
                   }}
-                  className="inline-flex items-center justify-center gap-2 min-h-[42px] min-w-[126px] px-5 rounded-[8px] text-[13.5px] font-semibold cursor-pointer transition-transform active:scale-95 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex items-center justify-center gap-2 min-h-[40px] min-w-[116px] px-4 rounded-[8px] text-[13.5px] font-semibold cursor-pointer transition-transform active:scale-95 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  <Pause className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                  <Pause
+                    className="w-3.5 h-3.5 fill-current"
+                    aria-hidden="true"
+                  />
                   <span>Pause</span>
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={handlePlayOrResume}
+                  aria-label={`${isPausedMidway ? 'Resume' : 'Play'} ${activePiece.title}`}
                   style={{
                     background:
                       'linear-gradient(135deg, #E8D5FF 0%, #F5DFAA 100%)',
                     color: '#241836',
                   }}
-                  className="inline-flex items-center justify-center gap-2 min-h-[42px] min-w-[126px] px-5 rounded-[8px] text-[13.5px] font-semibold cursor-pointer transition-transform active:scale-95 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex items-center justify-center gap-2 min-h-[40px] min-w-[116px] px-4 rounded-[8px] text-[13.5px] font-semibold cursor-pointer transition-transform active:scale-95 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                  <Play
+                    className="w-3.5 h-3.5 fill-current"
+                    aria-hidden="true"
+                  />
                   <span>{isPausedMidway ? 'Resume' : 'Play'}</span>
                 </button>
               )}
@@ -529,10 +627,20 @@ export function BellaCiaoMagicPanel({
               <button
                 type="button"
                 onClick={handleReplay}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-[8px] border border-[#D8C2F8]/28 bg-white/8 text-[#F4ECFF] text-[13px] font-medium cursor-pointer transition-colors hover:bg-white/14 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                aria-label={`Replay ${activePiece.title}`}
+                className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 rounded-[8px] border border-[#D8C2F8]/28 bg-white/8 text-[#F4ECFF] text-[13px] font-medium cursor-pointer transition-colors hover:bg-white/14 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Replay</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleClose}
+                aria-label={`Close ${activePiece.title}`}
+                className="inline-flex items-center justify-center gap-1 min-h-[40px] px-3.5 rounded-[8px] border border-[#D8C2F8]/24 bg-white/5 text-[#DECFF6] text-[13px] font-medium cursor-pointer transition-colors hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <span>Close</span>
               </button>
             </div>
           </motion.div>
