@@ -62,7 +62,7 @@ const FIELD_GUIDE_ENTRIES: FieldGuideEntry[] = [
     id: 'piano',
     name: 'Piano',
     instruction:
-      'Type C → E → G → C on your keyboard to reveal the hidden piano. Then play its musical sequence to unlock the message.',
+      'Psst... find the tiny music note icon near the footer and tap it 3 times to reveal the hidden piano. Then play its musical sequence to unlock the message.',
     iconKey: 'piano',
   },
   {

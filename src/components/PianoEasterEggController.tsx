@@ -15,10 +15,14 @@ import {PianoChamber} from './PianoChamber';
 
 interface PianoEasterEggContextValue {
   isPianoOpen: boolean;
+  registerPianoIconClick: (e?: React.MouseEvent | React.KeyboardEvent) => void;
+  pianoPulseTick: number;
 }
 
 const PianoEasterEggContext = createContext<PianoEasterEggContextValue>({
   isPianoOpen: false,
+  registerPianoIconClick: () => {},
+  pianoPulseTick: 0,
 });
 
 export function usePianoEasterEgg(): PianoEasterEggContextValue {
@@ -32,6 +36,8 @@ interface PianoEasterEggProviderProps {
 
 const ACTIVATION_SEQUENCE = ['c', 'e', 'g', 'c'] as const;
 const SEQUENCE_WINDOW_MS = 5000;
+const PIANO_CLICK_WINDOW_MS = 3000;
+const PIANO_REQUIRED_CLICKS = 3;
 const IGNORED_MODIFIER_KEYS = new Set([
   'Shift',
   'Control',
@@ -67,11 +73,13 @@ export function PianoEasterEggProvider({
 
   const [isOpen, setIsOpen] = useState(false);
   const [attemptId, setAttemptId] = useState(0);
+  const [pianoPulseTick, setPianoPulseTick] = useState(0);
   // Starts Off (no autoplay); remembered during current browser session if toggled
   const [soundEnabled, setSoundEnabled] = useState(false);
 
   const stepRef = useRef(0);
   const seqStartTimeRef = useRef(0);
+  const clickTimestampsRef = useRef<number[]>([]);
 
   const openPiano = useCallback(() => {
     if (disabled || isChaosActive || isChessOpen || isButterflyEffectActive) {
@@ -84,6 +92,7 @@ export function PianoEasterEggProvider({
 
     stepRef.current = 0;
     seqStartTimeRef.current = 0;
+    clickTimestampsRef.current = [];
     setAttemptId((n) => n + 1);
     setIsOpen(true);
   }, [
@@ -100,10 +109,55 @@ export function PianoEasterEggProvider({
 
   // Close safely if Paper Universe or another mode becomes active
   useEffect(() => {
-    if (disabled && isOpen) {
-      setIsOpen(false);
+    if (disabled) {
+      clickTimestampsRef.current = [];
+      if (isOpen) {
+        setIsOpen(false);
+      }
     }
   }, [disabled, isOpen]);
+
+  // Mobile & mouse discovery trigger: clicking/tapping footer music note 3 times within 3 seconds
+  const registerPianoIconClick = useCallback(
+    (e?: React.MouseEvent | React.KeyboardEvent) => {
+      if (
+        disabled ||
+        isChaosActive ||
+        isChessOpen ||
+        isButterflyEffectActive ||
+        isOpen
+      ) {
+        return;
+      }
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      if (document.documentElement.hasAttribute('data-chaos-active')) return;
+      if (document.documentElement.hasAttribute('data-butterfly-flight')) return;
+
+      const now = Date.now();
+      const recent = clickTimestampsRef.current.filter(
+        (ts) => now - ts <= PIANO_CLICK_WINDOW_MS,
+      );
+      recent.push(now);
+      clickTimestampsRef.current = recent;
+
+      setPianoPulseTick((n) => n + 1);
+
+      if (recent.length >= PIANO_REQUIRED_CLICKS) {
+        clickTimestampsRef.current = [];
+        e?.preventDefault?.();
+        e?.stopPropagation?.();
+        openPiano();
+      }
+    },
+    [
+      disabled,
+      isButterflyEffectActive,
+      isChaosActive,
+      isChessOpen,
+      isOpen,
+      openPiano,
+    ],
+  );
 
   // Secret activation sequence: C -> E -> G -> C (~5s window)
   useEffect(() => {
@@ -203,8 +257,12 @@ export function PianoEasterEggProvider({
   ]);
 
   const contextValue = useMemo<PianoEasterEggContextValue>(
-    () => ({isPianoOpen: isOpen}),
-    [isOpen],
+    () => ({
+      isPianoOpen: isOpen,
+      registerPianoIconClick,
+      pianoPulseTick,
+    }),
+    [isOpen, pianoPulseTick, registerPianoIconClick],
   );
 
   return (
