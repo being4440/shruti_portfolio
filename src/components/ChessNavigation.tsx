@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {Download} from 'lucide-react';
 import {NAV_SECTIONS, PROFILE, SectionId} from '../data/profile';
 import {PortfolioPdfButton} from './PortfolioPdfButton';
+import {ThemeToggle} from './ThemeToggle';
 
 interface ChessNavigationProps {
   activeSection: SectionId;
@@ -180,6 +181,9 @@ export function ChessNavigation({
         >
           <Download className="w-4 h-4" />
         </a>
+
+        {/* Compact Theme Toggle */}
+        <ThemeToggle variant="desktop" />
       </aside>
 
       {/* Mobile Slim Horizontal Floating Frosted Lavender Chessboard Strip */}
@@ -241,13 +245,19 @@ export function ChessNavigation({
             </a>
           </div>
 
-          <div className="mt-1.5 flex items-center justify-between px-0.5 text-[13px] sm:text-[14px] tracking-wide uppercase text-[#514064]">
-            <span className="tabular-nums text-[#5E478C] font-semibold">
-              {activeItem?.numeral} / 08
-            </span>
-            <span className="font-semibold text-[#352744] truncate">
-              {activeItem?.label}
-            </span>
+          <div className="mt-1.5 flex items-center justify-between gap-2 px-0.5 text-[13px] sm:text-[14px] tracking-wide uppercase text-[#514064]">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="tabular-nums text-[#5E478C] font-semibold shrink-0">
+                {activeItem?.numeral} / 08
+              </span>
+              <span aria-hidden="true" className="text-[#514064]/45">
+                ·
+              </span>
+              <span className="font-semibold text-[#352744] truncate">
+                {activeItem?.label}
+              </span>
+            </div>
+            <ThemeToggle variant="mobile" />
           </div>
         </div>
       </nav>

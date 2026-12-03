@@ -85,37 +85,12 @@ export const PROFILE: ProfileConfig = {
     'Origami',
     'Art & Creative Exploration',
   ],
-  portraitUrl: '/assets/aistudio/Screenshot_2026-11-27_163240_a9ab8651.png',
+  portraitUrl: '/assets/aistudio/Screenshot_2026-11-27_163355_99ba9f89.png',
   portraitPhotos: [
-    {
-      src: '/assets/aistudio/Screenshot_2026-11-27_163240_a9ab8651.png',
-      alt: 'Shruti Awasthi — Evening Lights',
-      caption: 'Evening Lights',
-    },
-    {
-      src: '/assets/aistudio/Screenshot_2026-11-27_163323_3da64550.png',
-      alt: 'Shruti Awasthi — Campus Morning',
-      caption: 'Mumbai · Sunlit Campus',
-    },
-    {
-      src: '/assets/aistudio/WhatsApp_Image_2026-10-19_at_11.31.54_AM__2__106da07b.jpeg',
-      alt: 'Shruti Awasthi — Festive Evening',
-      caption: 'Festive Evening',
-    },
     {
       src: '/assets/aistudio/Screenshot_2026-11-27_163355_99ba9f89.png',
       alt: 'Shruti Awasthi — Fairy Lights',
       caption: 'Warm Lights',
-    },
-    {
-      src: '/assets/aistudio/WhatsApp_Image_2026-10-17_at_dhwefiuo10.20.17_AM_380ff70c.jpeg',
-      alt: 'Shruti Awasthi — Celebration',
-      caption: 'Celebration Night',
-    },
-    {
-      src: '/assets/aistudio/Screenshot_2026-11-27_163251_bcc06aa7.png',
-      alt: 'Shruti Awasthi — Outdoors',
-      caption: 'Sunlit Drive',
     },
   ],
   portraitCaption: 'Mumbai · Personal Journal',

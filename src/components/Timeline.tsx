@@ -89,6 +89,7 @@ export function Timeline({entries}: TimelineProps) {
                       className="w-full h-full block"
                     >
                       <polygon
+                        className="timeline-envelope-flap"
                         points="0,0 400,0 200,52"
                         fill={isOngoing ? '#E9DFF5' : '#F6EAF0'}
                         stroke="#514064"

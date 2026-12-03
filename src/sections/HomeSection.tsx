@@ -92,7 +92,7 @@ export function HomeSection({onNavigate}: HomeSectionProps) {
               <div className="w-[300px] h-[300px] sm:w-[360px] sm:h-[360px] rounded-full border border-[#A99ACF]/35 bg-[#E9DFF5]/20 backdrop-blur-[4px] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]" />
               <svg
                 viewBox="0 0 380 380"
-                className="absolute w-[330px] h-[330px] sm:w-[390px] sm:h-[390px] opacity-65"
+                className="hero-orbital-svg absolute w-[330px] h-[330px] sm:w-[390px] sm:h-[390px] opacity-65"
               >
                 <ellipse
                   cx="190"

@@ -23,7 +23,7 @@ export function MiniOrigamiButterfly({variant}: MiniOrigamiButterflyProps) {
       <svg
         ref={svgRef}
         viewBox="0 0 80 28"
-        className="w-20 h-7 shrink-0"
+        className="mini-butterfly-svg w-20 h-7 shrink-0"
         aria-hidden="true"
       >
         <g
@@ -79,7 +79,7 @@ export function MiniOrigamiButterfly({variant}: MiniOrigamiButterflyProps) {
     <svg
       ref={svgRef}
       viewBox="0 0 36 28"
-      className="w-8 h-6 shrink-0"
+      className="mini-butterfly-svg w-8 h-6 shrink-0"
       aria-hidden="true"
     >
       <g

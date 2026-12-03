@@ -12,11 +12,11 @@ export function CrumpledPaperHeroBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden bg-[#E9DFF5]"
+      className="hero-backdrop-root pointer-events-none absolute inset-0 overflow-hidden bg-[#E9DFF5]"
     >
       {/* Broad studio-lit paper undulations */}
       <div
-        className="absolute inset-0"
+        className="hero-backdrop-glow absolute inset-0"
         style={{
           backgroundImage: `
             radial-gradient(ellipse 68% 54% at 18% 16%, rgba(245, 240, 250, 0.92) 0%, transparent 62%),
@@ -32,7 +32,7 @@ export function CrumpledPaperHeroBackdrop() {
       <svg
         viewBox="0 0 1440 960"
         preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 w-full h-full"
+        className="hero-backdrop-svg absolute inset-0 w-full h-full"
       >
         <defs>
           <filter id="softCreaseBlur" x="-15%" y="-15%" width="130%" height="130%">
@@ -57,18 +57,18 @@ export function CrumpledPaperHeroBackdrop() {
 
           {/* Directional lighting gradients for broad organic paper planes */}
           <linearGradient id="planeLit1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#F5F0FA" stopOpacity="0.85" />
-            <stop offset="55%" stopColor="#E9DFF5" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#D6C8E8" stopOpacity="0.5" />
+            <stop className="hb-stop-1" offset="0%" stopColor="#F5F0FA" stopOpacity="0.85" />
+            <stop className="hb-stop-2" offset="55%" stopColor="#E9DFF5" stopOpacity="0.35" />
+            <stop className="hb-stop-3" offset="100%" stopColor="#D6C8E8" stopOpacity="0.5" />
           </linearGradient>
           <linearGradient id="planeFold2" x1="0" y1="0" x2="0.8" y2="1">
-            <stop offset="0%" stopColor="#D6C8E8" stopOpacity="0.55" />
-            <stop offset="60%" stopColor="#E9DFF5" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="#B8A6D0" stopOpacity="0.42" />
+            <stop className="hb-stop-4" offset="0%" stopColor="#D6C8E8" stopOpacity="0.55" />
+            <stop className="hb-stop-5" offset="60%" stopColor="#E9DFF5" stopOpacity="0.25" />
+            <stop className="hb-stop-6" offset="100%" stopColor="#B8A6D0" stopOpacity="0.42" />
           </linearGradient>
           <linearGradient id="planeLit3" x1="0.2" y1="0" x2="0.9" y2="0.9">
-            <stop offset="0%" stopColor="#F5F0FA" stopOpacity="0.78" />
-            <stop offset="100%" stopColor="#D6C8E8" stopOpacity="0.32" />
+            <stop className="hb-stop-7" offset="0%" stopColor="#F5F0FA" stopOpacity="0.78" />
+            <stop className="hb-stop-8" offset="100%" stopColor="#D6C8E8" stopOpacity="0.32" />
           </linearGradient>
         </defs>
 
@@ -179,7 +179,7 @@ export function CrumpledPaperHeroBackdrop() {
 
       {/* Smooth feather into the rest of the journal below */}
       <div
-        className="absolute inset-x-0 bottom-0 h-20"
+        className="hero-backdrop-feather absolute inset-x-0 bottom-0 h-20"
         style={{
           background:
             'linear-gradient(to bottom, transparent, rgba(242, 236, 225, 0.35))',

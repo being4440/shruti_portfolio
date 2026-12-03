@@ -8,7 +8,7 @@ import {SectionHeading} from '../components/SectionHeading';
 
 function MilestoneMotif({motif}: {motif: GrowthMilestone['motif']}) {
   return (
-    <div className="w-full h-24 rounded-[4px] border border-[#514064]/15 bg-gradient-to-br from-[#FAF7F2] via-[#F0E9F8]/70 to-[#F6EAF0]/80 flex items-center justify-center p-2.5">
+    <div className="milestone-motif w-full h-24 rounded-[4px] border border-[#514064]/15 bg-gradient-to-br from-[#FAF7F2] via-[#F0E9F8]/70 to-[#F6EAF0]/80 flex items-center justify-center p-2.5">
       {motif === 'art' && (
         <svg viewBox="0 0 180 80" className="w-full max-w-[140px] h-auto" aria-hidden="true">
           <polygon points="90,12 136,68 44,68" fill="#F6EAF0" stroke="#514064" strokeWidth="1.2" />

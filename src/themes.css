@@ -1,0 +1,920 @@
+/* ============================================================================
+   SCOPED OPTIONAL THEMES: MIDNIGHT OCEAN (DEEP BLUE GRADIENT) & MINTY POP (LIGHT PASTEL)
+   100% isolated under html[data-theme="midnight-ocean"] and
+   html[data-theme="minty-pop"]. Zero rules match Lavender or unset state.
+   ============================================================================ */
+
+/* ============================================================================
+   THEME 2: MIDNIGHT OCEAN — PERSIAN BLUE / ROYAL BLUE DARK THEME
+   ============================================================================ */
+html[data-theme="midnight-ocean"] {
+  color-scheme: dark;
+  --t-bg-main: #080D2B;
+  --t-bg-secondary: #101644;
+  --t-bg-surface: #151F5C;
+  --t-bg-card: #151F5C;
+  --t-bg-elevated: #1C2C70;
+  --t-accent-1: #84A4FF;
+  --t-accent-2: #A8C0FF;
+  --t-accent-3: #C2D3FF;
+  --t-highlight: #FFFFFF;
+  --t-text-main: #F0F4FF;
+  --t-text-secondary: #C2CEF2;
+  --t-text-muted: #9BAEE5;
+  --t-border: #2B3E94;
+  --t-border-glow: rgba(65, 105, 225, 0.58);
+  --t-btn-bg: linear-gradient(135deg, #192C82 0%, #4169E1 100%);
+  --t-btn-alt-bg: linear-gradient(135deg, #1C2C70 0%, #192C82 48%, #4169E1 100%);
+  --t-btn-hover: linear-gradient(135deg, #4169E1 0%, #587FF0 100%);
+  --t-btn-text: #FFFFFF;
+  --t-chess-dark: #192C82;
+  --t-chess-dark-hover: #4169E1;
+  --t-chess-light: #101644;
+  --t-chess-light-hover: #1C2C70;
+  --t-backdrop-overlay: rgba(4, 7, 24, 0.82);
+  --t-glass-lav: linear-gradient(135deg, rgba(28, 44, 112, 0.78) 0%, rgba(21, 31, 92, 0.88) 100%);
+  --t-glass-blush: linear-gradient(135deg, rgba(25, 44, 130, 0.72) 0%, rgba(28, 44, 112, 0.78) 100%);
+  --t-glass-ivory: linear-gradient(135deg, rgba(21, 31, 92, 0.86) 0%, rgba(16, 22, 68, 0.9) 100%);
+  --t-glass-pill: linear-gradient(135deg, rgba(28, 44, 112, 0.82) 0%, rgba(21, 31, 92, 0.92) 100%);
+  --t-glass-pill-hover: linear-gradient(135deg, rgba(65, 105, 225, 0.34) 0%, rgba(25, 44, 130, 0.95) 100%);
+  --t-glass-border: rgba(65, 105, 225, 0.38);
+  --t-glass-highlight: rgba(132, 164, 255, 0.16);
+  --t-shadow-glow: 0 14px 36px -10px rgba(4, 7, 24, 0.75), 0 0 28px -10px rgba(65, 105, 225, 0.28);
+  --t-orbital-bg: radial-gradient(circle at 35% 30%, rgba(65, 105, 225, 0.24), rgba(21, 31, 92, 0.42));
+  --t-plate-grad: linear-gradient(135deg, #101644 0%, #151F5C 48%, #192C82 100%);
+  --t-svg-fill-light: #1C2C70;
+  --t-svg-fill-mid: #151F5C;
+  --t-svg-fill-tint: #192C82;
+  --t-svg-fill-accent: #4169E1;
+  --t-svg-fill-alt: #84A4FF;
+  --t-svg-stroke: #F0F4FF;
+  --t-svg-stroke-accent: #4169E1;
+  --t-svg-stroke-alt: #84A4FF;
+}
+
+/* ============================================================================
+   THEME 3: MINTY POP — LIGHT PASTEL THEME
+   ============================================================================ */
+html[data-theme="minty-pop"] {
+  color-scheme: light;
+  --t-bg-main: #F1FFF9;
+  --t-bg-secondary: #E8FFF4;
+  --t-bg-surface: #C8F7E5;
+  --t-bg-card: #FFFFFF;
+  --t-bg-elevated: #D8F5FF;
+  --t-accent-1: #315C50;
+  --t-accent-2: #315C50;
+  --t-accent-3: #49645A;
+  --t-highlight: #263B35;
+  --t-text-main: #263B35;
+  --t-text-secondary: #49645A;
+  --t-text-muted: #567065;
+  --t-border: #C9E8DA;
+  --t-border-glow: #7FD1B8;
+  --t-btn-bg: linear-gradient(135deg, #315C50 0%, #263B35 100%);
+  --t-btn-alt-bg: linear-gradient(135deg, #C8F7E5 0%, #BDEFEF 50%, #D8F5FF 100%);
+  --t-btn-hover: linear-gradient(135deg, #FFE0E9 0%, #E3D8FF 52%, #FFF0BC 100%);
+  --t-btn-text: #F1FFF9;
+  --t-chess-dark: #315C50;
+  --t-chess-dark-hover: #263B35;
+  --t-chess-light: #C8F7E5;
+  --t-chess-light-hover: #BDEFEF;
+  --t-backdrop-overlay: rgba(38, 59, 53, 0.48);
+  --t-glass-lav: linear-gradient(135deg, rgba(227, 216, 255, 0.76) 0%, rgba(216, 245, 255, 0.82) 100%);
+  --t-glass-blush: linear-gradient(135deg, rgba(255, 224, 233, 0.78) 0%, rgba(255, 240, 188, 0.68) 100%);
+  --t-glass-ivory: linear-gradient(135deg, rgba(241, 255, 249, 0.9) 0%, rgba(200, 247, 229, 0.68) 100%);
+  --t-glass-pill: linear-gradient(135deg, rgba(232, 255, 244, 0.92) 0%, rgba(216, 245, 255, 0.86) 100%);
+  --t-glass-pill-hover: linear-gradient(135deg, rgba(255, 224, 233, 0.92) 0%, rgba(255, 240, 188, 0.9) 100%);
+  --t-glass-border: #C9E8DA;
+  --t-glass-highlight: rgba(255, 255, 255, 0.88);
+  --t-shadow-glow: 0 10px 26px -8px rgba(49, 92, 80, 0.11), 0 3px 10px rgba(49, 92, 80, 0.05);
+  --t-orbital-bg: radial-gradient(circle at 35% 30%, rgba(227, 216, 255, 0.45), rgba(200, 247, 229, 0.35));
+  --t-plate-grad: linear-gradient(135deg, #E8FFF4 0%, #D8F5FF 50%, #FFE0E9 100%);
+  --t-svg-fill-light: #F1FFF9;
+  --t-svg-fill-mid: #C8F7E5;
+  --t-svg-fill-tint: #FFE0E9;
+  --t-svg-fill-accent: #BDEFEF;
+  --t-svg-fill-alt: #FFF0BC;
+  --t-svg-stroke: #263B35;
+  --t-svg-stroke-accent: #315C50;
+  --t-svg-stroke-alt: #49645A;
+}
+
+/* ============================================================================
+   SHARED SCOPED STRUCTURE (ONLY ACTIVE IN MIDNIGHT OCEAN & MINTY POP)
+   ============================================================================ */
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]),
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) body {
+  background-color: var(--t-bg-main);
+  color: var(--t-text-main);
+}
+
+html[data-theme="midnight-ocean"] ::selection {
+  background-color: #4169E1;
+  color: #FFFFFF;
+}
+
+html[data-theme="minty-pop"] ::selection {
+  background-color: #C8F7E5;
+  color: #263B35;
+}
+
+html[data-theme="midnight-ocean"] .paper-grain-overlay {
+  opacity: 0.08;
+  mix-blend-mode: soft-light;
+}
+
+html[data-theme="minty-pop"] .paper-grain-overlay {
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+}
+
+/* Rich Multi-Stop Canvas & Layered Spreads */
+html[data-theme="midnight-ocean"] .journal-paper-canvas {
+  background-color: #080D2B;
+  background-image:
+    radial-gradient(ellipse 75% 42% at 14% 10%, rgba(65, 105, 225, 0.18) 0%, transparent 58%),
+    radial-gradient(ellipse 65% 38% at 86% 24%, rgba(25, 44, 130, 0.28) 0%, transparent 55%),
+    linear-gradient(168deg, #080D2B 0%, #101644 38%, #151F5C 74%, #192C82 100%);
+  color: #F0F4FF;
+}
+
+html[data-theme="midnight-ocean"] .spread-cream {
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 20%, rgba(65, 105, 225, 0.14) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(8, 13, 43, 0.92) 0%, rgba(16, 22, 68, 0.94) 52%, rgba(21, 31, 92, 0.9) 100%);
+}
+
+html[data-theme="midnight-ocean"] .spread-parchment {
+  background:
+    radial-gradient(ellipse 65% 55% at 18% 30%, rgba(65, 105, 225, 0.13) 0%, transparent 60%),
+    linear-gradient(180deg, #101644 0%, #151F5C 58%, #192C82 100%);
+}
+
+html[data-theme="midnight-ocean"] .spread-sage {
+  background:
+    radial-gradient(ellipse 65% 50% at 82% 28%, rgba(65, 105, 225, 0.15) 0%, transparent 60%),
+    linear-gradient(180deg, #080D2B 0%, #151F5C 52%, #192C82 100%);
+}
+
+html[data-theme="midnight-ocean"] .spread-rose {
+  background:
+    radial-gradient(ellipse 60% 50% at 22% 75%, rgba(65, 105, 225, 0.14) 0%, transparent 60%),
+    linear-gradient(180deg, #101644 0%, #151F5C 55%, #1C2C70 100%);
+}
+
+html[data-theme="midnight-ocean"] .spread-linen {
+  background:
+    radial-gradient(ellipse 60% 50% at 78% 68%, rgba(25, 44, 130, 0.22) 0%, transparent 60%),
+    linear-gradient(180deg, #080D2B 0%, #101644 52%, #151F5C 100%);
+}
+
+html[data-theme="minty-pop"] .journal-paper-canvas {
+  background-color: #F1FFF9;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 15% 12%, rgba(200, 247, 229, 0.55) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 22%, rgba(227, 216, 255, 0.45) 0%, transparent 58%),
+    linear-gradient(170deg, #F1FFF9 0%, #E8FFF4 52%, #F1FFF9 100%);
+  color: #263B35;
+}
+
+html[data-theme="minty-pop"] .spread-cream {
+  background:
+    radial-gradient(ellipse 55% 45% at 88% 18%, rgba(216, 245, 255, 0.48) 0%, transparent 62%),
+    linear-gradient(180deg, #F1FFF9 0%, #E8FFF4 100%);
+}
+
+html[data-theme="minty-pop"] .spread-parchment {
+  background:
+    radial-gradient(ellipse 60% 50% at 16% 24%, rgba(227, 216, 255, 0.42) 0%, transparent 60%),
+    linear-gradient(180deg, #E8FFF4 0%, #F1FFF9 56%, #ECF9FF 100%);
+}
+
+html[data-theme="minty-pop"] .spread-sage {
+  background:
+    radial-gradient(ellipse 60% 48% at 82% 28%, rgba(255, 240, 188, 0.42) 0%, transparent 60%),
+    linear-gradient(180deg, #E8FFF4 0%, #E4FAF3 55%, #EFFCFF 100%);
+}
+
+html[data-theme="minty-pop"] .spread-rose {
+  background:
+    radial-gradient(ellipse 58% 48% at 22% 72%, rgba(255, 224, 233, 0.52) 0%, transparent 60%),
+    linear-gradient(180deg, #FFF7FA 0%, #F4EEFF 52%, #E8FFF4 100%);
+}
+
+html[data-theme="minty-pop"] .spread-linen {
+  background:
+    radial-gradient(ellipse 58% 48% at 78% 68%, rgba(200, 247, 229, 0.52) 0%, transparent 60%),
+    linear-gradient(180deg, #FFFBEF 0%, #F1FFF9 55%, #E8FFF4 100%);
+}
+
+/* Stationery & Elevated Cards */
+html[data-theme="midnight-ocean"] .stationery-card {
+  background-image: linear-gradient(
+    145deg,
+    rgba(65, 105, 225, 0.1) 0%,
+    transparent 48%,
+    rgba(8, 13, 43, 0.3) 100%
+  );
+}
+
+html[data-theme="minty-pop"] .stationery-card {
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    transparent 52%,
+    rgba(200, 247, 229, 0.22) 100%
+  );
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .elevation-1,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .elevation-2 {
+  border-color: var(--t-border);
+  box-shadow:
+    inset 0 1px 0 var(--t-glass-highlight),
+    var(--t-shadow-glow);
+}
+
+html[data-theme="midnight-ocean"] .stationery-card-lift:hover,
+html[data-theme="midnight-ocean"] .glass-hover-lift:hover {
+  border-color: rgba(65, 105, 225, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(132, 164, 255, 0.28),
+    0 20px 40px -10px rgba(4, 7, 24, 0.78),
+    0 0 30px -6px rgba(65, 105, 225, 0.36);
+}
+
+html[data-theme="minty-pop"] .stationery-card-lift:hover,
+html[data-theme="minty-pop"] .glass-hover-lift:hover {
+  border-color: #7FD1B8;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 16px 32px -10px rgba(49, 92, 80, 0.16),
+    0 4px 12px rgba(200, 247, 229, 0.45);
+}
+
+html[data-theme="midnight-ocean"] .card-ivory {
+  background: linear-gradient(145deg, #151F5C 0%, #101644 100%);
+  color: #F0F4FF;
+}
+
+html[data-theme="midnight-ocean"] .card-lavender {
+  background: linear-gradient(145deg, #1C2C70 0%, #192C82 55%, #151F5C 100%);
+  color: #F0F4FF;
+}
+
+html[data-theme="midnight-ocean"] .card-blush {
+  background: linear-gradient(145deg, #192C82 0%, #151F5C 52%, #101644 100%);
+  color: #F0F4FF;
+}
+
+html[data-theme="midnight-ocean"] .card-mauve {
+  background: linear-gradient(145deg, #151F5C 0%, #080D2B 100%);
+  color: #F0F4FF;
+}
+
+html[data-theme="midnight-ocean"] .card-plum {
+  background: linear-gradient(135deg, #192C82 0%, #1C2C70 55%, #151F5C 100%);
+  color: #F0F4FF;
+  border-color: rgba(65, 105, 225, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(132, 164, 255, 0.24),
+    var(--t-shadow-glow);
+}
+
+html[data-theme="minty-pop"] .card-ivory {
+  background: linear-gradient(145deg, #FFFFFF 0%, #E8FFF4 100%);
+  color: #263B35;
+}
+
+html[data-theme="minty-pop"] .card-lavender {
+  background: linear-gradient(145deg, #EFE8FF 0%, #D8F5FF 100%);
+  color: #263B35;
+}
+
+html[data-theme="minty-pop"] .card-blush {
+  background: linear-gradient(145deg, #FFE8EF 0%, #FFF6D2 100%);
+  color: #263B35;
+}
+
+html[data-theme="minty-pop"] .card-mauve {
+  background: linear-gradient(145deg, #D8F5FF 0%, #E3D8FF 100%);
+  color: #263B35;
+}
+
+html[data-theme="minty-pop"] .card-plum {
+  background: linear-gradient(135deg, #315C50 0%, #263B35 100%);
+  color: #F1FFF9;
+  border-color: #C9E8DA;
+  box-shadow:
+    inset 0 1px 0 rgba(200, 247, 229, 0.25),
+    0 12px 28px -8px rgba(38, 59, 53, 0.28);
+}
+
+/* Pastel & Deep Ocean Glass Surfaces */
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .glass-lavender {
+  background: var(--t-glass-lav);
+  border-color: var(--t-glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--t-glass-highlight),
+    var(--t-shadow-glow);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .glass-blush {
+  background: var(--t-glass-blush);
+  border-color: var(--t-glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--t-glass-highlight),
+    var(--t-shadow-glow);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .glass-ivory {
+  background: var(--t-glass-ivory);
+  border-color: var(--t-glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--t-glass-highlight),
+    var(--t-shadow-glow);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .glass-pill {
+  background: var(--t-glass-pill);
+  border-color: var(--t-border);
+  color: var(--t-text-main);
+  box-shadow:
+    inset 0 1px 0 var(--t-glass-highlight),
+    0 2px 8px -2px rgba(0, 0, 0, 0.14);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .glass-pill:hover {
+  background: var(--t-glass-pill-hover);
+  border-color: var(--t-accent-1);
+}
+
+/* Multi-Pastel Pill Cycling in Minty Pop (dark #263B35 text for crisp readability) */
+html[data-theme="minty-pop"] .glass-pill:nth-child(5n + 1) {
+  background: linear-gradient(135deg, #C8F7E5 0%, #E8FFF4 100%);
+  border-color: #A9DFC8;
+}
+html[data-theme="minty-pop"] .glass-pill:nth-child(5n + 2) {
+  background: linear-gradient(135deg, #D8F5FF 0%, #BDEFEF 100%);
+  border-color: #9EDADA;
+}
+html[data-theme="minty-pop"] .glass-pill:nth-child(5n + 3) {
+  background: linear-gradient(135deg, #E3D8FF 0%, #EFE9FF 100%);
+  border-color: #C7B9EE;
+}
+html[data-theme="minty-pop"] .glass-pill:nth-child(5n + 4) {
+  background: linear-gradient(135deg, #FFE0E9 0%, #FFF0F5 100%);
+  border-color: #F2BECA;
+}
+html[data-theme="minty-pop"] .glass-pill:nth-child(5n + 5) {
+  background: linear-gradient(135deg, #FFF0BC 0%, #FFF8DD 100%);
+  border-color: #E7D48F;
+}
+
+/* Portrait Oval Frame */
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .profile-portrait {
+  background-color: var(--t-bg-card);
+  border-color: var(--t-border-glow);
+  box-shadow:
+    0 0 0 3px var(--t-border),
+    var(--t-shadow-glow);
+}
+
+/* Typography & Ink Mapping */
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .text-\[\#352744\] {
+  color: var(--t-text-main);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .text-\[\#514064\] {
+  color: var(--t-text-secondary);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .text-\[\#514064\]\/35,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .text-\[\#514064\]\/40 {
+  color: var(--t-text-muted);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .text-\[\#72627F\] {
+  color: var(--t-text-muted);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .text-\[\#5E478C\] {
+  color: var(--t-accent-1);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .text-\[\#334E41\] {
+  color: var(--t-accent-2);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .text-\[\#8F4A3C\],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .text-\[\#6E5225\] {
+  color: var(--t-accent-3);
+}
+
+html[data-theme="midnight-ocean"] .text-\[\#FAF7F2\],
+html[data-theme="midnight-ocean"] .text-\[\#FAF7F2\]\/85,
+html[data-theme="midnight-ocean"] .text-\[\#E9DFF5\],
+html[data-theme="midnight-ocean"] .text-\[\#F5F0FA\] {
+  color: #F0F4FF;
+}
+
+/* In Minty Pop, light text tokens are ONLY placed on dark surfaces (#315C50 chess squares & winner banner) */
+html[data-theme="minty-pop"] .card-plum .text-\[\#FAF7F2\],
+html[data-theme="minty-pop"] .card-plum .text-\[\#E9DFF5\],
+html[data-theme="minty-pop"] .card-plum .text-\[\#F5F0FA\],
+html[data-theme="minty-pop"] .bg-\[\#634D8F\]\/90 .text-\[\#FAF7F2\]\/85 {
+  color: #F1FFF9;
+}
+
+html[data-theme="minty-pop"] .card-plum .text-\[\#E9DFF5\] {
+  color: #C8F7E5;
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .hover\:text-\[\#352744\]:hover {
+  color: var(--t-highlight);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .hover\:text-\[\#5E478C\]:hover {
+  color: var(--t-accent-1);
+}
+
+/* Secondary & Muted Surface Mapping */
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#FAF7F2\],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#FAF7F2\]\/90,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#FAF7F2\]\/85,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#FAF7F2\]\/80,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#FAF7F2\]\/75,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#FFFFFF\]\/90,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#F5F0E9\] {
+  background-color: var(--t-bg-secondary);
+}
+
+html[data-theme="midnight-ocean"] .bg-\[\#FAF7F2\]\/45 {
+  background-color: rgba(8, 13, 43, 0.65);
+}
+
+html[data-theme="minty-pop"] .bg-\[\#FAF7F2\]\/45 {
+  background-color: rgba(241, 255, 249, 0.65);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#F0E9F8\]\/80,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#E9DFF5\],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#E9DFF5\]\/65,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#EDF1EC\] {
+  background-color: var(--t-bg-elevated);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#E9DFF5\]\/20 {
+  background: var(--t-orbital-bg);
+}
+
+/* Primary Gradient Buttons & High-Contrast Controls */
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#514064\] {
+  background: var(--t-btn-bg);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#5E478C\] {
+  background: var(--t-btn-alt-bg);
+}
+
+html[data-theme="midnight-ocean"] .text-white,
+html[data-theme="midnight-ocean"] .bg-\[\#514064\].text-\[\#FAF7F2\] {
+  color: #FFFFFF;
+}
+
+/* Minty Pop: white text ONLY on dark #315C50 buttons; dark green #263B35 text on pastel gradient buttons */
+html[data-theme="minty-pop"] .text-white,
+html[data-theme="minty-pop"] .bg-\[\#514064\].text-\[\#FAF7F2\] {
+  color: #F1FFF9;
+}
+
+html[data-theme="minty-pop"] .bg-\[\#5E478C\] {
+  border: 1px solid #95D5BE;
+  box-shadow: 0 6px 16px -6px rgba(49, 92, 80, 0.22);
+}
+
+html[data-theme="minty-pop"] .bg-\[\#5E478C\].text-white {
+  color: #263B35;
+}
+
+html[data-theme="minty-pop"] .bg-\[\#5E478C\].text-white:hover {
+  background: linear-gradient(135deg, #315C50 0%, #263B35 100%);
+  border-color: #315C50;
+  color: #F1FFF9;
+}
+
+html[data-theme="midnight-ocean"] .hover\:bg-\[\#352744\]:hover,
+html[data-theme="midnight-ocean"] .hover\:bg-\[\#514064\]:hover,
+html[data-theme="midnight-ocean"] .hover\:bg-\[\#5E478C\]:hover {
+  background: var(--t-btn-hover);
+  color: #FFFFFF;
+}
+
+html[data-theme="minty-pop"] .hover\:bg-\[\#352744\]:hover {
+  background: linear-gradient(135deg, #FFE0E9 0%, #E3D8FF 52%, #FFF0BC 100%);
+  border-color: #315C50;
+  color: #263B35;
+}
+
+html[data-theme="minty-pop"] .hover\:bg-\[\#514064\]:hover,
+html[data-theme="minty-pop"] .hover\:bg-\[\#5E478C\]:hover {
+  background: linear-gradient(135deg, #315C50 0%, #263B35 100%);
+  color: #F1FFF9;
+}
+
+html[data-theme="midnight-ocean"] .hover\:text-white:hover {
+  color: #FFFFFF;
+}
+
+html[data-theme="minty-pop"] .hover\:text-white:hover {
+  color: #F1FFF9;
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .hover\:bg-\[\#F0E9F8\]:hover,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .hover\:bg-\[\#E9DFF5\]:hover,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .hover\:bg-\[\#EAE3D5\]\/70:hover,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .hover\:bg-\[\#F2ECE1\]:hover,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .hover\:bg-\[\#F6EAF0\]:hover {
+  background: var(--t-btn-hover);
+  color: #263B35;
+}
+
+html[data-theme="midnight-ocean"] .hover\:bg-\[\#F0E9F8\]:hover,
+html[data-theme="midnight-ocean"] .hover\:bg-\[\#E9DFF5\]:hover,
+html[data-theme="midnight-ocean"] .hover\:bg-\[\#EAE3D5\]\/70:hover,
+html[data-theme="midnight-ocean"] .hover\:bg-\[\#F2ECE1\]:hover,
+html[data-theme="midnight-ocean"] .hover\:bg-\[\#F6EAF0\]:hover {
+  background: #1C2C70;
+  color: #FFFFFF;
+}
+
+/* Hairline Dividers & Small Dots */
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#514064\]\/15,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#514064\]\/20,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#514064\]\/30,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#514064\]\/35,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#514064\]\/45,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#352744\]\/30 {
+  background-color: var(--t-border);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .hover\:bg-\[\#352744\]\/55:hover {
+  background-color: var(--t-text-muted);
+}
+
+/* Keep tiny timeline diamond / bullet dot solid accent in Minty Pop */
+html[data-theme="minty-pop"] span.bg-\[\#5E478C\],
+html[data-theme="minty-pop"] span.bg-\[\#514064\] {
+  background: #315C50;
+  border-color: #F1FFF9;
+}
+
+/* Borders & Dividers */
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#352744\],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#352744\]\/15,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#352744\]\/20,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#352744\]\/30,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#352744\]\/85,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#514064\],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#514064\]\/15,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#514064\]\/18,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#514064\]\/20,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#514064\]\/25,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#514064\]\/30,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#514064\]\/35,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#514064\]\/40,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#514064\]\/45,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#A99ACF\]\/35,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#A99ACF\]\/55,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-white\/75,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#FAF7F2\] {
+  border-color: var(--t-border);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#334E41\]\/35 {
+  border-color: var(--t-accent-2);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .hover\:border-\[\#514064\]:hover,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .hover\:border-\[\#5E478C\]:hover,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .hover\:border-\[\#5E478C\]\/60:hover {
+  border-color: var(--t-accent-1);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .divide-\[\#514064\]\/15 > :not(:last-child) {
+  border-color: var(--t-border);
+}
+
+/* Chessboard Navigation Squares & Frame */
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) aside[aria-label="Section navigation chessboard"] .bg-\[\#352744\],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) nav[aria-label="Mobile section navigation chessboard"] .bg-\[\#352744\] {
+  background-color: var(--t-border);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#634D8F\]\/90 {
+  background-color: var(--t-chess-dark);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#634D8F\]\/90:hover {
+  background-color: var(--t-chess-dark-hover);
+  color: #F1FFF9;
+}
+
+html[data-theme="midnight-ocean"] .bg-\[\#634D8F\]\/90:hover {
+  color: #FFFFFF;
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#FAF7F2\]\/92 {
+  background-color: var(--t-chess-light);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .hover\:bg-\[\#EFE9DF\]:hover {
+  background-color: var(--t-chess-light-hover);
+  color: var(--t-text-main);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .border-\[\#C9B5E8\].bg-\[\#C9B5E8\]\/25 {
+  border-color: var(--t-accent-1);
+  background-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 8px var(--t-border-glow);
+}
+
+/* Theme Toggle Active Pill */
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .theme-toggle-track {
+  background-color: var(--t-bg-secondary);
+  border-color: var(--t-border);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .theme-toggle-btn-active {
+  background: var(--t-btn-bg);
+  color: var(--t-btn-text);
+  box-shadow: 0 0 0 1px var(--t-border-glow);
+}
+
+/* Modal Backdrops & PDF Viewer Stage */
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#352744\]\/55,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .bg-\[\#352744\]\/65 {
+  background-color: var(--t-backdrop-overlay);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .from-\[\#EFE9F5\].via-\[\#F5F0E9\].to-\[\#EDE5F4\] {
+  background-image: linear-gradient(to bottom, var(--t-bg-main), var(--t-bg-secondary), var(--t-bg-main));
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .ring-\[\#5E478C\] {
+  --tw-ring-color: var(--t-accent-1);
+}
+
+/* Timeline Hanging Twine & Envelope Flap */
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .from-\[\#514064\]\/20 {
+  --tw-gradient-from: transparent;
+  --tw-gradient-via: var(--t-accent-1);
+  --tw-gradient-to: transparent;
+}
+
+html[data-theme="midnight-ocean"] .timeline-envelope-flap {
+  fill: #192C82;
+  stroke: rgba(65, 105, 225, 0.65);
+  stroke-opacity: 0.85;
+}
+
+html[data-theme="minty-pop"] .timeline-envelope-flap {
+  fill: #C8F7E5;
+  stroke: #315C50;
+  stroke-opacity: 0.25;
+}
+
+/* ============================================================================
+   HERO BACKDROP & LAYERED GRADIENTS
+   ============================================================================ */
+html[data-theme="midnight-ocean"] .hero-backdrop-root {
+  background: linear-gradient(150deg, #080D2B 0%, #101644 35%, #151F5C 70%, #192C82 100%);
+}
+
+html[data-theme="midnight-ocean"] .hero-backdrop-glow {
+  background-image:
+    radial-gradient(ellipse 68% 54% at 18% 16%, rgba(65, 105, 225, 0.28) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 48% at 78% 24%, rgba(25, 44, 130, 0.48) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 45% at 54% 58%, rgba(28, 44, 112, 0.58) 0%, transparent 65%),
+    radial-gradient(ellipse 72% 52% at 82% 82%, rgba(65, 105, 225, 0.22) 0%, transparent 64%),
+    radial-gradient(ellipse 58% 46% at 14% 84%, rgba(25, 44, 130, 0.42) 0%, transparent 60%) !important;
+}
+
+html[data-theme="minty-pop"] .hero-backdrop-root {
+  background: linear-gradient(145deg, #F1FFF9 0%, #E8FFF4 36%, #D8F5FF 72%, #E3D8FF 100%);
+}
+
+html[data-theme="minty-pop"] .hero-backdrop-glow {
+  background-image:
+    radial-gradient(ellipse 68% 54% at 18% 16%, rgba(200, 247, 229, 0.72) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 48% at 78% 24%, rgba(227, 216, 255, 0.58) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 45% at 54% 58%, rgba(255, 240, 188, 0.52) 0%, transparent 65%),
+    radial-gradient(ellipse 72% 52% at 82% 82%, rgba(189, 239, 239, 0.55) 0%, transparent 64%),
+    radial-gradient(ellipse 58% 46% at 14% 84%, rgba(255, 224, 233, 0.55) 0%, transparent 60%) !important;
+}
+
+html[data-theme="midnight-ocean"] .hb-stop-1,
+html[data-theme="midnight-ocean"] .hb-stop-7 {
+  stop-color: #192C82;
+  stop-opacity: 0.54;
+}
+html[data-theme="midnight-ocean"] .hb-stop-2,
+html[data-theme="midnight-ocean"] .hb-stop-5 {
+  stop-color: #151F5C;
+  stop-opacity: 0.42;
+}
+html[data-theme="midnight-ocean"] .hb-stop-3,
+html[data-theme="midnight-ocean"] .hb-stop-4,
+html[data-theme="midnight-ocean"] .hb-stop-8 {
+  stop-color: #1C2C70;
+  stop-opacity: 0.48;
+}
+html[data-theme="midnight-ocean"] .hb-stop-6 {
+  stop-color: #080D2B;
+  stop-opacity: 0.56;
+}
+
+html[data-theme="minty-pop"] .hb-stop-1 { stop-color: #C8F7E5; stop-opacity: 0.72; }
+html[data-theme="minty-pop"] .hb-stop-2 { stop-color: #E8FFF4; stop-opacity: 0.45; }
+html[data-theme="minty-pop"] .hb-stop-3 { stop-color: #D8F5FF; stop-opacity: 0.58; }
+html[data-theme="minty-pop"] .hb-stop-4 { stop-color: #E3D8FF; stop-opacity: 0.52; }
+html[data-theme="minty-pop"] .hb-stop-5 { stop-color: #F1FFF9; stop-opacity: 0.4; }
+html[data-theme="minty-pop"] .hb-stop-6 { stop-color: #FFE0E9; stop-opacity: 0.48; }
+html[data-theme="minty-pop"] .hb-stop-7 { stop-color: #FFF0BC; stop-opacity: 0.55; }
+html[data-theme="minty-pop"] .hb-stop-8 { stop-color: #BDEFEF; stop-opacity: 0.48; }
+
+html[data-theme="midnight-ocean"] .hero-backdrop-svg path[stroke="#B8A6D0"],
+html[data-theme="midnight-ocean"] .hero-backdrop-svg path[stroke="#A995B8"] {
+  stroke: #080D2B;
+  stroke-opacity: 0.58;
+}
+
+html[data-theme="midnight-ocean"] .hero-backdrop-svg path[stroke="#F5F0FA"] {
+  stroke: #4169E1;
+  stroke-opacity: 0.34;
+}
+
+html[data-theme="minty-pop"] .hero-backdrop-svg path[stroke="#B8A6D0"],
+html[data-theme="minty-pop"] .hero-backdrop-svg path[stroke="#A995B8"] {
+  stroke: #C9E8DA;
+  stroke-opacity: 0.55;
+}
+
+html[data-theme="minty-pop"] .hero-backdrop-svg path[stroke="#F5F0FA"] {
+  stroke: #FFFFFF;
+  stroke-opacity: 0.85;
+}
+
+html[data-theme="midnight-ocean"] .hero-backdrop-feather {
+  background: linear-gradient(to bottom, transparent, #101644) !important;
+}
+
+html[data-theme="minty-pop"] .hero-backdrop-feather {
+  background: linear-gradient(to bottom, transparent, #E8FFF4) !important;
+}
+
+/* Hero Orbital Ring & Accents */
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .hero-orbital-svg ellipse {
+  stroke: var(--t-accent-1);
+}
+html[data-theme="midnight-ocean"] .hero-orbital-svg circle[fill="#C9B5E8"] { fill: #84A4FF; }
+html[data-theme="midnight-ocean"] .hero-orbital-svg circle[fill="#5E478C"] { fill: #4169E1; }
+html[data-theme="minty-pop"] .hero-orbital-svg circle[fill="#C9B5E8"] { fill: #E3D8FF; stroke: #315C50; stroke-width: 0.8; }
+html[data-theme="minty-pop"] .hero-orbital-svg circle[fill="#5E478C"] { fill: #FFE0E9; stroke: #315C50; stroke-width: 0.8; }
+
+/* ============================================================================
+   GRAND ORIGAMI BUTTERFLY ADAPTATION
+   ============================================================================ */
+html[data-theme="midnight-ocean"] .origami-butterfly-stage .ob-stop-light { stop-color: #84A4FF; }
+html[data-theme="midnight-ocean"] .origami-butterfly-stage .ob-stop-mid { stop-color: #4169E1; }
+html[data-theme="midnight-ocean"] .origami-butterfly-stage .ob-stop-deep { stop-color: #192C82; }
+html[data-theme="midnight-ocean"] .origami-butterfly-stage .ob-stop-rose { stop-color: #A8C0FF; }
+
+html[data-theme="midnight-ocean"] .origami-butterfly-stage polygon[fill="#E9DFF5"] { fill: #84A4FF; }
+html[data-theme="midnight-ocean"] .origami-butterfly-stage polygon[fill="#DCCEF0"],
+html[data-theme="midnight-ocean"] .origami-butterfly-stage polygon[fill="#D4C3EA"] { fill: #4169E1; }
+html[data-theme="midnight-ocean"] .origami-butterfly-stage polygon[fill="#A99ACF"],
+html[data-theme="midnight-ocean"] .origami-butterfly-stage polygon[fill="#A995CF"],
+html[data-theme="midnight-ocean"] .origami-butterfly-stage polygon[fill="#C8B6E2"] { fill: #192C82; }
+html[data-theme="midnight-ocean"] .origami-butterfly-stage polygon[fill="#D8B8CC"] { fill: #A8C0FF; }
+html[data-theme="midnight-ocean"] .origami-butterfly-stage polygon[fill="#B79BBE"] { fill: #1C2C70; }
+html[data-theme="midnight-ocean"] .origami-butterfly-stage polygon[fill="#F5F0E9"] { fill: #F0F4FF; }
+html[data-theme="midnight-ocean"] .origami-butterfly-stage polygon[fill="#514064"] { fill: #080D2B; }
+html[data-theme="midnight-ocean"] .origami-butterfly-stage polygon[fill="#8B76AA"] { fill: #4169E1; }
+html[data-theme="midnight-ocean"] .origami-butterfly-stage svg :is(polygon, line, polyline)[stroke="#514064"],
+html[data-theme="midnight-ocean"] .origami-butterfly-stage svg :is(polygon, line, polyline)[stroke="#352744"] {
+  stroke: #F0F4FF;
+}
+html[data-theme="midnight-ocean"] .origami-butterfly-stage svg :is(path, circle)[stroke="#514064"] {
+  stroke: #84A4FF;
+}
+html[data-theme="midnight-ocean"] .origami-butterfly-stage svg circle[fill="#514064"] {
+  fill: #84A4FF;
+}
+
+html[data-theme="minty-pop"] .origami-butterfly-stage .ob-stop-light { stop-color: #C8F7E5; }
+html[data-theme="minty-pop"] .origami-butterfly-stage .ob-stop-mid { stop-color: #BDEFEF; }
+html[data-theme="minty-pop"] .origami-butterfly-stage .ob-stop-deep { stop-color: #D8F5FF; }
+html[data-theme="minty-pop"] .origami-butterfly-stage .ob-stop-rose { stop-color: #E3D8FF; }
+
+html[data-theme="minty-pop"] .origami-butterfly-stage polygon[fill="#E9DFF5"] { fill: #C8F7E5; }
+html[data-theme="minty-pop"] .origami-butterfly-stage polygon[fill="#DCCEF0"],
+html[data-theme="minty-pop"] .origami-butterfly-stage polygon[fill="#D4C3EA"] { fill: #BDEFEF; }
+html[data-theme="minty-pop"] .origami-butterfly-stage polygon[fill="#A99ACF"],
+html[data-theme="minty-pop"] .origami-butterfly-stage polygon[fill="#A995CF"],
+html[data-theme="minty-pop"] .origami-butterfly-stage polygon[fill="#C8B6E2"] { fill: #E3D8FF; }
+html[data-theme="minty-pop"] .origami-butterfly-stage polygon[fill="#D8B8CC"] { fill: #FFE0E9; }
+html[data-theme="minty-pop"] .origami-butterfly-stage polygon[fill="#B79BBE"] { fill: #FFF0BC; }
+html[data-theme="minty-pop"] .origami-butterfly-stage polygon[fill="#F5F0E9"] { fill: #F1FFF9; }
+html[data-theme="minty-pop"] .origami-butterfly-stage polygon[fill="#514064"] { fill: #315C50; }
+html[data-theme="minty-pop"] .origami-butterfly-stage polygon[fill="#8B76AA"] { fill: #9BE7C4; }
+html[data-theme="minty-pop"] .origami-butterfly-stage svg :is(polygon, line, polyline)[stroke="#514064"],
+html[data-theme="minty-pop"] .origami-butterfly-stage svg :is(polygon, line, polyline)[stroke="#352744"] {
+  stroke: #315C50;
+}
+html[data-theme="minty-pop"] .origami-butterfly-stage svg :is(path, circle)[stroke="#514064"] {
+  stroke: #263B35;
+}
+html[data-theme="minty-pop"] .origami-butterfly-stage svg circle[fill="#514064"] {
+  fill: #315C50;
+}
+
+/* Mini Origami Butterflies */
+html[data-theme="midnight-ocean"] .mini-butterfly-svg polygon[fill="#C8B6E2"] { fill: #4169E1; }
+html[data-theme="midnight-ocean"] .mini-butterfly-svg polygon[fill="#E7C5D3"] { fill: #84A4FF; }
+html[data-theme="midnight-ocean"] .mini-butterfly-svg :is(polygon, line)[stroke="#352744"] { stroke: #F0F4FF; }
+html[data-theme="midnight-ocean"] .mini-butterfly-svg line[stroke="#334E41"] { stroke: #A8C0FF; }
+
+html[data-theme="minty-pop"] .mini-butterfly-svg polygon[fill="#C8B6E2"] { fill: #C8F7E5; }
+html[data-theme="minty-pop"] .mini-butterfly-svg polygon[fill="#E7C5D3"] { fill: #FFE0E9; }
+html[data-theme="minty-pop"] .mini-butterfly-svg :is(polygon, line)[stroke="#352744"] { stroke: #263B35; }
+html[data-theme="minty-pop"] .mini-butterfly-svg line[stroke="#334E41"] { stroke: #315C50; }
+
+/* Project Visual Plates, Milestone Motifs & Exploring Motifs */
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .project-visual-plate,
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .milestone-motif {
+  background-image: var(--t-plate-grad);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) .exploring-motif {
+  background-color: var(--t-bg-secondary);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#FAF7F2"],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#FFFFFF"],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#FFFDF9"],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#F5F0E9"] {
+  fill: var(--t-svg-fill-light);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#F0E9F8"],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#E9DFF5"],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#EDF1EC"],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#DDE5DC"] {
+  fill: var(--t-svg-fill-mid);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#F6EAF0"],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#D8D0E8"] {
+  fill: var(--t-svg-fill-tint);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#C8B6E2"],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#334E41"],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#5E478C"] {
+  fill: var(--t-svg-fill-accent);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#8F4A3C"],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#6E5225"],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#514064"],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, polygon)[fill="#352744"] {
+  fill: var(--t-svg-fill-alt);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, ellipse, polygon, line, path)[stroke="#352744"],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, ellipse, polygon, line, path)[stroke="#514064"],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, ellipse, polygon, line, path)[stroke="#72627F"] {
+  stroke: var(--t-svg-stroke);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, ellipse, polygon, line, path)[stroke="#5E478C"],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, ellipse, polygon, line, path)[stroke="#334E41"] {
+  stroke: var(--t-svg-stroke-accent);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, ellipse, polygon, line, path)[stroke="#8F4A3C"],
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg :is(rect, circle, ellipse, polygon, line, path)[stroke="#6E5225"] {
+  stroke: var(--t-svg-stroke-alt);
+}
+
+:is(html[data-theme="midnight-ocean"], html[data-theme="minty-pop"]) :is(.project-visual-plate, .milestone-motif, .exploring-motif) svg text {
+  fill: var(--t-text-main);
+}
+
+/* Minty Pop Cursive Annotations (readable dark green ink on light pastels) */
+html[data-theme="minty-pop"] [style*="--font-note"] {
+  color: #315C50;
+}

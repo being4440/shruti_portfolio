@@ -136,7 +136,7 @@ export function OrigamiButterfly({
   return (
     <div
       ref={containerRef}
-      className="flex flex-col items-center select-none w-full"
+      className="origami-butterfly-stage flex flex-col items-center select-none w-full"
     >
       {/* Exhibition Stage */}
       <div
@@ -415,9 +415,9 @@ export function OrigamiButterfly({
             >
               <defs>
                 <linearGradient id="leftUpperGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#E9DFF5" />
-                  <stop offset="52%" stopColor="#DCCEF0" />
-                  <stop offset="100%" stopColor="#A995CF" />
+                  <stop className="ob-stop-light" offset="0%" stopColor="#E9DFF5" />
+                  <stop className="ob-stop-mid" offset="52%" stopColor="#DCCEF0" />
+                  <stop className="ob-stop-deep" offset="100%" stopColor="#A995CF" />
                 </linearGradient>
               </defs>
 
@@ -549,9 +549,9 @@ export function OrigamiButterfly({
             >
               <defs>
                 <linearGradient id="rightUpperGrad" x1="1" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#DCCEF0" />
-                  <stop offset="55%" stopColor="#B79BBE" />
-                  <stop offset="100%" stopColor="#A995CF" />
+                  <stop className="ob-stop-mid" offset="0%" stopColor="#DCCEF0" />
+                  <stop className="ob-stop-rose" offset="55%" stopColor="#B79BBE" />
+                  <stop className="ob-stop-deep" offset="100%" stopColor="#A995CF" />
                 </linearGradient>
               </defs>
 

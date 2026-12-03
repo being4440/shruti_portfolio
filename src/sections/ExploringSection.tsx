@@ -5,7 +5,7 @@ import {SectionHeading} from '../components/SectionHeading';
 
 function ExploringMotif({motif}: {motif: ExploringEntry['motif']}) {
   return (
-    <div className="w-full h-24 rounded-[4px] border border-[#514064]/15 bg-[#FAF7F2]/75 flex items-center justify-center p-2.5">
+    <div className="exploring-motif w-full h-24 rounded-[4px] border border-[#514064]/15 bg-[#FAF7F2]/75 flex items-center justify-center p-2.5">
       {motif === 'pytorch' && (
         <svg viewBox="0 0 180 80" className="w-full max-w-[145px] h-auto" aria-hidden="true">
           <line x1="36" y1="24" x2="90" y2="18" stroke="#5E478C" strokeWidth="1" strokeOpacity="0.5" />

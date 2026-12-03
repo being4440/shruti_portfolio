@@ -75,80 +75,91 @@ export function Portrait() {
         </AnimatePresence>
       </div>
 
-      {/* Slideshow Controls & Editorial Caption (13-14px readable caption) */}
+      {/* Caption & Optional Slideshow Controls */}
       <figcaption className="mt-5 w-full px-1 space-y-2.5">
         <div className="flex items-center justify-between gap-2 text-[13px] sm:text-[14px] uppercase tracking-[0.12em] text-[#514064]">
           <span className="truncate font-semibold text-[#352744]">
             {currentPhoto.caption}
           </span>
-          <span
-            style={{fontFamily: 'var(--font-note)'}}
-            className="normal-case tracking-normal text-xl text-[#5E478C] shrink-0 tabular-nums"
-          >
-            0{index + 1} / 0{photos.length}
-          </span>
+          {photos.length > 1 ? (
+            <span
+              style={{fontFamily: 'var(--font-note)'}}
+              className="normal-case tracking-normal text-xl text-[#5E478C] shrink-0 tabular-nums"
+            >
+              0{index + 1} / 0{photos.length}
+            </span>
+          ) : (
+            <span
+              style={{fontFamily: 'var(--font-note)'}}
+              className="normal-case tracking-normal text-xl text-[#5E478C] shrink-0"
+            >
+              {PROFILE.portraitCaption}
+            </span>
+          )}
         </div>
 
-        <div className="flex items-center justify-between gap-3">
-          {/* Slide Dots */}
-          <div
-            className="flex items-center gap-1.5"
-            role="tablist"
-            aria-label="Portrait slideshow frames"
-          >
-            {photos.map((photo, idx) => {
-              const active = idx === index;
-              return (
-                <button
-                  key={photo.src}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  aria-label={`Show photo ${idx + 1}: ${photo.caption}`}
-                  onClick={() => setIndex(idx)}
-                  className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#514064] ${
-                    active
-                      ? 'w-5 bg-[#5E478C]'
-                      : 'w-2.5 bg-[#352744]/30 hover:bg-[#352744]/55'
-                  }`}
-                />
-              );
-            })}
-          </div>
+        {photos.length > 1 && (
+          <div className="flex items-center justify-between gap-3">
+            {/* Slide Dots */}
+            <div
+              className="flex items-center gap-1.5"
+              role="tablist"
+              aria-label="Portrait slideshow frames"
+            >
+              {photos.map((photo, idx) => {
+                const active = idx === index;
+                return (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-label={`Show photo ${idx + 1}: ${photo.caption}`}
+                    onClick={() => setIndex(idx)}
+                    className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#514064] ${
+                      active
+                        ? 'w-5 bg-[#5E478C]'
+                        : 'w-2.5 bg-[#352744]/30 hover:bg-[#352744]/55'
+                    }`}
+                  />
+                );
+              })}
+            </div>
 
-          {/* Prev / Play-Pause / Next */}
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous portrait"
-              className="w-8 h-8 flex items-center justify-center border border-[#352744]/30 bg-[#FFFFFF]/90 text-[#352744] hover:bg-[#F2ECE1] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#514064]"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsPaused((p) => !p)}
-              aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
-              title={isPaused ? 'Play slideshow' : 'Pause slideshow'}
-              className="w-8 h-8 flex items-center justify-center border border-[#352744]/30 bg-[#FFFFFF]/90 text-[#352744] hover:bg-[#F2ECE1] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#514064]"
-            >
-              {isPaused ? (
-                <Play className="w-3.5 h-3.5" />
-              ) : (
-                <Pause className="w-3.5 h-3.5" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next portrait"
-              className="w-8 h-8 flex items-center justify-center border border-[#352744]/30 bg-[#FFFFFF]/90 text-[#352744] hover:bg-[#F2ECE1] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#514064]"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
+            {/* Prev / Play-Pause / Next */}
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous portrait"
+                className="w-8 h-8 flex items-center justify-center border border-[#352744]/30 bg-[#FFFFFF]/90 text-[#352744] hover:bg-[#F2ECE1] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#514064]"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsPaused((p) => !p)}
+                aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
+                title={isPaused ? 'Play slideshow' : 'Pause slideshow'}
+                className="w-8 h-8 flex items-center justify-center border border-[#352744]/30 bg-[#FFFFFF]/90 text-[#352744] hover:bg-[#F2ECE1] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#514064]"
+              >
+                {isPaused ? (
+                  <Play className="w-3.5 h-3.5" />
+                ) : (
+                  <Pause className="w-3.5 h-3.5" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next portrait"
+                className="w-8 h-8 flex items-center justify-center border border-[#352744]/30 bg-[#FFFFFF]/90 text-[#352744] hover:bg-[#F2ECE1] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#514064]"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </figcaption>
     </motion.figure>
   );

@@ -21,7 +21,7 @@ function ProjectVisualPlate({
 
   return (
     <div
-      className={`w-full h-full flex flex-col justify-between p-5 sm:p-6 text-[#352744] relative overflow-hidden ${
+      className={`project-visual-plate w-full h-full flex flex-col justify-between p-5 sm:p-6 text-[#352744] relative overflow-hidden ${
         isExpressive
           ? 'bg-gradient-to-br from-[#F7E8D8] via-[#F2E4F4] to-[#E6D8F2]'
           : 'bg-gradient-to-br from-[#F5F0E9] via-[#F0E9F8] to-[#F6EAF0]'
