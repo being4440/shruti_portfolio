@@ -24,6 +24,16 @@ The portfolio follows an editorial and paper-inspired aesthetic, combining subtl
 
 The goal is to make the experience memorable without compromising readability or usability.
 
+## Portfolio Themes & Modes
+
+The portfolio opens in its original **Lavender** design by default and includes two optional visual modes that can be switched anytime using the **Mode** toggle in the top header bar above the hero (as well as from the chessboard navigation rail on desktop or bottom bar on mobile). Selected themes persist across reloads via `localStorage`.
+
+| Theme | Style | Palette Highlights |
+|---|---|---|
+| **Lavender** *(Default)* | Warm editorial paper & lavender glassmorphism | Warm ivory `#FAF7F2`, soft lavender `#E9DFF5`, deep plum `#352744`, muted blush |
+| **Midnight Ocean** | Deep indigo, Persian blue & royal blue dark mode | Indigo `#080D2B` → `#101644`, surface `#151F5C`, cards `#1C2C70`, Persian blue `#192C82`, royal blue `#4169E1` |
+| **Minty Pop** | Bright, airy light pastel mode | Mint `#F1FFF9` & `#C8F7E5`, aqua `#BDEFEF`, sky `#D8F5FF`, pastel lavender `#E3D8FF`, butter yellow `#FFF0BC`, deep forest ink `#263B35` |
+
 ## Tech Stack
 
 | Technology | Purpose |
@@ -32,22 +42,22 @@ The goal is to make the experience memorable without compromising readability or
 | TypeScript | Type safety and maintainability |
 | Vite | Development environment and build tool |
 | Tailwind CSS | Responsive styling |
-| Framer Motion | Animations and interactive transitions |
-| CSS 3D Transforms | Paper-inspired interactions |
+| Motion (`motion/react`) | Animations and interactive transitions |
+| CSS 3D Transforms | Paper-inspired interactions and origami folds |
+| PDF.js (`pdfjs-dist`) | Built-in interactive portfolio & resume PDF preview |
 | Lucide Icons | Interface icons |
 | Git & GitHub | Version control |
 
-*Retain only the technologies actually used in the final implementation.*
-
 ## Website Sections
 
-- **Home** — Introduction and personal identity.
-- **About** — Academic background, interests and philosophy.
-- **Work Experience** — Professional experiences presented through interactive letters.
-- **Projects** — Selected engineering and development work.
-- **Achievements** — Academic, technical and extracurricular accomplishments.
-- **Journey Timeline** — Milestones and progress over time.
-- **Currently Exploring** — Areas of learning and experimentation.
+- **Home** — Introduction, theme mode toggle, unfolding origami butterfly, portrait and academic foundation.
+- **About** — Academic background, interests and personal philosophy.
+- **The Making of Me** — Interactive chronological timeline of milestones.
+- **Work Experience** — Professional experiences presented through interactive hanging envelopes.
+- **My Technical Arsenal** — Categorised skills across languages, frontend, backend, databases, AI/ML and tools.
+- **Projects** — Curated showcase of key engineering and ML implementations.
+- **Achievements & Leadership** — Academic, technical, creative and community milestones.
+- **Currently Exploring** — Areas of ongoing learning and experimentation.
 - **Contact** — Professional links and ways to connect.
 
 ## Design Philosophy

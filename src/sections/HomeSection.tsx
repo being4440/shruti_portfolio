@@ -6,6 +6,7 @@ import {CrumpledPaperHeroBackdrop} from '../components/CrumpledPaperHeroBackdrop
 import {OrigamiButterfly} from '../components/OrigamiButterfly';
 import {Portrait} from '../components/Portrait';
 import {ResumeButton} from '../components/ResumeButton';
+import {ThemeToggle} from '../components/ThemeToggle';
 
 interface HomeSectionProps {
   onNavigate: (id: SectionId) => void;
@@ -45,38 +46,42 @@ export function HomeSection({onNavigate}: HomeSectionProps) {
             </span>
           </div>
 
-          <div className="flex items-center gap-5 text-[clamp(0.875rem,1vw,1rem)] font-medium text-[#514064]">
-            <a
-              href={PROFILE.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-[#352744] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#352744]"
-            >
-              <Github className="w-4 h-4 text-[#5E478C]" />
-              <span>GitHub</span>
-            </a>
-            <span aria-hidden="true" className="text-[#514064]/35">
-              ·
-            </span>
-            <a
-              href={PROFILE.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-[#352744] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#352744]"
-            >
-              <Linkedin className="w-4 h-4 text-[#5E478C]" />
-              <span>LinkedIn</span>
-            </a>
-            <span aria-hidden="true" className="text-[#514064]/35">
-              ·
-            </span>
-            <a
-              href={`mailto:${PROFILE.links.email}`}
-              className="inline-flex items-center gap-1.5 hover:text-[#352744] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#352744]"
-            >
-              <Mail className="w-4 h-4 text-[#5E478C]" />
-              <span>Email</span>
-            </a>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-[clamp(0.875rem,1vw,1rem)] font-medium text-[#514064]">
+            <div className="flex items-center gap-4 sm:gap-5">
+              <a
+                href={PROFILE.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-[#352744] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#352744]"
+              >
+                <Github className="w-4 h-4 text-[#5E478C]" />
+                <span>GitHub</span>
+              </a>
+              <span aria-hidden="true" className="text-[#514064]/35">
+                ·
+              </span>
+              <a
+                href={PROFILE.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-[#352744] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#352744]"
+              >
+                <Linkedin className="w-4 h-4 text-[#5E478C]" />
+                <span>LinkedIn</span>
+              </a>
+              <span aria-hidden="true" className="text-[#514064]/35">
+                ·
+              </span>
+              <a
+                href={`mailto:${PROFILE.links.email}`}
+                className="inline-flex items-center gap-1.5 hover:text-[#352744] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#352744]"
+              >
+                <Mail className="w-4 h-4 text-[#5E478C]" />
+                <span>Email</span>
+              </a>
+            </div>
+
+            <ThemeToggle variant="topbar" />
           </div>
         </div>
 

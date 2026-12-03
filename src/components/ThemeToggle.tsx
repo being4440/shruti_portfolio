@@ -7,7 +7,7 @@ import {
 } from '../context/ThemeContext';
 
 interface ThemeToggleProps {
-  variant: 'desktop' | 'mobile';
+  variant: 'desktop' | 'mobile' | 'topbar';
 }
 
 function ThemeIcon({
@@ -30,6 +30,47 @@ function ThemeIcon({
 export function ThemeToggle({variant}: ThemeToggleProps) {
   const {theme, setTheme} = useTheme();
   const [hoveredId, setHoveredId] = useState<PortfolioTheme | null>(null);
+
+  if (variant === 'topbar') {
+    return (
+      <div
+        role="group"
+        aria-label="Portfolio theme switcher"
+        className="inline-flex items-center gap-1 p-1 rounded-full bg-[#FAF7F2]/80 backdrop-blur-md border border-[#514064]/25 shadow-xs theme-toggle-track"
+      >
+        <span className="hidden xl:inline pl-2 pr-1 text-[11px] uppercase tracking-[0.14em] font-semibold text-[#72627F]">
+          Mode
+        </span>
+        {PORTFOLIO_THEMES.map((item) => {
+          const isActive = theme === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setTheme(item.id)}
+              aria-label={`Switch to ${item.label} theme`}
+              aria-pressed={isActive}
+              title={`${item.label} — ${item.description}`}
+              className={`h-7 px-2.5 sm:px-3 rounded-full inline-flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.02em] transition-all duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#352744] theme-toggle-btn ${
+                isActive
+                  ? 'bg-[#514064] text-white shadow-xs theme-toggle-btn-active'
+                  : 'text-[#514064] hover:bg-[#E9DFF5] hover:text-[#352744]'
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className="w-2 h-2 rounded-full shrink-0 border border-[#514064]/35"
+                style={{backgroundColor: item.swatch}}
+              />
+              <ThemeIcon id={item.id} className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">{item.label}</span>
+              <span className="sm:hidden">{item.shortLabel}</span>
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
 
   if (variant === 'desktop') {
     return (
