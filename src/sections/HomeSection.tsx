@@ -7,6 +7,7 @@ import {OrigamiButterfly} from '../components/OrigamiButterfly';
 import {Portrait} from '../components/Portrait';
 import {ResumeButton} from '../components/ResumeButton';
 import {ThemeToggle} from '../components/ThemeToggle';
+import {useChaosTrigger} from '../components/ChaosModeController';
 
 interface HomeSectionProps {
   onNavigate: (id: SectionId) => void;
@@ -14,6 +15,7 @@ interface HomeSectionProps {
 
 export function HomeSection({onNavigate}: HomeSectionProps) {
   const [settled, setSettled] = useState(false);
+  const {registerLogoClick, logoPulseTick} = useChaosTrigger();
 
   const handleButterflySettled = useCallback(() => {
     setSettled(true);
@@ -31,7 +33,21 @@ export function HomeSection({onNavigate}: HomeSectionProps) {
       <div className="relative z-10 mx-auto w-full max-w-[1220px]">
         {/* Quiet Luxury Top Editorial Line */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#514064]/25">
-          <div className="flex items-center gap-3">
+          <div
+            data-chaos-logo="true"
+            onMouseDown={(e) => {
+              if (e.detail >= 2) e.preventDefault();
+            }}
+            onClick={(e) => registerLogoClick(e)}
+            className="relative flex items-center gap-3 select-none cursor-pointer rounded-[6px] px-1.5 py-0.5 -mx-1.5"
+          >
+            {logoPulseTick > 0 && (
+              <span
+                key={logoPulseTick}
+                aria-hidden="true"
+                className="chaos-logo-pulse pointer-events-none absolute inset-0 rounded-[6px]"
+              />
+            )}
             <span className="text-[13px] sm:text-[14px] uppercase tracking-[0.18em] text-[#514064] font-semibold">
               {PROFILE.themeTitle}
             </span>

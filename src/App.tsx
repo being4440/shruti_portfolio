@@ -23,6 +23,9 @@ import {
   PortfolioSnapshotCapture,
 } from './three/universe/domFragmentSampler';
 import {UNIVERSE_PALETTES} from './three/universe/paperUniverseMaterials';
+import {ChaosModeProvider} from './components/ChaosModeController';
+import {ChessEasterEggProvider} from './components/ChessEasterEggController';
+import {ButterflyEffectProvider} from './components/ButterflyEffectController';
 
 type UniverseStage = 'portfolio' | 'collapsing' | 'universe' | 'restoring';
 
@@ -183,71 +186,77 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div
-        className={`journal-paper-canvas min-h-screen text-[#352744] ${
-          collapsePhaseTremor ? 'portfolio-tremor-active' : ''
-        }`}
-      >
-        {/* Subtle handmade paper grain & fold creases */}
-        <div
-          className={`paper-grain-overlay transition-opacity duration-500 ${
-            domDematerialized ? 'opacity-0' : ''
-          }`}
-          aria-hidden="true"
-        />
-        <div
-          className={`paper-creases-overlay transition-opacity duration-500 ${
-            domDematerialized ? 'opacity-0' : ''
-          }`}
-          aria-hidden="true"
-        />
-
-        {/* Thin Fixed 8-Square Vertical Chessboard Navigation (hidden when crumpled) */}
-        {!hidePortfolioChrome && (
-          <ChessNavigation
-            activeSection={activeSection}
-            onSelectSection={handleSelectSection}
-          />
-        )}
-
-        {/* All Portfolio Sections + Final Paper Universe Entry Experiment */}
-        <main
-          aria-hidden={domDematerialized}
-          className={`relative z-10 md:pl-[68px] lg:pl-[78px] transition-opacity duration-500 ${
-            domDematerialized
-              ? 'opacity-0 pointer-events-none'
-              : 'opacity-100'
+      <ChaosModeProvider disabled={universeStage !== 'portfolio'}>
+        <ChessEasterEggProvider disabled={universeStage !== 'portfolio'}>
+          <ButterflyEffectProvider disabled={universeStage !== 'portfolio'}>
+            <div
+          className={`journal-paper-canvas min-h-screen text-[#352744] ${
+            collapsePhaseTremor ? 'portfolio-tremor-active' : ''
           }`}
         >
-          <HomeSection onNavigate={handleSelectSection} />
-          <AboutSection />
-          <MakingOfMeSection />
-          <ExperienceSection />
-          <SkillsSection />
-          <ProjectsSection />
-          <AchievementsSection />
-          <LeadershipSection />
-          <ExploringSection />
-          <ContactSection />
-          <PaperUniverseEntrySection
-            onCrumble={handleCrumblePortfolio}
-            disabled={universeStage !== 'portfolio'}
+          {/* Subtle handmade paper grain & fold creases */}
+          <div
+            className={`paper-grain-overlay transition-opacity duration-500 ${
+              domDematerialized ? 'opacity-0' : ''
+            }`}
+            aria-hidden="true"
           />
-        </main>
+          <div
+            className={`paper-creases-overlay transition-opacity duration-500 ${
+              domDematerialized ? 'opacity-0' : ''
+            }`}
+            aria-hidden="true"
+          />
 
-        {/* Full-Screen Interactive 3D Paper Crumple & Minimal Paper Ball Scene */}
-        {showUniverseCanvas && (
-          <PaperUniverseCanvas
-            mode={canvasMode}
-            theme={theme}
-            snapshot={snapshotCapture}
-            onCollapseBackgroundSolid={handleCollapseBackgroundSolid}
-            onCollapseComplete={handleCollapseComplete}
-            onRequestRestore={handleRequestRestore}
-            onRestoreComplete={handleRestoreComplete}
-          />
-        )}
-      </div>
+          {/* Thin Fixed 8-Square Vertical Chessboard Navigation (hidden when crumpled) */}
+          {!hidePortfolioChrome && (
+            <ChessNavigation
+              activeSection={activeSection}
+              onSelectSection={handleSelectSection}
+            />
+          )}
+
+          {/* All Portfolio Sections + Final Paper Universe Entry Experiment */}
+          <main
+            aria-hidden={domDematerialized}
+            className={`relative z-10 md:pl-[68px] lg:pl-[78px] transition-opacity duration-500 ${
+              domDematerialized
+                ? 'opacity-0 pointer-events-none'
+                : 'opacity-100'
+            }`}
+          >
+            <HomeSection onNavigate={handleSelectSection} />
+            <AboutSection />
+            <MakingOfMeSection />
+            <ExperienceSection />
+            <SkillsSection />
+            <ProjectsSection />
+            <AchievementsSection />
+            <LeadershipSection />
+            <ExploringSection />
+            <ContactSection />
+            <PaperUniverseEntrySection
+              onCrumble={handleCrumblePortfolio}
+              disabled={universeStage !== 'portfolio'}
+            />
+          </main>
+
+          {/* Full-Screen Interactive 3D Paper Crumple & Minimal Paper Ball Scene */}
+          {showUniverseCanvas && (
+            <PaperUniverseCanvas
+              mode={canvasMode}
+              theme={theme}
+              snapshot={snapshotCapture}
+              onCollapseBackgroundSolid={handleCollapseBackgroundSolid}
+              onCollapseComplete={handleCollapseComplete}
+              onRequestRestore={handleRequestRestore}
+              onRestoreComplete={handleRestoreComplete}
+            />
+          )}
+            </div>
+          </ButterflyEffectProvider>
+        </ChessEasterEggProvider>
+      </ChaosModeProvider>
     </MotionConfig>
   );
 }

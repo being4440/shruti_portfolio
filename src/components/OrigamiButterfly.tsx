@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {RotateCcw} from 'lucide-react';
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -11,6 +11,13 @@ import {
   disposePaperMaterialSet,
   PaperMaterialSet,
 } from '../three/origamiPaperMaterial';
+import {useChaosTrigger} from './ChaosModeController';
+import {ChaosPhase} from '../data/chaosThemes';
+import {useButterflyEffect} from './ButterflyEffectController';
+import {
+  BUTTERFLY_EFFECT_THEMES,
+  ButterflyEffectState,
+} from '../data/butterflyEffectThemes';
 
 interface OrigamiButterflyProps {
   onSettled?: () => void;
@@ -45,8 +52,42 @@ const STAGE_INDEX: Record<UnfoldStage, number> = {
   complete: 6,
 };
 
+interface TrailParticle {
+  active: boolean;
+  age: number;
+  maxAge: number;
+  x: number;
+  y: number;
+  z: number;
+  vx: number;
+  vy: number;
+  vz: number;
+  rx: number;
+  ry: number;
+  rz: number;
+  vrx: number;
+  vry: number;
+  vrz: number;
+  scale: number;
+}
+
 // Module-scoped reusable helpers to guarantee zero GC allocations per frame
 const _targetQuat = new THREE.Quaternion();
+const _flightQuat = new THREE.Quaternion();
+const _bankQuat = new THREE.Quaternion();
+const _pitchQuat = new THREE.Quaternion();
+const _basisMat = new THREE.Matrix4();
+const _xAxis = new THREE.Vector3();
+const _yAxis = new THREE.Vector3();
+const _zAxis = new THREE.Vector3();
+const _dorsalHint = new THREE.Vector3(0, 0.25, 1);
+const _localX = new THREE.Vector3(1, 0, 0);
+const _localY = new THREE.Vector3(0, 1, 0);
+const _splinePos = new THREE.Vector3();
+const _splineTangent = new THREE.Vector3();
+const _dummy = new THREE.Object3D();
+const _colorScratch = new THREE.Color();
+
 const _hemiSky: Record<PortfolioTheme, number> = {
   lavender: 0xf1ecff,
   'midnight-ocean': 0xd8e4ff,
@@ -73,19 +114,51 @@ function detectSoftwareWebGL(): boolean {
   }
 }
 
+function createTrailShardGeometry(): THREE.BufferGeometry {
+  const geo = new THREE.BufferGeometry();
+  const vertices = new Float32Array([
+    0, 0.11, 0.01,
+    -0.085, -0.06, -0.01,
+    0.09, -0.04, 0.015,
+    0, 0.11, 0.01,
+    0.09, -0.04, 0.015,
+    0, -0.1, -0.01,
+  ]);
+  geo.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+  geo.computeVertexNormals();
+  geo.computeBoundingSphere();
+  return geo;
+}
+
+function smoothstep(edge0: number, edge1: number, x: number): number {
+  const t = THREE.MathUtils.clamp((x - edge0) / (edge1 - edge0), 0, 1);
+  return t * t * (3 - 2 * t);
+}
+
 /**
  * The Grand 3D Origami Butterfly (Three.js PBR Folded Cardstock Sculpture)
  * Constructed from multi-faceted 3D triangular paper slabs with physical edge
  * thickness, procedural cardstock fiber normal/roughness maps, RoomEnvironment
  * studio reflections, real-time shadow casting, step-by-step unfolding reveal,
- * and serene wing-beat kinematics.
+ * serene wing-beat kinematics, Chaos Mode reactions, and the Butterfly Effect
+ * full-viewport 3D spline flight journey.
  */
 export function OrigamiButterfly({
   onSettled,
   staticOpen = false,
 }: OrigamiButterflyProps) {
   const {theme} = useTheme();
+  const {chaosPhase} = useChaosTrigger();
+  const {
+    effectState,
+    registerButterflyClick,
+    butterflyPulseTick,
+    notifyEffectState,
+    setShowEndingMessage,
+  } = useButterflyEffect();
+
   const containerRef = useRef<HTMLDivElement>(null);
+  const stageBoxRef = useRef<HTMLDivElement>(null);
   const canvasMountRef = useRef<HTMLDivElement>(null);
 
   const {isVisible, prefersReducedMotion} = useViewportAndMotion(containerRef, {
@@ -113,12 +186,33 @@ export function OrigamiButterfly({
   isStaticRef.current = isStaticMode;
   const themeRef = useRef<PortfolioTheme>(theme);
   themeRef.current = theme;
+  const chaosPhaseRef = useRef<ChaosPhase>(chaosPhase);
+  chaosPhaseRef.current = chaosPhase;
+  const effectStateRef = useRef<ButterflyEffectState>(effectState);
+  effectStateRef.current = effectState;
+
+  const notifyEffectStateRef = useRef(notifyEffectState);
+  notifyEffectStateRef.current = notifyEffectState;
+  const setShowEndingMessageRef = useRef(setShowEndingMessage);
+  setShowEndingMessageRef.current = setShowEndingMessage;
+
   const pointerTiltRef = useRef({x: 0, y: 0});
   const onSettledRef = useRef(onSettled);
   onSettledRef.current = onSettled;
 
-  // Trigger render callback reference for theme/resize/static updates
+  // Trigger render & flight-mode callbacks inside WebGL effect
   const sceneSyncRef = useRef<(() => void) | null>(null);
+  const flightSyncRef = useRef<((state: ButterflyEffectState) => void) | null>(
+    null,
+  );
+  const clickShiverRef = useRef(0);
+
+  // Add subtle tactile wing shiver on incomplete butterfly clicks (1..4)
+  useEffect(() => {
+    if (butterflyPulseTick > 0) {
+      clickShiverRef.current = 1;
+    }
+  }, [butterflyPulseTick]);
 
   // Reset unfolding sequence on manual replay or reduced-motion transition
   useEffect(() => {
@@ -153,12 +247,19 @@ export function OrigamiButterfly({
   // Update Three.js materials immediately when portfolio theme toggles
   useEffect(() => {
     sceneSyncRef.current?.();
-  }, [theme, stage, isStaticMode, isVisible]);
+  }, [theme, stage, isStaticMode, isVisible, effectState]);
+
+  // Synchronously promote/restore the WebGL canvas between hero stage and fullscreen viewport flight
+  useLayoutEffect(() => {
+    if (isStaticMode) return;
+    flightSyncRef.current?.(effectState);
+  }, [effectState, isStaticMode]);
 
   // Initialize Three.js Scene once inside isolated canvasMountRef
   useEffect(() => {
     const mount = canvasMountRef.current;
-    if (!mount) return;
+    const stageBox = stageBoxRef.current;
+    if (!mount || !stageBox) return;
 
     const isSoftwareGl = detectSoftwareWebGL();
     let renderer: THREE.WebGLRenderer;
@@ -195,7 +296,7 @@ export function OrigamiButterfly({
       34,
       initialW / initialH,
       0.1,
-      50,
+      80,
     );
     camera.position.set(0, 0.08, 6.25);
     camera.lookAt(0, 0.02, 0);
@@ -240,7 +341,7 @@ export function OrigamiButterfly({
     rimLight.position.set(0.4, 3.0, -4.0);
     scene.add(rimLight);
 
-    // Transparent cast shadow backdrop catching real-time wing shadows
+    // Transparent cast shadow backdrop catching real-time wing shadows in resting mode
     const shadowPlaneGeo = new THREE.PlaneGeometry(10, 10);
     const shadowPlaneMat = new THREE.ShadowMaterial({opacity: 0.12});
     const shadowPlane = new THREE.Mesh(shadowPlaneGeo, shadowPlaneMat);
@@ -258,6 +359,74 @@ export function OrigamiButterfly({
     );
     const rig = buildOrigamiButterflyRig(materials);
     scene.add(rig.root);
+
+    // Lightweight InstancedMesh Trail Particles for Butterfly Effect
+    const trailMax = isSoftwareGl ? 22 : window.innerWidth < 768 ? 26 : 42;
+    const trailGeo = createTrailShardGeometry();
+    const trailMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.52,
+      metalness: 0.08,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.88,
+      emissive: new THREE.Color(
+        BUTTERFLY_EFFECT_THEMES[themeRef.current].emissiveHex,
+      ),
+      emissiveIntensity:
+        BUTTERFLY_EFFECT_THEMES[themeRef.current].emissiveIntensity,
+    });
+    const trailMesh = new THREE.InstancedMesh(trailGeo, trailMat, trailMax);
+    trailMesh.frustumCulled = false;
+    trailMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    trailMesh.visible = false;
+    scene.add(trailMesh);
+
+    const trailPool: TrailParticle[] = Array.from({length: trailMax}, () => ({
+      active: false,
+      age: 0,
+      maxAge: 1,
+      x: 0,
+      y: 0,
+      z: 0,
+      vx: 0,
+      vy: 0,
+      vz: 0,
+      rx: 0,
+      ry: 0,
+      rz: 0,
+      vrx: 0,
+      vry: 0,
+      vrz: 0,
+      scale: 0,
+    }));
+
+    const syncTrailColors = (t: PortfolioTheme) => {
+      const spec = BUTTERFLY_EFFECT_THEMES[t];
+      trailMat.emissive.setHex(spec.emissiveHex);
+      trailMat.emissiveIntensity = spec.emissiveIntensity;
+      for (let i = 0; i < trailMax; i++) {
+        _colorScratch.setHex(
+          spec.particleColors[i % spec.particleColors.length],
+        );
+        trailMesh.setColorAt(i, _colorScratch);
+      }
+      if (trailMesh.instanceColor) trailMesh.instanceColor.needsUpdate = true;
+    };
+    syncTrailColors(themeRef.current);
+
+    const hideAllTrailParticles = () => {
+      _dummy.position.set(0, 0, -50);
+      _dummy.scale.setScalar(0);
+      _dummy.updateMatrix();
+      for (let i = 0; i < trailMax; i++) {
+        trailPool[i].active = false;
+        trailMesh.setMatrixAt(i, _dummy.matrix);
+      }
+      trailMesh.instanceMatrix.needsUpdate = true;
+      trailMesh.visible = false;
+    };
+    hideAllTrailParticles();
 
     if (!isSoftwareGl) {
       renderer.compile(scene, camera);
@@ -280,12 +449,296 @@ export function OrigamiButterfly({
       antennaTilt: startOpen ? -0.06 : 1.05,
       flutterBlend: startOpen && !isStaticRef.current ? 1 : 0,
       flutterPhase: 0,
+      chaosFlightX: 0,
+      chaosFlightY: 0,
+      chaosFlightZ: 0,
+      chaosFlightClock: 0,
+      chaosIntensity: 0,
     };
+
+    // Butterfly Effect Full-Viewport Spline Flight State
+    const flight = {
+      active: false,
+      elapsed: 0,
+      totalDuration: 13.8,
+      takeoffDuration: 1.55,
+      returnStartFrac: 0.78,
+      halfW: 5,
+      halfH: 3,
+      dFlight: 12,
+      startX: 0,
+      startY: 0,
+      curve: null as THREE.CatmullRomCurve3 | null,
+      prevPos: new THREE.Vector3(),
+      curPos: new THREE.Vector3(),
+      prevDir: new THREE.Vector3(0, 1, 0),
+      bankAngle: 0,
+      trailSpawnClock: 0,
+      cursorWorldX: 0,
+      cursorWorldY: 0,
+      cursorActive: false,
+      curiosityOffsetX: 0,
+      curiosityOffsetY: 0,
+      curiosityCooldown: 0,
+      interactingTimer: 0,
+      footerMsgTriggered: false,
+      reportedState: 'idle' as ButterflyEffectState,
+    };
+
+    const screenPointToFlightWorld = (clientX: number, clientY: number) => {
+      const vw = Math.max(window.innerWidth, 1);
+      const vh = Math.max(window.innerHeight, 1);
+      const ndcX = (clientX / vw) * 2 - 1;
+      const ndcY = -((clientY / vh) * 2 - 1);
+      return {
+        x: ndcX * flight.halfW,
+        y: ndcY * flight.halfH,
+      };
+    };
+
+    const getElementClampedWorld = (
+      selector: string,
+      fallbackNx: number,
+      fallbackNy: number,
+      preferSideOffset = 0,
+    ): THREE.Vector3 => {
+      const el = document.querySelector<HTMLElement>(selector);
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        const vh = Math.max(window.innerHeight, 1);
+        // Use actual DOM element coordinates if inside or close to the live viewport
+        if (rect.bottom > -vh * 0.15 && rect.top < vh * 1.15) {
+          const cx = rect.left + rect.width * 0.5 + preferSideOffset;
+          const cy = Math.min(
+            vh * 0.82,
+            Math.max(vh * 0.16, rect.top + Math.min(rect.height * 0.35, 110)),
+          );
+          const pt = screenPointToFlightWorld(cx, cy);
+          return new THREE.Vector3(
+            THREE.MathUtils.clamp(pt.x, -flight.halfW * 0.78, flight.halfW * 0.78),
+            THREE.MathUtils.clamp(pt.y, -flight.halfH * 0.76, flight.halfH * 0.76),
+            0.35,
+          );
+        }
+      }
+      return new THREE.Vector3(
+        fallbackNx * flight.halfW,
+        fallbackNy * flight.halfH,
+        0.35,
+      );
+    };
+
+    const buildFlightSpline = () => {
+      const hw = flight.halfW;
+      const hh = flight.halfH;
+      const sx = flight.startX;
+      const sy = flight.startY;
+      const isCompact = window.innerWidth < 768;
+      const sideBias = isCompact ? 0.45 : 0.68;
+
+      // Waypoint 0: Exact Hero pedestal origin
+      const p0 = new THREE.Vector3(sx, sy, 0);
+      // Waypoint 1: Takeoff climb lifting gracefully up-left & forward toward camera
+      const p1 = new THREE.Vector3(
+        THREE.MathUtils.clamp(sx - hw * 0.22, -hw * 0.76, hw * 0.76),
+        THREE.MathUtils.clamp(sy + hh * 0.24, -hh * 0.72, hh * 0.74),
+        1.1,
+      );
+      // Waypoint 2: Destination 1 — Hero introduction sweep
+      const pHero = getElementClampedWorld('#hero-heading', -0.42, 0.34, 40);
+      pHero.z = 0.7;
+
+      // Waypoint 3: Destination 2 — About turn & graceful arc
+      const pAbout = getElementClampedWorld('#about', -sideBias * 0.7, 0.12);
+      pAbout.z = 0.9;
+
+      // Waypoint 4: Destination 3 — Projects flank hover (avoid covering card titles/buttons)
+      const pProjects = getElementClampedWorld(
+        '#projects article',
+        sideBias * 0.85,
+        -0.06,
+        isCompact ? 0 : 120,
+      );
+      pProjects.x = THREE.MathUtils.clamp(
+        pProjects.x + (isCompact ? 0.35 : 0.8),
+        -hw * 0.78,
+        hw * 0.78,
+      );
+      pProjects.z = 0.65;
+
+      // Waypoint 5: Destination 4 — Creative details / Exploring loop
+      const pCreative = getElementClampedWorld(
+        '#exploring',
+        -sideBias * 0.65,
+        -0.36,
+      );
+      pCreative.z = 1.05;
+
+      // Waypoint 6: Destination 5 — Footer / lower viewport loop
+      const pFooter = getElementClampedWorld('footer', 0.12, -0.66);
+      pFooter.y = THREE.MathUtils.clamp(pFooter.y, -hh * 0.74, -hh * 0.32);
+      pFooter.z = 0.8;
+
+      // Waypoint 7: Sweeping ascending arc back toward Hero
+      const pAscend = new THREE.Vector3(
+        THREE.MathUtils.clamp(sx + hw * 0.28, -hw * 0.78, hw * 0.78),
+        THREE.MathUtils.clamp((pFooter.y + sy) * 0.5 + hh * 0.12, -hh * 0.6, hh * 0.72),
+        0.95,
+      );
+
+      // Waypoint 8: Return approach right above resting spot
+      const pApproach = new THREE.Vector3(
+        sx - 0.22,
+        THREE.MathUtils.clamp(sy + 0.38, -hh * 0.8, hh * 0.95),
+        0.45,
+      );
+
+      flight.curve = new THREE.CatmullRomCurve3(
+        [p0, p1, pHero, pAbout, pProjects, pCreative, pFooter, pAscend, pApproach, p0.clone()],
+        false,
+        'catmullrom',
+        0.55,
+      );
+    };
+
+    const enterFullscreenFlight = () => {
+      const rect = stageBox.getBoundingClientRect();
+      const vw = Math.max(window.innerWidth, 320);
+      const vh = Math.max(window.innerHeight, 320);
+      const stageH = Math.max(rect.height, 140);
+
+      const dFlight = 6.25 * (vh / stageH);
+      const halfH = dFlight * Math.tan(THREE.MathUtils.degToRad(17));
+      const halfW = halfH * (vw / vh);
+
+      const cx = rect.left + rect.width * 0.5;
+      const cy = rect.top + rect.height * 0.5;
+      const ndcX = (cx / vw) * 2 - 1;
+      const ndcY = -((cy / vh) * 2 - 1);
+
+      // Pixel-exact match with resting butterfly origin
+      const startX = ndcX * halfW;
+      const startY = ndcY * halfH + 0.02 * (stageH / vh);
+
+      flight.active = true;
+      flight.elapsed = 0;
+      flight.totalDuration = vw < 768 ? 11.8 : 13.8;
+      flight.dFlight = dFlight;
+      flight.halfW = halfW;
+      flight.halfH = halfH;
+      flight.startX = THREE.MathUtils.clamp(startX, -halfW * 0.86, halfW * 0.86);
+      flight.startY = THREE.MathUtils.clamp(startY, -halfH * 0.86, halfH * 0.86);
+      flight.prevPos.set(flight.startX, flight.startY, 0);
+      flight.curPos.set(flight.startX, flight.startY, 0);
+      flight.prevDir.set(0, 1, 0);
+      flight.bankAngle = 0;
+      flight.trailSpawnClock = 0;
+      flight.curiosityOffsetX = 0;
+      flight.curiosityOffsetY = 0;
+      flight.curiosityCooldown = 0;
+      flight.interactingTimer = 0;
+      flight.footerMsgTriggered = false;
+      flight.reportedState = 'takeoff';
+
+      buildFlightSpline();
+
+      // Switch canvasMount imperatively to full viewport fixed layer without React delay
+      mount.style.position = 'fixed';
+      mount.style.inset = '0px';
+      mount.style.width = '100vw';
+      mount.style.height = '100vh';
+      mount.style.zIndex = '60';
+      mount.style.pointerEvents = 'none';
+
+      shadowPlane.visible = false;
+      trailMesh.visible = true;
+      syncTrailColors(themeRef.current);
+
+      camera.aspect = vw / vh;
+      camera.position.set(0, 0, dFlight);
+      camera.lookAt(0, 0, 0);
+      camera.updateProjectionMatrix();
+      renderer.setSize(vw, vh, false);
+
+      rig.root.position.set(flight.startX, flight.startY, 0);
+      renderer.render(scene, camera);
+    };
+
+    const exitFullscreenFlight = () => {
+      flight.active = false;
+      flight.curve = null;
+      flight.cursorActive = false;
+      hideAllTrailParticles();
+
+      mount.style.position = '';
+      mount.style.inset = '';
+      mount.style.width = '';
+      mount.style.height = '';
+      mount.style.zIndex = '';
+      mount.style.pointerEvents = '';
+
+      const rect = stageBox.getBoundingClientRect();
+      const w = Math.max(Math.round(rect.width), 200);
+      const h = Math.max(Math.round(rect.height), 200);
+
+      shadowPlane.visible = true;
+      camera.aspect = w / h;
+      camera.position.set(0, 0.08, 6.25);
+      camera.lookAt(0, 0.02, 0);
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+
+      kin.rootRotX = 0.28;
+      kin.rootRotY = -0.06;
+      kin.rootRotZ = 0.12;
+      rig.root.position.set(0, 0, 0);
+      rig.root.rotation.set(kin.rootRotX, kin.rootRotY, kin.rootRotZ);
+      renderer.render(scene, camera);
+    };
+
+    flightSyncRef.current = (state: ButterflyEffectState) => {
+      if (state === 'takeoff' && !flight.active) {
+        enterFullscreenFlight();
+      } else if (
+        (state === 'idle' || state === 'completed') &&
+        flight.active
+      ) {
+        exitFullscreenFlight();
+      }
+    };
+
+    // Passive cursor & touch tracking for playful Butterfly Effect curiosity
+    const onWindowPointerMove = (e: PointerEvent) => {
+      if (!flight.active) return;
+      const pt = screenPointToFlightWorld(e.clientX, e.clientY);
+      flight.cursorWorldX = pt.x;
+      flight.cursorWorldY = pt.y;
+      flight.cursorActive = true;
+    };
+
+    const onWindowTouchMove = (e: TouchEvent) => {
+      if (!flight.active || e.touches.length === 0) return;
+      const t = e.touches[0];
+      const pt = screenPointToFlightWorld(t.clientX, t.clientY);
+      flight.cursorWorldX = pt.x;
+      flight.cursorWorldY = pt.y;
+      flight.cursorActive = true;
+    };
+
+    window.addEventListener('pointermove', onWindowPointerMove, {passive: true});
+    window.addEventListener('touchstart', onWindowTouchMove, {passive: true});
+    window.addEventListener('touchmove', onWindowTouchMove, {passive: true});
 
     const applyPoseToRig = (yOffset: number) => {
       rig.root.scale.setScalar(kin.rootScale);
-      rig.root.position.set(0, yOffset, 0);
-      rig.root.rotation.set(kin.rootRotX, kin.rootRotY, kin.rootRotZ);
+      if (!flight.active) {
+        rig.root.position.set(
+          kin.chaosFlightX,
+          yOffset + kin.chaosFlightY,
+          kin.chaosFlightZ,
+        );
+        rig.root.rotation.set(kin.rootRotX, kin.rootRotY, kin.rootRotZ);
+      }
 
       rig.leftForewing.rotation.y = kin.upperLeftAngle;
       rig.rightForewing.rotation.y = kin.upperRightAngle;
@@ -310,6 +763,7 @@ export function OrigamiButterfly({
         applyThemeToPaperMaterials(materials, lastAppliedTheme);
         hemiLight.color.setHex(_hemiSky[lastAppliedTheme]);
         hemiLight.groundColor.setHex(_hemiGround[lastAppliedTheme]);
+        syncTrailColors(lastAppliedTheme);
       }
     };
 
@@ -339,6 +793,85 @@ export function OrigamiButterfly({
       frameId = window.setTimeout(poll, 5);
     }
 
+    const spawnTrailParticle = (x: number, y: number, z: number) => {
+      for (let i = 0; i < trailMax; i++) {
+        const p = trailPool[i];
+        if (!p.active) {
+          p.active = true;
+          p.age = 0;
+          p.maxAge = 0.85 + Math.random() * 0.55;
+          p.x = x + (Math.random() - 0.5) * 0.22;
+          p.y = y + (Math.random() - 0.5) * 0.22;
+          p.z = z - 0.12 + (Math.random() - 0.5) * 0.15;
+          p.vx = (Math.random() - 0.5) * 0.45;
+          p.vy = -0.15 + (Math.random() - 0.5) * 0.4;
+          p.vz = (Math.random() - 0.5) * 0.25;
+          p.rx = Math.random() * Math.PI * 2;
+          p.ry = Math.random() * Math.PI * 2;
+          p.rz = Math.random() * Math.PI * 2;
+          p.vrx = (Math.random() - 0.5) * 3.2;
+          p.vry = (Math.random() - 0.5) * 3.2;
+          p.vrz = (Math.random() - 0.5) * 3.2;
+          p.scale = 0.72 + Math.random() * 0.65;
+          return;
+        }
+      }
+    };
+
+    const stepTrailParticles = (dt: number) => {
+      if (!trailMesh.visible) return;
+      const spec = BUTTERFLY_EFFECT_THEMES[themeRef.current];
+      for (let i = 0; i < trailMax; i++) {
+        const p = trailPool[i];
+        if (!p.active) {
+          _dummy.position.set(0, 0, -50);
+          _dummy.scale.setScalar(0);
+          _dummy.updateMatrix();
+          trailMesh.setMatrixAt(i, _dummy.matrix);
+          continue;
+        }
+
+        p.age += dt;
+        const t = p.age / p.maxAge;
+        if (t >= 1) {
+          p.active = false;
+          _dummy.position.set(0, 0, -50);
+          _dummy.scale.setScalar(0);
+          _dummy.updateMatrix();
+          trailMesh.setMatrixAt(i, _dummy.matrix);
+          continue;
+        }
+
+        if (spec.motionCharacter === 'orbital') {
+          const swirl = dt * 1.8;
+          const ox = p.vx;
+          p.vx = ox * Math.cos(swirl) - p.vy * Math.sin(swirl);
+          p.vy = ox * Math.sin(swirl) + p.vy * Math.cos(swirl);
+        } else if (spec.motionCharacter === 'playful') {
+          p.vy += Math.sin(p.age * 8 + i) * 0.6 * dt;
+        } else {
+          p.vx += Math.cos(p.age * 3.2 + i) * 0.25 * dt;
+          p.vy -= 0.08 * dt;
+        }
+
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.z += p.vz * dt;
+        p.rx += p.vrx * dt;
+        p.ry += p.vry * dt;
+        p.rz += p.vrz * dt;
+
+        const envelope =
+          t < 0.2 ? t / 0.2 : 1 - smoothstep(0.2, 1.0, t);
+        _dummy.position.set(p.x, p.y, p.z);
+        _dummy.rotation.set(p.rx, p.ry, p.rz);
+        _dummy.scale.setScalar(p.scale * envelope);
+        _dummy.updateMatrix();
+        trailMesh.setMatrixAt(i, _dummy.matrix);
+      }
+      trailMesh.instanceMatrix.needsUpdate = true;
+    };
+
     const stepAndRender = (dt: number) => {
       syncTheme();
 
@@ -352,13 +885,356 @@ export function OrigamiButterfly({
       const rightLowerOpen = step >= 5;
       const isComplete = step >= 6;
 
-      // Damped exponential kinematics (matches physical paper inertia)
       const d = staticNow ? 1 : 1 - Math.exp(-5.4 * dt);
 
+      // Decay click shiver feedback
+      if (clickShiverRef.current > 0) {
+        clickShiverRef.current = Math.max(0, clickShiverRef.current - dt * 3.2);
+      }
+
+      // =====================================================================
+      // MODE A: BUTTERFLY EFFECT 3D SPLINE FLIGHT ACROSS THE PORTFOLIO
+      // =====================================================================
+      if (flight.active && flight.curve && !staticNow) {
+        flight.elapsed += dt;
+        const progress = THREE.MathUtils.clamp(
+          flight.elapsed / flight.totalDuration,
+          0,
+          1,
+        );
+
+        // Smooth acceleration out of Hero + natural brief hover slowdowns + smooth landing flare
+        const easeProgress =
+          progress < 0.14
+            ? (progress * progress) / 0.14 * 0.95 + progress * 0.05
+            : progress > 0.86
+              ? 1 - Math.pow(1 - progress, 2) / 0.14 * (1 - 0.86)
+              : progress;
+        const u = THREE.MathUtils.clamp(
+          0.5 * progress + 0.5 * easeProgress,
+          0,
+          1,
+        );
+
+        // Gently modulate progress speed during brief hovering moments near Projects & Footer
+        const hoverProjects = Math.exp(-Math.pow((u - 0.46) / 0.055, 2));
+        const hoverFooter = Math.exp(-Math.pow((u - 0.69) / 0.06, 2));
+        const hoverWeight = Math.min(0.7, (hoverProjects + hoverFooter) * 0.55);
+
+        flight.curve.getPointAt(u, _splinePos);
+        flight.curve.getTangentAt(u, _splineTangent);
+
+        // Adjust final return leg smoothly to track the live Hero stage position even if visitor scrolled
+        if (u > flight.returnStartFrac) {
+          const returnBlend = smoothstep(flight.returnStartFrac, 1.0, u);
+          const liveRect = stageBox.getBoundingClientRect();
+          const vw = Math.max(window.innerWidth, 1);
+          const vh = Math.max(window.innerHeight, 1);
+          const lcx = liveRect.left + liveRect.width * 0.5;
+          const lcy = liveRect.top + liveRect.height * 0.5;
+          const liveNdcX = (lcx / vw) * 2 - 1;
+          const liveNdcY = -((lcy / vh) * 2 - 1);
+          const targetEndX = liveNdcX * flight.halfW;
+          const targetEndY =
+            liveRect.bottom < 0
+              ? flight.halfH + 1.4
+              : liveNdcY * flight.halfH + 0.02 * (liveRect.height / vh);
+
+          _splinePos.x = THREE.MathUtils.lerp(
+            _splinePos.x,
+            targetEndX,
+            returnBlend * returnBlend,
+          );
+          _splinePos.y = THREE.MathUtils.lerp(
+            _splinePos.y,
+            targetEndY,
+            returnBlend * returnBlend,
+          );
+          _splinePos.z = THREE.MathUtils.lerp(_splinePos.z, 0, returnBlend);
+        }
+
+        // Subtle playful cursor/touch curiosity interaction during exploring
+        if (flight.curiosityCooldown > 0) {
+          flight.curiosityCooldown -= dt;
+        }
+        let isInteractingNow = false;
+        if (
+          flight.cursorActive &&
+          u > 0.12 &&
+          u < 0.84
+        ) {
+          const dx = _splinePos.x - flight.cursorWorldX;
+          const dy = _splinePos.y - flight.cursorWorldY;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 2.6 && dist > 0.001) {
+            isInteractingNow = true;
+            flight.interactingTimer = 0.55;
+            const push = (1 - dist / 2.6) * 0.95;
+            // Swirl playfully aside rather than snapping mechanically
+            const desiredOx = (dx / dist) * push - (dy / dist) * push * 0.45;
+            const desiredOy = (dy / dist) * push + (dx / dist) * push * 0.45;
+            flight.curiosityOffsetX = THREE.MathUtils.lerp(
+              flight.curiosityOffsetX,
+              desiredOx,
+              1 - Math.exp(-5.5 * dt),
+            );
+            flight.curiosityOffsetY = THREE.MathUtils.lerp(
+              flight.curiosityOffsetY,
+              desiredOy,
+              1 - Math.exp(-5.5 * dt),
+            );
+          }
+        }
+
+        if (!isInteractingNow) {
+          if (flight.interactingTimer > 0) {
+            flight.interactingTimer -= dt;
+          }
+          flight.curiosityOffsetX = THREE.MathUtils.lerp(
+            flight.curiosityOffsetX,
+            0,
+            1 - Math.exp(-3.2 * dt),
+          );
+          flight.curiosityOffsetY = THREE.MathUtils.lerp(
+            flight.curiosityOffsetY,
+            0,
+            1 - Math.exp(-3.2 * dt),
+          );
+        }
+
+        // Apply subtle floating breath bob + curiosity offset clamped strictly inside viewport
+        const bobZ = Math.sin(flight.elapsed * 3.1) * 0.14 * (1 - smoothstep(0.88, 1, u));
+        flight.prevPos.copy(flight.curPos);
+        flight.curPos.set(
+          THREE.MathUtils.clamp(
+            _splinePos.x + flight.curiosityOffsetX,
+            -flight.halfW * 0.85,
+            flight.halfW * 0.85,
+          ),
+          THREE.MathUtils.clamp(
+            _splinePos.y + flight.curiosityOffsetY,
+            -flight.halfH * 0.82,
+            flight.halfH * 1.15,
+          ),
+          _splinePos.z + bobZ,
+        );
+        rig.root.position.copy(flight.curPos);
+
+        // Compute 3D flight direction & natural banking orientation
+        _yAxis.subVectors(flight.curPos, flight.prevPos);
+        const speedMag = _yAxis.length() / Math.max(dt, 0.004);
+        if (_yAxis.lengthSq() > 1e-6) {
+          _yAxis.normalize();
+        } else {
+          _yAxis.copy(_splineTangent).normalize();
+        }
+
+        // Blend softly back to resting orientation at final landing 12%
+        const landingBlend = smoothstep(0.87, 1.0, u);
+        if (landingBlend > 0.02) {
+          _xAxis.set(0, 1, 0);
+          _yAxis.lerp(_xAxis, landingBlend).normalize();
+        }
+
+        // Construct smooth orthonormal flight basis (local +Y = nose, +Z = dorsal)
+        _xAxis.crossVectors(_yAxis, _dorsalHint);
+        if (_xAxis.lengthSq() < 1e-4) {
+          _xAxis.set(1, 0, 0);
+        } else {
+          _xAxis.normalize();
+        }
+        _zAxis.crossVectors(_xAxis, _yAxis).normalize();
+        _basisMat.makeBasis(_xAxis, _yAxis, _zAxis);
+        _flightQuat.setFromRotationMatrix(_basisMat);
+
+        // Turn banking roll proportional to lateral curvature
+        const crossTurn =
+          flight.prevDir.x * _yAxis.y - flight.prevDir.y * _yAxis.x;
+        flight.prevDir.lerp(_yAxis, 1 - Math.exp(-6 * dt)).normalize();
+        const targetBank = THREE.MathUtils.clamp(crossTurn * 4.5, -0.52, 0.52) * (1 - landingBlend);
+        flight.bankAngle = THREE.MathUtils.lerp(
+          flight.bankAngle,
+          targetBank,
+          1 - Math.exp(-5.5 * dt),
+        );
+
+        // Tilted forward pitch in flight so 3D folded wings catch studio light richly
+        const targetPitch = THREE.MathUtils.lerp(0.32, 0.28, landingBlend);
+        _pitchQuat.setFromAxisAngle(_localX, targetPitch);
+        _bankQuat.setFromAxisAngle(_localY, flight.bankAngle);
+        _flightQuat.multiply(_pitchQuat).multiply(_bankQuat);
+
+        rig.root.quaternion.slerp(
+          _flightQuat,
+          1 - Math.exp(-(6.8 + landingBlend * 4) * dt),
+        );
+
+        // Coordinate wing-beat speed with climb, hover, takeoff & landing deceleration
+        const takeoffBoost = 1 - smoothstep(0, 0.16, u);
+        const climbBoost = THREE.MathUtils.clamp(_yAxis.y * 0.75, -0.35, 0.75);
+        const landingSlow = smoothstep(0.86, 1.0, u);
+        const speedMult =
+          THREE.MathUtils.lerp(2.7 + takeoffBoost * 1.6 + climbBoost - hoverWeight * 0.65, 1.0, landingSlow) +
+          Math.min(0.6, speedMag * 0.12);
+        kin.flutterBlend = 1;
+        kin.flutterPhase += dt * 1.32 * Math.max(1.0, speedMult);
+
+        const ampMult = THREE.MathUtils.lerp(1.45, 1.0, landingSlow);
+        const beatMain =
+          (Math.sin(kin.flutterPhase) * 0.52 +
+            Math.sin(kin.flutterPhase * 2 - 0.5) * 0.16) *
+          ampMult;
+        const beatRight =
+          (Math.sin(kin.flutterPhase - 0.08) * 0.52 +
+            Math.sin((kin.flutterPhase - 0.08) * 2 - 0.5) * 0.16) *
+          ampMult;
+        const beatLowerL = Math.sin(kin.flutterPhase - 0.36) * 0.42 * ampMult;
+        const beatLowerR = Math.sin(kin.flutterPhase - 0.44) * 0.42 * ampMult;
+
+        const wingDamp = 1 - Math.exp(-7.5 * dt);
+        kin.upperLeftAngle = THREE.MathUtils.lerp(
+          kin.upperLeftAngle,
+          0.28 + beatMain * 0.3,
+          wingDamp,
+        );
+        kin.upperRightAngle = THREE.MathUtils.lerp(
+          kin.upperRightAngle,
+          -0.28 - beatRight * 0.3,
+          wingDamp,
+        );
+        kin.lowerLeftAngle = THREE.MathUtils.lerp(
+          kin.lowerLeftAngle,
+          0.22 + beatLowerL * 0.24,
+          wingDamp,
+        );
+        kin.lowerRightAngle = THREE.MathUtils.lerp(
+          kin.lowerRightAngle,
+          -0.22 - beatLowerR * 0.24,
+          wingDamp,
+        );
+        kin.tipLeftAngle = THREE.MathUtils.lerp(
+          kin.tipLeftAngle,
+          -0.18 - beatMain * 0.12,
+          wingDamp,
+        );
+        kin.tipRightAngle = THREE.MathUtils.lerp(
+          kin.tipRightAngle,
+          0.18 + beatRight * 0.12,
+          wingDamp,
+        );
+        kin.rootScale = THREE.MathUtils.lerp(kin.rootScale, 1, wingDamp);
+        kin.antennaScale = THREE.MathUtils.lerp(kin.antennaScale, 1, wingDamp);
+        kin.antennaTilt = THREE.MathUtils.lerp(kin.antennaTilt, -0.06, wingDamp);
+
+        applyPoseToRig(0);
+
+        // Spawn lightweight theme trail particles behind butterfly tail
+        flight.trailSpawnClock += dt;
+        const spawnInterval = u > 0.88 ? 0.12 : 0.055;
+        if (flight.trailSpawnClock >= spawnInterval && u < 0.94) {
+          flight.trailSpawnClock = 0;
+          spawnTrailParticle(
+            flight.curPos.x,
+            flight.curPos.y,
+            flight.curPos.z,
+          );
+        }
+        stepTrailParticles(dt);
+
+        // Trigger Footer arrival message around 72% journey progress
+        if (u >= 0.7 && !flight.footerMsgTriggered) {
+          flight.footerMsgTriggered = true;
+          setShowEndingMessageRef.current(true);
+        }
+
+        // Report semantic Butterfly Effect state cleanly only on changes
+        let nextReported: ButterflyEffectState = flight.reportedState;
+        if (u < 0.12) {
+          nextReported = 'takeoff';
+        } else if (u >= 0.8) {
+          nextReported = 'returning';
+        } else if (isInteractingNow || flight.interactingTimer > 0) {
+          nextReported = 'interacting';
+        } else {
+          nextReported = 'exploring';
+        }
+
+        if (nextReported !== flight.reportedState) {
+          flight.reportedState = nextReported;
+          notifyEffectStateRef.current(nextReported);
+        }
+
+        // Arrival home
+        if (progress >= 1) {
+          exitFullscreenFlight();
+          notifyEffectStateRef.current('completed');
+        } else {
+          renderer.render(scene, camera);
+        }
+        return;
+      }
+
+      // =====================================================================
+      // MODE B: NORMAL RESTING PORTFOLIO BUTTERFLY + CHAOS MODE REACTION
+      // =====================================================================
+      const cPhase = chaosPhaseRef.current;
+      const targetChaosIntensity = staticNow
+        ? 0
+        : cPhase === 'instability'
+          ? 0.35
+          : cPhase === 'controlled'
+            ? 0.85
+            : cPhase === 'peak'
+              ? 1.15
+              : 0;
+      kin.chaosIntensity = THREE.MathUtils.lerp(
+        kin.chaosIntensity,
+        targetChaosIntensity,
+        1 - Math.exp(-3.4 * dt),
+      );
+      if (kin.chaosIntensity > 0.01) {
+        kin.chaosFlightClock += dt * (2.4 + kin.chaosIntensity * 1.9);
+      }
+
+      const chaosFlightOffsetX =
+        Math.sin(kin.chaosFlightClock * 1.15) * 0.56 * kin.chaosIntensity;
+      const chaosFlightOffsetY =
+        Math.cos(kin.chaosFlightClock * 1.65) * 0.34 * kin.chaosIntensity;
+      const chaosFlightOffsetZ =
+        Math.sin(kin.chaosFlightClock * 0.9) * 0.45 * kin.chaosIntensity;
+      kin.chaosFlightX = THREE.MathUtils.lerp(
+        kin.chaosFlightX,
+        chaosFlightOffsetX,
+        d,
+      );
+      kin.chaosFlightY = THREE.MathUtils.lerp(
+        kin.chaosFlightY,
+        chaosFlightOffsetY,
+        d,
+      );
+      kin.chaosFlightZ = THREE.MathUtils.lerp(
+        kin.chaosFlightZ,
+        chaosFlightOffsetZ,
+        d,
+      );
+
+      const chaosRotX =
+        Math.sin(kin.chaosFlightClock * 1.4) * 0.28 * kin.chaosIntensity;
+      const chaosRotY =
+        Math.cos(kin.chaosFlightClock * 1.1) * 0.52 * kin.chaosIntensity;
+      const chaosRotZ =
+        Math.sin(kin.chaosFlightClock * 1.7) * 0.38 * kin.chaosIntensity;
+
       const targetScale = bodyReady ? 1 : 0.48;
-      const targetRootX = (bodyReady ? 0.28 : 0.52) + pointerTiltRef.current.y * 0.12;
-      const targetRootY = (bodyReady ? -0.06 : 0.14) + pointerTiltRef.current.x * 0.18;
-      const targetRootZ = bodyReady ? 0.12 : 0.22;
+      const targetRootX =
+        (bodyReady ? 0.28 : 0.52) +
+        pointerTiltRef.current.y * 0.12 +
+        chaosRotX;
+      const targetRootY =
+        (bodyReady ? -0.06 : 0.14) +
+        pointerTiltRef.current.x * 0.18 +
+        chaosRotY;
+      const targetRootZ = (bodyReady ? 0.12 : 0.22) + chaosRotZ;
 
       kin.rootScale = THREE.MathUtils.lerp(kin.rootScale, targetScale, d);
       kin.rootRotX = THREE.MathUtils.lerp(kin.rootRotX, targetRootX, d);
@@ -372,23 +1248,31 @@ export function OrigamiButterfly({
           1,
           1 - Math.exp(-2.2 * dt),
         );
-        kin.flutterPhase += dt * 1.18;
+        const speedMult =
+          1 + kin.chaosIntensity * 5.2 + clickShiverRef.current * 2.8;
+        kin.flutterPhase += dt * 1.18 * speedMult;
       } else {
         kin.flutterBlend = THREE.MathUtils.lerp(kin.flutterBlend, 0, d);
         if (!isComplete) kin.flutterPhase = 0;
       }
 
-      // Smooth asymmetrical natural origami wing beat
+      const ampMult =
+        1 + kin.chaosIntensity * 0.95 + clickShiverRef.current * 0.28;
+
       const beatMain =
         (Math.sin(kin.flutterPhase) * 0.5 +
           Math.sin(kin.flutterPhase * 2 - 0.5) * 0.16) *
-        kin.flutterBlend;
+        kin.flutterBlend *
+        ampMult;
       const beatRight =
         (Math.sin(kin.flutterPhase - 0.08) * 0.5 +
           Math.sin((kin.flutterPhase - 0.08) * 2 - 0.5) * 0.16) *
-        kin.flutterBlend;
-      const beatLowerL = Math.sin(kin.flutterPhase - 0.38) * 0.42 * kin.flutterBlend;
-      const beatLowerR = Math.sin(kin.flutterPhase - 0.46) * 0.42 * kin.flutterBlend;
+        kin.flutterBlend *
+        ampMult;
+      const beatLowerL =
+        Math.sin(kin.flutterPhase - 0.38) * 0.42 * kin.flutterBlend * ampMult;
+      const beatLowerR =
+        Math.sin(kin.flutterPhase - 0.46) * 0.42 * kin.flutterBlend * ampMult;
 
       const tUpperL = (leftUpperOpen ? 0.28 : 1.44) + beatMain * 0.26;
       const tUpperR = (rightUpperOpen ? -0.28 : -1.44) - beatRight * 0.26;
@@ -399,12 +1283,36 @@ export function OrigamiButterfly({
       const tTipR = (rightUpperOpen ? 0.18 : 1.9) + beatRight * 0.11;
 
       const wingDamp = staticNow ? 1 : 1 - Math.exp(-5.8 * dt);
-      kin.upperLeftAngle = THREE.MathUtils.lerp(kin.upperLeftAngle, tUpperL, wingDamp);
-      kin.upperRightAngle = THREE.MathUtils.lerp(kin.upperRightAngle, tUpperR, wingDamp);
-      kin.lowerLeftAngle = THREE.MathUtils.lerp(kin.lowerLeftAngle, tLowerL, wingDamp);
-      kin.lowerRightAngle = THREE.MathUtils.lerp(kin.lowerRightAngle, tLowerR, wingDamp);
-      kin.tipLeftAngle = THREE.MathUtils.lerp(kin.tipLeftAngle, tTipL, wingDamp);
-      kin.tipRightAngle = THREE.MathUtils.lerp(kin.tipRightAngle, tTipR, wingDamp);
+      kin.upperLeftAngle = THREE.MathUtils.lerp(
+        kin.upperLeftAngle,
+        tUpperL,
+        wingDamp,
+      );
+      kin.upperRightAngle = THREE.MathUtils.lerp(
+        kin.upperRightAngle,
+        tUpperR,
+        wingDamp,
+      );
+      kin.lowerLeftAngle = THREE.MathUtils.lerp(
+        kin.lowerLeftAngle,
+        tLowerL,
+        wingDamp,
+      );
+      kin.lowerRightAngle = THREE.MathUtils.lerp(
+        kin.lowerRightAngle,
+        tLowerR,
+        wingDamp,
+      );
+      kin.tipLeftAngle = THREE.MathUtils.lerp(
+        kin.tipLeftAngle,
+        tTipL,
+        wingDamp,
+      );
+      kin.tipRightAngle = THREE.MathUtils.lerp(
+        kin.tipRightAngle,
+        tTipR,
+        wingDamp,
+      );
 
       kin.antennaScale = THREE.MathUtils.lerp(
         kin.antennaScale,
@@ -427,7 +1335,8 @@ export function OrigamiButterfly({
     };
 
     const scheduleTick = () => {
-      if (isDisposed || !isVisibleRef.current || isStaticRef.current) {
+      const keepAnimating = isVisibleRef.current || flight.active;
+      if (isDisposed || !keepAnimating || isStaticRef.current) {
         frameId = 0;
         return;
       }
@@ -451,7 +1360,6 @@ export function OrigamiButterfly({
     const startOrRenderOnce = () => {
       syncTheme();
       if (isStaticRef.current) {
-        // Snap immediately to open 3D pose on reduced-motion / static mode
         kin.rootScale = 1;
         kin.rootRotX = 0.28;
         kin.rootRotY = -0.08;
@@ -470,11 +1378,11 @@ export function OrigamiButterfly({
         return;
       }
 
-      if (isVisibleRef.current && frameId === 0) {
+      if ((isVisibleRef.current || flight.active) && frameId === 0) {
         lastTime = performance.now();
         stepAndRender(0.016);
         scheduleTick();
-      } else if (!isVisibleRef.current) {
+      } else if (!isVisibleRef.current && !flight.active) {
         cancelAnimationFrame(frameId);
         window.clearTimeout(frameId);
         frameId = 0;
@@ -483,10 +1391,9 @@ export function OrigamiButterfly({
 
     sceneSyncRef.current = startOrRenderOnce;
 
-    // ResizeObserver keeps projection crisp across responsive breakpoints
-    // Deferred via rAF so canvas dimension updates never re-trigger ResizeObserver in the same frame
     let resizeRafId = 0;
     const resizeObserver = new ResizeObserver((entries) => {
+      if (flight.active) return;
       const entry = entries[0];
       if (!entry || isDisposed) return;
       const w = Math.max(Math.round(entry.contentRect.width), 100);
@@ -494,7 +1401,7 @@ export function OrigamiButterfly({
       if (resizeRafId) cancelAnimationFrame(resizeRafId);
       resizeRafId = requestAnimationFrame(() => {
         resizeRafId = 0;
-        if (isDisposed) return;
+        if (isDisposed || flight.active) return;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
@@ -510,14 +1417,20 @@ export function OrigamiButterfly({
     return () => {
       isDisposed = true;
       sceneSyncRef.current = null;
+      flightSyncRef.current = null;
       cancelAnimationFrame(frameId);
       if (resizeRafId) cancelAnimationFrame(resizeRafId);
       window.clearTimeout(frameId);
       resizeObserver.disconnect();
+      window.removeEventListener('pointermove', onWindowPointerMove);
+      window.removeEventListener('touchstart', onWindowTouchMove);
+      window.removeEventListener('touchmove', onWindowTouchMove);
 
       for (const geo of rig.disposables) {
         geo.dispose();
       }
+      trailGeo.dispose();
+      trailMat.dispose();
       shadowPlaneGeo.dispose();
       shadowPlaneMat.dispose();
       disposePaperMaterialSet(materials);
@@ -530,7 +1443,7 @@ export function OrigamiButterfly({
   }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (isStaticMode) return;
+    if (isStaticMode || effectState !== 'idle') return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
@@ -548,6 +1461,8 @@ export function OrigamiButterfly({
   const isLeftUpperOpen = step >= 2;
   const isRightUpperOpen = step >= 3;
   const isLeftLowerOpen = step >= 4;
+  const isFlyingAway =
+    !isStaticMode && effectState !== 'idle' && effectState !== 'completed';
 
   return (
     <div
@@ -556,12 +1471,26 @@ export function OrigamiButterfly({
     >
       {/* Exhibition Stage (Exact Preserved Dimensions) */}
       <div
+        ref={stageBoxRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="relative w-full max-w-[330px] sm:max-w-[440px] lg:max-w-[540px] h-[270px] sm:h-[360px] lg:h-[430px] flex items-center justify-center"
+        onMouseDown={(e) => {
+          if (e.detail >= 2) e.preventDefault();
+        }}
+        onClick={(e) => registerButterflyClick(e)}
+        className="relative w-full max-w-[330px] sm:max-w-[440px] lg:max-w-[540px] h-[270px] sm:h-[360px] lg:h-[430px] flex items-center justify-center cursor-pointer"
         aria-label="Interactive three-dimensional lavender origami butterfly sculpture"
         role="img"
       >
+        {/* Subtle click feedback ripple on butterfly interaction */}
+        {butterflyPulseTick > 0 && effectState === 'idle' && (
+          <span
+            key={butterflyPulseTick}
+            aria-hidden="true"
+            className="chaos-logo-pulse pointer-events-none absolute w-24 h-24 rounded-full"
+          />
+        )}
+
         {/* Soft natural directional ambient shadow on the paper background */}
         <div
           aria-hidden="true"
@@ -573,14 +1502,14 @@ export function OrigamiButterfly({
                 : '52%'
               : '24%',
             height: isLeftLowerOpen ? '54%' : '22%',
-            opacity: isBodyReady ? 0.85 : 0.55,
+            opacity: isFlyingAway ? 0 : isBodyReady ? 0.85 : 0.55,
             transition: isStaticMode
               ? 'none'
-              : 'all 850ms cubic-bezier(0.22, 1, 0.36, 1)',
+              : 'all 750ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
         />
 
-        {/* Isolated Three.js WebGL Mount */}
+        {/* Isolated Three.js WebGL Mount (reused seamlessly for full-viewport flight) */}
         {!webglFailed ? (
           <div
             ref={canvasMountRef}
@@ -589,7 +1518,9 @@ export function OrigamiButterfly({
         ) : (
           <svg
             viewBox="0 0 240 200"
-            className="w-60 h-52 relative z-10"
+            className={`w-60 h-52 relative z-10 transition-transform duration-700 ${
+              isFlyingAway ? '-translate-y-6 scale-105' : ''
+            }`}
             aria-hidden="true"
           >
             <polygon
@@ -639,8 +1570,9 @@ export function OrigamiButterfly({
             </span>
             <button
               type="button"
+              disabled={isFlyingAway}
               onClick={() => setRunId((n) => n + 1)}
-              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#352744] hover:text-[#5E478C] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#514064] px-2 py-1 rounded-[4px]"
+              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#352744] hover:text-[#5E478C] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#514064] px-2 py-1 rounded-[4px]"
               title="Replay origami unfolding sequence"
             >
               <RotateCcw className="w-3.5 h-3.5" />

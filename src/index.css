@@ -614,3 +614,124 @@
   }
 }
 
+/* =====================================================
+   CHAOS MODE — THEME-AWARE CHOREOGRAPHY & CLEAN RESTORE
+   Scoped exclusively under html[data-chaos-active="true"]
+   Zero persistent side effects once cleared in Phase 4.
+   ===================================================== */
+
+@keyframes chaos-logo-ripple {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.96);
+    box-shadow: 0 0 0 0 rgba(146, 117, 184, 0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+    box-shadow: 0 0 0 10px rgba(146, 117, 184, 0);
+  }
+}
+
+.chaos-logo-pulse {
+  animation: chaos-logo-ripple 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+html[data-chaos-active="true"] #home {
+  overflow: visible;
+}
+
+html[data-chaos-active="true"] .origami-butterfly-stage {
+  transition: transform 1450ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+html[data-chaos-phase="instability"] .origami-butterfly-stage {
+  transform: translate3d(-14px, -18px, 0) rotate(-3deg);
+}
+
+html[data-chaos-phase="controlled"] .origami-butterfly-stage {
+  transform: translate3d(-68px, -46px, 0) rotate(-9deg) scale(1.04);
+}
+
+html[data-chaos-phase="peak"] .origami-butterfly-stage {
+  transform: translate3d(-115px, -74px, 0) rotate(-14deg) scale(1.08);
+}
+
+html[data-chaos-phase="reconstruction"] .origami-butterfly-stage {
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  transition-duration: 1850ms;
+}
+
+/* Speed up mini butterflies in Contact & Footer during Chaos Mode */
+html[data-chaos-active="true"] .mini-wing-left-animate,
+html[data-chaos-active="true"] .mini-wing-right-animate {
+  animation-duration: 1.25s !important;
+}
+
+/* Borders & Dividers subtle pulse & shimmer */
+html[data-chaos-active="true"] :is(main section, main section .border-b, main section .border-t) {
+  transition: border-color 450ms ease, box-shadow 450ms ease;
+}
+
+html[data-chaos-theme="lavender"]:is([data-chaos-phase="controlled"], [data-chaos-phase="peak"])
+  :is(.stationery-card, .glass-lavender, .glass-blush, .glass-ivory) {
+  box-shadow:
+    0 18px 42px -10px rgba(185, 154, 217, 0.42),
+    0 6px 18px rgba(193, 138, 207, 0.22);
+  border-color: rgba(193, 138, 207, 0.72);
+}
+
+html[data-chaos-theme="midnight-ocean"]:is([data-chaos-phase="controlled"], [data-chaos-phase="peak"])
+  :is(.stationery-card, .glass-lavender, .glass-blush, .glass-ivory) {
+  box-shadow:
+    0 0 24px -2px rgba(120, 223, 255, 0.34),
+    0 16px 38px -10px rgba(65, 105, 225, 0.46);
+  border-color: rgba(120, 223, 255, 0.68);
+}
+
+html[data-chaos-theme="midnight-ocean"]:is([data-chaos-phase="controlled"], [data-chaos-phase="peak"])
+  :is(h1, h2, h3) {
+  text-shadow:
+    -1.5px 0 rgba(120, 223, 255, 0.45),
+    1.5px 0 rgba(100, 139, 255, 0.4);
+}
+
+html[data-chaos-theme="minty-pop"]:is([data-chaos-phase="controlled"], [data-chaos-phase="peak"])
+  :is(.stationery-card, .glass-lavender, .glass-blush, .glass-ivory) {
+  box-shadow:
+    0 16px 36px -8px rgba(145, 221, 217, 0.42),
+    0 6px 18px rgba(244, 191, 214, 0.28);
+  border-color: rgba(145, 221, 217, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chaos-logo-pulse,
+  .chess-knight-tap {
+    animation: none !important;
+  }
+
+  html[data-chaos-active="true"] .origami-butterfly-stage {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes chess-knight-ripple {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.7);
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+.chess-knight-tap {
+  animation: chess-knight-ripple 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+
