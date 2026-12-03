@@ -6,34 +6,34 @@
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-note: "Caveat", cursive;
 
-  /* Luxury Paper & Lavender Reverie System */
-  --color-lavender-base: #E9DFF5;
-  --color-lavender-highlight: #F5F0FA;
-  --color-lavender-mid: #D6C8E8;
-  --color-lavender-recess: #B8A6D0;
-  --color-lavender-shadow: #A995B8;
+  /* Rich Lavender Garden System */
+  --color-lavender-base: #E9E1F5;
+  --color-lavender-highlight: #F4ECFA;
+  --color-lavender-mid: #DDD0EF;
+  --color-lavender-recess: #B99AD9;
+  --color-lavender-shadow: #A98ACB;
 
-  --color-card-ivory: #F5F0E9;
-  --color-card-lavender: #F0E9F8;
-  --color-card-blush: #F6EAF0;
-  --color-card-mauve: #D8D0E8;
-  --color-card-plum: #514064;
+  --color-card-ivory: #F4ECFA;
+  --color-card-lavender: #E8D9F5;
+  --color-card-blush: #F3E5F4;
+  --color-card-mauve: #E2DDF7;
+  --color-card-plum: #76518F;
 
   /* WCAG AA High-Contrast Plum & Violet Ink Hierarchy */
-  --color-ink-primary: #352744;
-  --color-ink-secondary: #514064;
-  --color-ink-muted: #72627F;
+  --color-ink-primary: #30243D;
+  --color-ink-secondary: #594B68;
+  --color-ink-muted: #594B68;
 
-  --color-lavender-accent: #5E478C;
-  --color-sage-ink: #334E41;
-  --color-terracotta: #8F4A3C;
+  --color-lavender-accent: #76518F;
+  --color-sage-ink: #6D4E8E;
+  --color-terracotta: #8A4A7C;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FAF7F2;
-    color: #352744;
+    background-color: #E9E1F5;
+    color: #30243D;
     font-family: var(--font-sans);
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
@@ -42,16 +42,16 @@
 
   body {
     margin: 0;
-    background-color: #FAF7F2;
-    color: #352744;
+    background-color: #E9E1F5;
+    color: #30243D;
     font-size: 1.0625rem;
     line-height: 1.72;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #D6C8E8;
-    color: #352744;
+    background-color: #B99AD9;
+    color: #30243D;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -79,37 +79,37 @@
 
   /* Level 1 — Soft Surface Shadow */
   .elevation-1 {
-    border: 1px solid rgba(255, 255, 255, 0.72);
+    border: 1px solid #C9B6DC;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.8),
-      inset 1px 0 0 rgba(255, 255, 255, 0.45),
-      0 2px 6px rgba(53, 39, 68, 0.045),
-      0 8px 18px rgba(53, 39, 68, 0.065);
+      inset 0 1px 0 rgba(255, 255, 255, 0.78),
+      inset 1px 0 0 rgba(244, 236, 250, 0.55),
+      0 2px 6px rgba(48, 36, 61, 0.06),
+      0 8px 20px rgba(118, 81, 143, 0.08);
   }
 
   /* Level 2 — Floating Card Shadow */
   .elevation-2 {
-    border: 1px solid rgba(255, 255, 255, 0.75);
+    border: 1px solid #C9B6DC;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.85),
-      inset 1px 0 0 rgba(255, 255, 255, 0.5),
-      0 4px 10px rgba(53, 39, 68, 0.055),
-      0 12px 28px rgba(53, 39, 68, 0.095),
-      0 24px 48px rgba(53, 39, 68, 0.045);
+      inset 1px 0 0 rgba(244, 236, 250, 0.6),
+      0 4px 12px rgba(48, 36, 61, 0.07),
+      0 14px 30px rgba(118, 81, 143, 0.12),
+      0 24px 48px rgba(48, 36, 61, 0.05);
   }
 
   /* Level 3 — Feature Element Shadow */
   .elevation-3 {
     filter:
-      drop-shadow(0 10px 12px rgba(53, 39, 68, 0.11))
-      drop-shadow(0 24px 28px rgba(53, 39, 68, 0.09));
+      drop-shadow(0 10px 12px rgba(48, 36, 61, 0.13))
+      drop-shadow(0 24px 28px rgba(118, 81, 143, 0.11));
   }
 
   /* Subtle Paper Card Texture + Tactile Desk-Lift Hover */
   .stationery-card {
     border-radius: 6px;
     background-image:
-      linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, transparent 45%, rgba(53, 39, 68, 0.025) 100%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, transparent 48%, rgba(169, 138, 203, 0.08) 100%),
       url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cardGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.33  0 0 0 0 0.25  0 0 0 0 0.42  0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cardGrain)'/%3E%3C/svg%3E");
     transition:
       transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1),
@@ -120,13 +120,13 @@
   @media (hover: hover) {
     .stationery-card-lift:hover {
       transform: translateY(-5px);
-      border-color: rgba(255, 255, 255, 0.92);
+      border-color: #A98ACB;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        inset 1px 0 0 rgba(255, 255, 255, 0.65),
-        0 8px 16px rgba(53, 39, 68, 0.065),
-        0 20px 38px rgba(53, 39, 68, 0.12),
-        0 30px 56px rgba(53, 39, 68, 0.05);
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 1px 0 0 rgba(244, 236, 250, 0.7),
+        0 8px 18px rgba(48, 36, 61, 0.08),
+        0 20px 38px rgba(118, 81, 143, 0.16),
+        0 30px 56px rgba(48, 36, 61, 0.06);
     }
   }
 
@@ -136,48 +136,49 @@
     }
   }
 
-  /* Restrained Card Colour Variations */
+  /* Rich Lavender Garden Card Surfaces */
   .card-ivory {
-    background-color: #F5F0E9;
-    color: #352744;
+    background-color: #F4ECFA;
+    color: #30243D;
   }
 
   .card-lavender {
-    background-color: #F0E9F8;
-    color: #352744;
+    background-color: #E8D9F5;
+    color: #30243D;
   }
 
   .card-blush {
-    background-color: #F6EAF0;
-    color: #352744;
+    background-color: #F3E5F4;
+    color: #30243D;
   }
 
   .card-mauve {
-    background-color: #D8D0E8;
-    color: #352744;
+    background-color: #E2DDF7;
+    color: #30243D;
   }
 
   .card-plum {
-    background-color: #514064;
-    color: #FAF7F2;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: #76518F;
+    background-image: linear-gradient(135deg, #76518F 0%, #5B3C73 100%);
+    color: #F4ECFA;
+    border: 1px solid rgba(217, 166, 214, 0.45);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      0 6px 14px rgba(53, 39, 68, 0.14),
-      0 18px 34px rgba(53, 39, 68, 0.16);
+      inset 0 1px 0 rgba(244, 236, 250, 0.28),
+      0 6px 14px rgba(48, 36, 61, 0.16),
+      0 18px 34px rgba(118, 81, 143, 0.22);
   }
 
   /* =====================================================
      LAVENDER GLASSMORPHISM — FROSTED PAPER-GLASS SURFACES
-     Soft lavender/blush tint, 1px translucent edges, gentle blur
+     Rich wisteria, orchid & periwinkle frosted paper depth
      ===================================================== */
 
   .glass-lavender,
   .glass-blush,
   .glass-ivory {
     border-radius: 8px;
-    backdrop-filter: blur(12px) saturate(1.08);
-    -webkit-backdrop-filter: blur(12px) saturate(1.08);
+    backdrop-filter: blur(12px) saturate(1.1);
+    -webkit-backdrop-filter: blur(12px) saturate(1.1);
     transition:
       transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1),
       box-shadow 350ms ease,
@@ -188,58 +189,59 @@
   .glass-lavender {
     background: linear-gradient(
       135deg,
-      rgba(233, 223, 245, 0.62) 0%,
-      rgba(201, 181, 232, 0.24) 52%,
-      rgba(245, 240, 233, 0.48) 100%
+      rgba(232, 217, 245, 0.88) 0%,
+      rgba(185, 154, 217, 0.34) 52%,
+      rgba(168, 169, 232, 0.36) 100%
     );
-    border: 1px solid rgba(255, 255, 255, 0.68);
+    border: 1px solid #C9B6DC;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.82),
-      inset 1px 0 0 rgba(201, 181, 232, 0.32),
-      0 8px 24px -6px rgba(53, 39, 68, 0.09),
-      0 2px 6px rgba(53, 39, 68, 0.04);
+      inset 1px 0 0 rgba(185, 154, 217, 0.35),
+      0 10px 26px -6px rgba(118, 81, 143, 0.14),
+      0 2px 6px rgba(48, 36, 61, 0.05);
   }
 
   .glass-blush {
     background: linear-gradient(
       135deg,
-      rgba(246, 234, 240, 0.68) 0%,
-      rgba(233, 223, 245, 0.42) 100%
+      rgba(244, 236, 250, 0.9) 0%,
+      rgba(217, 166, 214, 0.36) 55%,
+      rgba(193, 138, 207, 0.24) 100%
     );
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(193, 138, 207, 0.55);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.84),
-      inset 1px 0 0 rgba(246, 234, 240, 0.45),
-      0 8px 24px -6px rgba(53, 39, 68, 0.08),
-      0 2px 6px rgba(53, 39, 68, 0.04);
+      inset 1px 0 0 rgba(217, 166, 214, 0.45),
+      0 10px 26px -6px rgba(118, 81, 143, 0.14),
+      0 2px 6px rgba(48, 36, 61, 0.05);
   }
 
   .glass-ivory {
     background: linear-gradient(
       135deg,
-      rgba(245, 240, 233, 0.72) 0%,
-      rgba(233, 223, 245, 0.38) 100%
+      rgba(244, 236, 250, 0.92) 0%,
+      rgba(232, 217, 245, 0.78) 100%
     );
-    border: 1px solid rgba(255, 255, 255, 0.74);
+    border: 1px solid #C9B6DC;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.86),
-      inset 1px 0 0 rgba(255, 255, 255, 0.5),
-      0 8px 24px -6px rgba(53, 39, 68, 0.08),
-      0 2px 6px rgba(53, 39, 68, 0.04);
+      inset 0 1px 0 rgba(255, 255, 255, 0.88),
+      inset 1px 0 0 rgba(244, 236, 250, 0.55),
+      0 10px 26px -6px rgba(118, 81, 143, 0.12),
+      0 2px 6px rgba(48, 36, 61, 0.05);
   }
 
   .glass-pill {
     background: linear-gradient(
       135deg,
-      rgba(233, 223, 245, 0.56) 0%,
-      rgba(255, 255, 255, 0.64) 100%
+      rgba(244, 236, 250, 0.9) 0%,
+      rgba(232, 217, 245, 0.82) 100%
     );
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(169, 154, 207, 0.42);
+    border: 1px solid #C9B6DC;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.78),
-      0 2px 8px -2px rgba(53, 39, 68, 0.06);
+      inset 0 1px 0 rgba(255, 255, 255, 0.82),
+      0 2px 8px -2px rgba(48, 36, 61, 0.08);
     transition:
       transform 220ms ease,
       border-color 220ms ease,
@@ -249,21 +251,21 @@
   @media (hover: hover) {
     .glass-hover-lift:hover {
       transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.92);
+      border-color: #A98ACB;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.94),
-        inset 1px 0 0 rgba(201, 181, 232, 0.4),
-        0 14px 32px -8px rgba(53, 39, 68, 0.13),
-        0 4px 10px rgba(53, 39, 68, 0.05);
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 1px 0 0 rgba(185, 154, 217, 0.45),
+        0 14px 32px -8px rgba(118, 81, 143, 0.18),
+        0 4px 10px rgba(48, 36, 61, 0.07);
     }
 
     .glass-pill:hover {
       transform: translateY(-1px);
-      border-color: rgba(169, 154, 207, 0.72);
+      border-color: #9275B8;
       background: linear-gradient(
         135deg,
-        rgba(233, 223, 245, 0.78) 0%,
-        rgba(255, 255, 255, 0.8) 100%
+        rgba(232, 217, 245, 0.96) 0%,
+        rgba(217, 166, 214, 0.42) 100%
       );
     }
   }
@@ -275,25 +277,40 @@
     }
   }
 
-  /* Section Paper Spreads */
+  /* Section Paper Spreads — Rich Lavender Garden */
   .spread-cream {
-    background-color: #FAF7F2;
+    background-color: #E9E1F5;
+    background-image:
+      radial-gradient(ellipse 60% 45% at 86% 18%, rgba(244, 236, 250, 0.65) 0%, transparent 62%),
+      linear-gradient(180deg, #E9E1F5 0%, #E3D7F3 100%);
   }
 
   .spread-parchment {
-    background-color: #F2ECE1;
+    background-color: #DDD0EF;
+    background-image:
+      radial-gradient(ellipse 58% 48% at 15% 24%, rgba(185, 154, 217, 0.22) 0%, transparent 60%),
+      linear-gradient(180deg, #DDD0EF 0%, #E6DAF4 56%, #DDD0EF 100%);
   }
 
   .spread-sage {
-    background-color: #EDF1EC;
+    background-color: #E3DEF6;
+    background-image:
+      radial-gradient(ellipse 62% 50% at 84% 26%, rgba(168, 169, 232, 0.28) 0%, transparent 60%),
+      linear-gradient(180deg, #E5E0F8 0%, #DDD5F4 54%, #E9E1F5 100%);
   }
 
   .spread-rose {
-    background-color: #F6ECE9;
+    background-color: #EADCF2;
+    background-image:
+      radial-gradient(ellipse 60% 48% at 20% 72%, rgba(217, 166, 214, 0.34) 0%, transparent 60%),
+      linear-gradient(180deg, #EDE0F3 0%, #E6D3EE 52%, #DDD0EF 100%);
   }
 
   .spread-linen {
-    background-color: #EAE3D5;
+    background-color: #DDD0EF;
+    background-image:
+      radial-gradient(ellipse 58% 48% at 78% 66%, rgba(169, 138, 203, 0.24) 0%, transparent 60%),
+      linear-gradient(180deg, #DDD0EF 0%, #E7DDF4 54%, #DDD0EF 100%);
   }
 
   /* Single Editorial Oval Portrait Mount */
@@ -303,13 +320,13 @@
     border-radius: 50%;
     overflow: hidden;
     position: relative;
-    background-color: #F5F0E9;
-    border: 4px solid #FFFDF9;
+    background-color: #E8D9F5;
+    border: 4px solid #F4ECFA;
     box-shadow:
-      -2px -2px 6px rgba(255, 255, 255, 0.55),
-      0 2px 5px rgba(53, 39, 68, 0.06),
-      4px 10px 20px rgba(53, 39, 68, 0.11),
-      10px 22px 42px rgba(53, 39, 68, 0.13);
+      0 0 0 2px #C9B6DC,
+      0 4px 10px rgba(48, 36, 61, 0.08),
+      6px 14px 26px rgba(118, 81, 143, 0.16),
+      12px 24px 44px rgba(48, 36, 61, 0.14);
     transition:
       transform 300ms ease,
       box-shadow 300ms ease;

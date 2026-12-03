@@ -22,8 +22,8 @@ export const PORTFOLIO_THEMES: ThemeMeta[] = [
     id: 'lavender',
     label: 'Lavender',
     shortLabel: 'Lavender',
-    description: 'Original warm paper & lavender stationery',
-    swatch: '#C9B5E8',
+    description: 'Rich lavender garden with wisteria, orchid & periwinkle tones',
+    swatch: '#B99AD9',
   },
   {
     id: 'midnight-ocean',
@@ -36,8 +36,8 @@ export const PORTFOLIO_THEMES: ThemeMeta[] = [
     id: 'minty-pop',
     label: 'Minty Pop',
     shortLabel: 'Minty Pop',
-    description: 'Light mint, aqua, lavender & butter-yellow pastel mode',
-    swatch: '#C8F7E5',
+    description: 'Colourful pastel studio with mint, aqua, pink, lavender & butter yellow',
+    swatch: '#A9E8CB',
   },
 ];
 
