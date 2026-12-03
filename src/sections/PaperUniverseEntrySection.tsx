@@ -167,6 +167,23 @@ export function PaperUniverseEntrySection({
           >
             An experiment in geometry, motion &amp; curiosity.
           </p>
+
+          {/* Easter Egg Feedback Link */}
+          <p
+            style={{color: c.body}}
+            className="mt-10 text-[13.5px] sm:text-[14px] leading-relaxed"
+          >
+            Found a hidden surprise? Comment your favourite Easter egg here:{' '}
+            <a
+              href="https://www.linkedin.com/feed/update/urn:li:activity:7534249886263861248/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{color: c.eyebrow}}
+              className="font-semibold underline underline-offset-4 hover:opacity-80 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 rounded-[2px]"
+            >
+              LinkedIn Post
+            </a>
+          </p>
         </div>
       </div>
     </section>

@@ -102,7 +102,7 @@ export const PROFILE: ProfileConfig = {
   links: {
     github: 'https://github.com/being4440',
     linkedin: 'https://www.linkedin.com/in/shruti-awasthi-b6180835a/',
-    email: '2024.shruti.awasthi@ves.ac.in',
+    email: 'shrutiawasthi2007@gmail.com',
   },
 };
 
