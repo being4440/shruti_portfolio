@@ -201,4 +201,6 @@ This project builds as a static single-page application (`npm run build` → `di
 
 **Built with curiosity, a little strategy, and plenty of paper folds.**
 
+✨ **Found a hidden surprise?** Comment your favourite Easter egg here: [LinkedIn Post](https://www.linkedin.com/feed/update/urn:li:activity:7534249886263861248/)
+
 © 2026 Shruti Awasthi
