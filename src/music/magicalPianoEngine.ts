@@ -217,7 +217,24 @@ export class MagicalPianoEngine {
     if (!this.isPlaying) return;
     this.isPlaying = false;
     this.clearTimers();
-    this.stopScheduledVoices(0.08);
+    this.stopScheduledVoices(0.06);
+
+    const snap = this.getSnapshot();
+    this.onStateChangeCallback?.(snap);
+    this.onFrameCallback?.(snap);
+  }
+
+  public stopAndReset(): void {
+    this.isPlaying = false;
+    this.isCompleted = false;
+    this.clearTimers();
+    this.stopScheduledVoices(0.025);
+    this.timelineTime = 0;
+    this.nextNoteIndex = 0;
+
+    if (this.ctx && this.ctx.state === 'running') {
+      void this.ctx.suspend().catch(() => {});
+    }
 
     const snap = this.getSnapshot();
     this.onStateChangeCallback?.(snap);
@@ -227,7 +244,7 @@ export class MagicalPianoEngine {
   public async replay(): Promise<void> {
     this.isPlaying = false;
     this.clearTimers();
-    this.stopScheduledVoices(0.04);
+    this.stopScheduledVoices(0.03);
     this.timelineTime = 0;
     this.nextNoteIndex = 0;
     this.isCompleted = false;
@@ -263,8 +280,10 @@ export class MagicalPianoEngine {
   }
 
   private findNextIndexAtOrAfter(timeSec: number): number {
+    // At t=0 include initial notes; when resuming mid-piece strictly skip past already-passed notes
+    const threshold = timeSec <= 0.001 ? -0.001 : timeSec;
     for (let i = 0; i < MAGICAL_COMPOSITION.length; i++) {
-      if (MAGICAL_COMPOSITION[i].time >= timeSec - 0.015) {
+      if (MAGICAL_COMPOSITION[i].time >= threshold) {
         return i;
       }
     }

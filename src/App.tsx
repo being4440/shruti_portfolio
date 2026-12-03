@@ -27,6 +27,7 @@ import {ChaosModeProvider} from './components/ChaosModeController';
 import {ChessEasterEggProvider} from './components/ChessEasterEggController';
 import {ButterflyEffectProvider} from './components/ButterflyEffectController';
 import {PianoEasterEggProvider} from './components/PianoEasterEggController';
+import {FibonacciEasterEggProvider} from './components/FibonacciEasterEggController';
 import {FieldGuideDiscoveryProvider} from './context/FieldGuideDiscoveryContext';
 
 type UniverseStage = 'portfolio' | 'collapsing' | 'universe' | 'restoring';
@@ -192,10 +193,13 @@ export default function App() {
         <ChessEasterEggProvider disabled={universeStage !== 'portfolio'}>
           <ButterflyEffectProvider disabled={universeStage !== 'portfolio'}>
             <PianoEasterEggProvider disabled={universeStage !== 'portfolio'}>
-              <FieldGuideDiscoveryProvider
-                paperUniverseLaunched={universeStage === 'universe'}
-                portfolioActive={universeStage === 'portfolio'}
+              <FibonacciEasterEggProvider
+                disabled={universeStage !== 'portfolio'}
               >
+                <FieldGuideDiscoveryProvider
+                  paperUniverseLaunched={universeStage === 'universe'}
+                  portfolioActive={universeStage === 'portfolio'}
+                >
                 <div
           className={`journal-paper-canvas min-h-screen text-[#352744] ${
             collapsePhaseTremor ? 'portfolio-tremor-active' : ''
@@ -261,7 +265,8 @@ export default function App() {
             />
           )}
                 </div>
-              </FieldGuideDiscoveryProvider>
+                </FieldGuideDiscoveryProvider>
+              </FibonacciEasterEggProvider>
             </PianoEasterEggProvider>
           </ButterflyEffectProvider>
         </ChessEasterEggProvider>

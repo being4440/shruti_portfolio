@@ -7,6 +7,7 @@ import {
   ExternalLink,
   FolderArchive,
   GraduationCap,
+  Shell,
   Sparkles,
   Trophy,
 } from 'lucide-react';
@@ -17,9 +18,11 @@ import {
   SELECTED_CERTIFICATIONS,
 } from '../data/achievements';
 import {SectionHeading} from '../components/SectionHeading';
+import {useFibonacciEasterEgg} from '../components/FibonacciEasterEggController';
 
 export function AchievementsSection() {
   const [showArchiveList, setShowArchiveList] = useState(false);
+  const {fibonacciPulseTick, registerFibonacciClick} = useFibonacciEasterEgg();
 
   const winners = MAJOR_RECOGNITIONS.filter((item) => item.kind === 'winner');
   const otherMajor = MAJOR_RECOGNITIONS.filter((item) => item.kind !== 'winner');
@@ -145,9 +148,29 @@ export function AchievementsSection() {
                     </p>
                   </div>
 
-                  <p className="mt-3 pt-2.5 border-t border-[#514064]/15 text-[13.5px] text-[#514064]">
-                    {item.detail}
-                  </p>
+                  {item.id === 'ioqm-2022-23' ? (
+                    <div className="mt-3 pt-2.5 border-t border-[#514064]/15 flex items-center justify-between gap-2 text-[13.5px] text-[#514064]">
+                      <span>{item.detail}</span>
+                      <motion.button
+                        type="button"
+                        onClick={(e) => registerFibonacciClick(e)}
+                        aria-label="IOQM mathematical Fibonacci spiral motif"
+                        animate={
+                          fibonacciPulseTick > 0
+                            ? {rotate: [0, -18, 10, 0], scale: [1, 1.18, 1]}
+                            : undefined
+                        }
+                        transition={{duration: 0.35}}
+                        className="shrink-0 w-7 h-7 rounded-full inline-flex items-center justify-center text-[#5E478C] opacity-65 hover:opacity-100 hover:bg-[#514064]/15 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E478C]"
+                      >
+                        <Shell className="w-4 h-4" aria-hidden="true" />
+                      </motion.button>
+                    </div>
+                  ) : (
+                    <p className="mt-3 pt-2.5 border-t border-[#514064]/15 text-[13.5px] text-[#514064]">
+                      {item.detail}
+                    </p>
+                  )}
                 </motion.article>
               );
             })}

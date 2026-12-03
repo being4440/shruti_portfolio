@@ -69,7 +69,7 @@ const FIELD_GUIDE_ENTRIES: FieldGuideEntry[] = [
     id: 'fibonacci',
     name: 'Fibonacci',
     instruction:
-      'Open Fibonacci in the Playground, increase recursion depth to 8 or more, and explore at least two visual patterns.',
+      'Find the Fibonacci spiral icon in the IOQM Qualification card and click it 5 times, then raise recursion depth to 8 or more and explore at least two visual patterns.',
     iconKey: 'fibonacci',
   },
 ];
