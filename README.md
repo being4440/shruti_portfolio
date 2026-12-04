@@ -13,6 +13,7 @@ Rather than serving as a static résumé site, this application treats the brows
 - [Portfolio Sections](#portfolio-sections)
 - [Themes & Visual Modes](#themes--visual-modes)
 - [Interactive Features & Hidden Experiments](#interactive-features--hidden-experiments)
+- [Performance & Mobile Optimization](#performance--mobile-optimization)
 - [Built-in PDF Viewer & Export](#built-in-pdf-viewer--export)
 - [Project Directory Structure](#project-directory-structure)
 - [Getting Started](#getting-started)
@@ -130,6 +131,36 @@ Six hidden interactive experiences live inside the portfolio. The collapsible **
 
 ---
 
+## Performance & Mobile Optimization
+
+Because the portfolio combines Three.js WebGL scenes, interactive audio synthesis, a chess engine, and client-side PDF rendering/generation, shipping everything eagerly originally caused heavy JavaScript parsing, large image transfers, and frame drops on mid-range mobile devices. The bottlenecks were solved layer by layer without changing visual appearance or breaking any Easter egg:
+
+### 1. Lazy-Loading Heavy Engines & PDF Tooling (`src/utils/lazySafe.tsx`)
+Heavy modules were moved behind `React.lazy`, `Suspense`, and a retryable error boundary (`useRetryableLazy`, `ChunkErrorBoundary`, and `SafeLazyOverlay`) so first-time visitors only download what they actually open:
+- **Interactive Easter Eggs:** `ChessboardAliveGame` (`chess.js`), `PianoChamber`, `BellaCiaoMagicPanel` (procedural audio + scores), `FibonacciChamber`, `ChaosWebGLStage`, and `PaperUniverseCanvas` + `domFragmentSampler` + `paperUniverseMaterials` are fetched on demand.
+- **PDF Viewer & Exporter:** `PdfViewerModal` (`pdfjs-dist`) and `exportPortfolioPdf.tsx` (`@react-pdf/renderer`) load only when clicking Resume or Portfolio PDF buttons. The `buffer` polyfill was removed from eager `main.tsx` startup and is now dynamically imported strictly before `@react-pdf/renderer` runs, preserving static PDF fallback behavior if generation fails.
+- **Zero-Crash Offline Recovery & Prefetching:** Pointer hover or the first click in multi-click Easter egg sequences triggers speculative background `prefetchChunk(...)` downloads, while failed offline chunk loads cleanly reset component/effect state (`OrigamiButterfly.tsx`, `ChaosModeController.tsx`) so nothing locks up and the next trigger retries cleanly.
+
+### 2. Deferred 3D Origami Butterfly & Mobile GPU Throttling (`OrigamiButterfly.tsx` + `OrigamiButterflyScene.tsx`)
+- **Zero-CLS Placeholder Shell:** Initial render mounts a lightweight SVG origami butterfly (`OrigamiButterfly.tsx`) matching exact desktop/mobile stage dimensions so First Contentful Paint is instant and layout never shifts.
+- **Post-Paint Idle Scheduling:** The Three.js scene (`OrigamiButterflyScene.tsx`) schedules via `scheduleAfterFirstPaint` (double `requestAnimationFrame` + `requestIdleCallback`), or mounts immediately if the visitor hovers, taps, or triggers the Butterfly Effect early (`5` clicks or `Shift + B` tracked in eager context).
+- **Reduced Main-Thread & GPU Load on Phones:** `OrigamiButterflyScene.tsx` caps mobile `devicePixelRatio` at `1.5` (below `768px`, `2.0` desktop, `1.0` software WebGL), spreads PMREM environment texture and rig setup across animation frames, pauses the `requestAnimationFrame` loop when the tab is hidden (`visibilitychange`), and honors `prefers-reduced-motion`.
+
+### 3. Hero Portrait LCP & Font Weight Trimming (`Portrait.tsx`, `index.html`)
+- **Responsive WebP Portraits:** Added resized WebP builds in `public/assets/optimized/` (`portrait-346.webp` at `11.8 kB` and `portrait-489.webp` at `21.0 kB` vs. the `335.4 kB` source PNG—a ~94%–96% transfer saving) served inside `<picture>` with responsive `srcSet`/`sizes` and explicit `width={489} height={504}` attributes, while keeping the original PNG as a fallback.
+- **Immediate Hero Paint:** Configured `loading="eager"`, `decoding="async"`, `fetchPriority="high"`, and removed initial mount fade delay (`AnimatePresence initial={false}`) so the hero portrait paints immediately without delaying Largest Contentful Paint.
+- **Font Trimming:** Narrowed Google Fonts requests in `index.html` to only the weights actively used across the editorial layout (`Cormorant Garamond` `400;600` + `1,400` italic alongside `DM Sans` and `Caveat`).
+
+### 4. Eliminating Full-Page Scroll Re-Renders (`App.tsx`)
+- Originally, scroll-spy state (`activeSection`) lived in root `<App />`, causing every portfolio section to re-render repeatedly while scrolling on mobile.
+- Extracted `ScrollSpyChessNavigation` into an isolated child component inside `src/App.tsx` backed by passive `scroll`/`resize` listeners and `requestAnimationFrame` batching, keeping scroll updates confined strictly to the navigation rail.
+
+### 5. Vendor Chunk Splitting & Edge Cache Headers (`vite.config.ts`, `public/_headers`)
+- **Rolldown Manual Chunk Groups (`vite.config.ts`):** Isolated `vendor-react`, `vendor-motion`, `vendor-three` (`565.26 kB` raw / `140.66 kB` gz), `vendor-chess` (`34.78 kB` raw / `11.64 kB` gz), `vendor-pdfjs` (`443.05 kB` raw / `133.27 kB` gz), and `vendor-react-pdf` (`1,252.23 kB` raw / `462.28 kB` gz) so none of the heavy engines sit in the initial entry bundle (`527.68 kB` raw / `157.94 kB` gz total preloaded initial JS; `179.65 kB` raw / `47.14 kB` gz app chunk).
+- **Netlify Cache Policy (`public/_headers`):** Applies `max-age=31536000, immutable` exclusively to content-hashed build/image assets (`/assets/*.js`, `/assets/*.css`, `/assets/*.mjs`, `/assets/aistudio/*.png`) and `max-age=86400, must-revalidate` to non-hashed assets (`/assets/optimized/*`, `/fonts/*`, and PDFs).
+
+---
+
 ## Built-in PDF Viewer & Export
 
 - **In-App PDF Preview (`PdfViewerModal.tsx`):** Uses `pdfjs-dist` to render pages cleanly in-browser with navigation and one-click download—accessible from the hero resume button (`ResumeButton.tsx`), hero/nav portfolio PDF button (`PortfolioPdfButton.tsx`), and chessboard rail.
@@ -141,24 +172,26 @@ Six hidden interactive experiences live inside the portfolio. The collapsible **
 ## Project Directory Structure
 
 ```text
-├── public/                     # Static PDFs, fonts, and image assets
+├── public/                     # Static PDFs, fonts, WebP portraits (optimized/), original assets & _headers cache rules
 ├── src/
-│   ├── App.tsx                 # Root orchestrator, scroll-spy, provider hierarchy & Paper Universe lifecycle
+│   ├── App.tsx                 # Root orchestrator, isolated ScrollSpyChessNavigation, provider hierarchy & Paper Universe lifecycle
 │   ├── main.tsx                # React entry point with ThemeProvider
 │   ├── index.css               # Tailwind v4 setup, paper textures, elevations & keyframes
 │   ├── themes.css              # Lavender, Midnight Ocean & Minty Pop theme tokens and overrides
 │   ├── sections/               # Page sections (Home, About, MakingOfMe, Experience, Skills, Projects, Achievements, Leadership, Exploring, Contact, PaperUniverseEntry)
-│   ├── components/             # UI components, navigation rail, PDF modal, Curiosity Field Guide & Easter egg controllers
+│   ├── components/             # UI components, navigation rail, lazy-loaded modals/WebGL stages, Curiosity Field Guide & Easter egg controllers
 │   ├── context/                # ThemeContext & FieldGuideDiscoveryContext
 │   ├── data/                   # Typed portfolio content (profile, timeline, experience, skills, projects, achievements, leadership, exploring, theme configs)
 │   ├── chess/                  # Chess bot logic & theme palettes
 │   ├── piano/                  # Interactive piano keys, clues, Web Audio synthesizer & themes
 │   ├── music/                  # Procedural 30s compositions (Bella Ciao & A Little Wizardry) + audio engine
-│   ├── pdf/                    # @react-pdf/renderer portfolio PDF generator components
+│   ├── pdf/                    # Dynamic Buffer polyfill & @react-pdf/renderer portfolio PDF generator components
 │   ├── three/                  # Three.js origami butterfly geometry/materials & Paper Universe mesh/DOM sampler
+│   ├── utils/                  # Lazy-loading helpers (lazySafe.tsx: retryable lazy imports, error boundaries, prefetch & idle scheduling)
 │   └── hooks/                  # Custom React hooks
-├── index.html                  # HTML entry, Google Fonts & metadata
+├── index.html                  # HTML entry, trimmed Google Fonts & theme bootstrap
 ├── metadata.json               # App title, description & capability metadata
+├── vite.config.ts              # Vite 8 / Rolldown configuration with manual vendor chunking
 ├── package.json                # Dependencies and npm scripts
 └── tsconfig.json               # TypeScript compiler configuration
 ```
