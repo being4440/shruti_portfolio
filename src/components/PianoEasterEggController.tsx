@@ -11,7 +11,14 @@ import {
 import {useChaosTrigger} from './ChaosModeController';
 import {useChessEasterEgg} from './ChessEasterEggController';
 import {useButterflyEffect} from './ButterflyEffectController';
-import {PianoChamber} from './PianoChamber';
+import {
+  prefetchChunk,
+  SafeLazyOverlay,
+  useRetryableLazy,
+} from '../utils/lazySafe';
+
+const loadPianoChamber = () =>
+  import('./PianoChamber').then((m) => ({default: m.PianoChamber}));
 
 interface PianoEasterEggContextValue {
   isPianoOpen: boolean;
@@ -72,6 +79,7 @@ export function PianoEasterEggProvider({
   const {isButterflyEffectActive} = useButterflyEffect();
 
   const [isOpen, setIsOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const [attemptId, setAttemptId] = useState(0);
   const [pianoPulseTick, setPianoPulseTick] = useState(0);
   // Starts Off (no autoplay); remembered during current browser session if toggled
@@ -80,6 +88,11 @@ export function PianoEasterEggProvider({
   const stepRef = useRef(0);
   const seqStartTimeRef = useRef(0);
   const clickTimestampsRef = useRef<number[]>([]);
+  const {
+    LazyComponent: LazyPianoChamber,
+    retryNonce,
+    resetRetry,
+  } = useRetryableLazy(loadPianoChamber);
 
   const openPiano = useCallback(() => {
     if (disabled || isChaosActive || isChessOpen || isButterflyEffectActive) {
@@ -94,6 +107,7 @@ export function PianoEasterEggProvider({
     seqStartTimeRef.current = 0;
     clickTimestampsRef.current = [];
     setAttemptId((n) => n + 1);
+    setHasOpened(true);
     setIsOpen(true);
   }, [
     disabled,
@@ -141,6 +155,10 @@ export function PianoEasterEggProvider({
       clickTimestampsRef.current = recent;
 
       setPianoPulseTick((n) => n + 1);
+
+      if (recent.length === 1) {
+        prefetchChunk(loadPianoChamber);
+      }
 
       if (recent.length >= PIANO_REQUIRED_CLICKS) {
         clickTimestampsRef.current = [];
@@ -224,6 +242,7 @@ export function PianoEasterEggProvider({
       if (ch === expected) {
         if (stepRef.current === 0) {
           seqStartTimeRef.current = now;
+          prefetchChunk(loadPianoChamber);
         }
         const nextStep = stepRef.current + 1;
         if (nextStep >= ACTIVATION_SEQUENCE.length) {
@@ -237,6 +256,7 @@ export function PianoEasterEggProvider({
         // Unrelated interruption starts cleanly if the interrupting key is 'c'
         stepRef.current = 1;
         seqStartTimeRef.current = now;
+        prefetchChunk(loadPianoChamber);
       } else {
         resetSeq();
       }
@@ -265,16 +285,26 @@ export function PianoEasterEggProvider({
     [isOpen, pianoPulseTick, registerPianoIconClick],
   );
 
+  const handleChunkError = useCallback(() => {
+    setIsOpen(false);
+    setHasOpened(false);
+    resetRetry();
+  }, [resetRetry]);
+
   return (
     <PianoEasterEggContext.Provider value={contextValue}>
       {children}
-      <PianoChamber
-        isOpen={isOpen}
-        attemptId={attemptId}
-        soundEnabled={soundEnabled}
-        onToggleSound={setSoundEnabled}
-        onClose={closePiano}
-      />
+      {(hasOpened || isOpen) && (
+        <SafeLazyOverlay resetKey={retryNonce} onError={handleChunkError}>
+          <LazyPianoChamber
+            isOpen={isOpen}
+            attemptId={attemptId}
+            soundEnabled={soundEnabled}
+            onToggleSound={setSoundEnabled}
+            onClose={closePiano}
+          />
+        </SafeLazyOverlay>
+      )}
     </PianoEasterEggContext.Provider>
   );
 }

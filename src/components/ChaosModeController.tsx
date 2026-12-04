@@ -11,7 +11,14 @@ import {
 import {AnimatePresence, motion} from 'motion/react';
 import {PortfolioTheme, useTheme} from '../context/ThemeContext';
 import {CHAOS_THEME_SPECS, ChaosPhase} from '../data/chaosThemes';
-import {ChaosWebGLStage} from './ChaosWebGLStage';
+import {
+  prefetchChunk,
+  SafeLazyOverlay,
+  useRetryableLazy,
+} from '../utils/lazySafe';
+
+const loadChaosWebGLStage = () =>
+  import('./ChaosWebGLStage').then((m) => ({default: m.ChaosWebGLStage}));
 
 interface ChaosContextValue {
   registerLogoClick: (e?: React.MouseEvent | React.KeyboardEvent) => void;
@@ -221,6 +228,7 @@ export function ChaosModeProvider({
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [logoPulseTick, setLogoPulseTick] = useState(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [webglChunkFailed, setWebglChunkFailed] = useState(false);
 
   const clickTimestampsRef = useRef<number[]>([]);
   const timersRef = useRef<number[]>([]);
@@ -326,6 +334,7 @@ export function ChaosModeProvider({
     if (document.documentElement.hasAttribute('data-butterfly-flight')) return;
 
     activeFlagRef.current = true;
+    setWebglChunkFailed(false);
     clearScheduledTimers();
 
     const runTheme = theme;
@@ -475,6 +484,7 @@ export function ChaosModeProvider({
     const tDone = window.setTimeout(() => {
       clearDocumentAttributesAndAnimations();
       setChaosPhase('idle');
+      setWebglChunkFailed(false);
       activeFlagRef.current = false;
 
       // Let "Order restored. For now." remain calmly readable then fade naturally
@@ -498,6 +508,7 @@ export function ChaosModeProvider({
       clearScheduledTimers();
       clearDocumentAttributesAndAnimations();
       setChaosPhase('idle');
+      setWebglChunkFailed(false);
       setStatusMessage(null);
       activeFlagRef.current = false;
     }
@@ -527,6 +538,10 @@ export function ChaosModeProvider({
       clickTimestampsRef.current = recent;
 
       setLogoPulseTick((n) => n + 1);
+
+      if (recent.length === 1) {
+        prefetchChunk(loadChaosWebGLStage);
+      }
 
       if (recent.length >= REQUIRED_CLICKS) {
         clickTimestampsRef.current = [];
@@ -579,6 +594,12 @@ export function ChaosModeProvider({
     [chaosPhase, isChaosActive, logoPulseTick, registerLogoClick],
   );
 
+  const {
+    LazyComponent: LazyChaosWebGLStage,
+    retryNonce,
+    resetRetry,
+  } = useRetryableLazy(loadChaosWebGLStage);
+
   const spec = CHAOS_THEME_SPECS[isChaosActive ? activeRunThemeRef.current : theme];
   const isCenterPeakMessage =
     chaosPhase === 'peak' &&
@@ -589,12 +610,20 @@ export function ChaosModeProvider({
       {children}
 
       {/* Interactive Theme-Specific Three.js Particle & Fragment Overlay */}
-      {isChaosActive && (
-        <ChaosWebGLStage
-          phase={chaosPhase}
-          theme={activeRunThemeRef.current}
-          reducedMotion={prefersReducedMotion}
-        />
+      {isChaosActive && !webglChunkFailed && (
+        <SafeLazyOverlay
+          resetKey={retryNonce}
+          onError={() => {
+            setWebglChunkFailed(true);
+            resetRetry();
+          }}
+        >
+          <LazyChaosWebGLStage
+            phase={chaosPhase}
+            theme={activeRunThemeRef.current}
+            reducedMotion={prefersReducedMotion}
+          />
+        </SafeLazyOverlay>
       )}
 
       {/* Expressive Non-Blocking Typography Messages */}

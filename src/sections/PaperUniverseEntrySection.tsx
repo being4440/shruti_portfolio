@@ -2,6 +2,7 @@ import {PortfolioTheme, useTheme} from '../context/ThemeContext';
 
 interface PaperUniverseEntrySectionProps {
   onCrumble: () => void;
+  onPrefetch?: () => void;
   disabled?: boolean;
 }
 
@@ -64,6 +65,7 @@ const ENTRY_PALETTE: Record<
 
 export function PaperUniverseEntrySection({
   onCrumble,
+  onPrefetch,
   disabled = false,
 }: PaperUniverseEntrySectionProps) {
   const {theme} = useTheme();
@@ -123,6 +125,9 @@ export function PaperUniverseEntrySection({
             type="button"
             disabled={disabled}
             onClick={onCrumble}
+            onMouseEnter={onPrefetch}
+            onFocus={onPrefetch}
+            onTouchStart={onPrefetch}
             style={{
               backgroundColor: c.buttonBg,
               color: c.buttonText,

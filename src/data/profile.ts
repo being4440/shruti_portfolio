@@ -45,7 +45,7 @@ export interface ProfileConfig {
    * Set to `null` or `''` to hide or display the paper-cut archival mount.
    */
   portraitUrl: string | null;
-  portraitPhotos: {src: string; alt: string; caption: string}[];
+  portraitPhotos: {src: string; webpSrcSet?: string; alt: string; caption: string}[];
   portraitCaption: string;
   showPortraitSlot: boolean;
   resume: {
@@ -89,6 +89,8 @@ export const PROFILE: ProfileConfig = {
   portraitPhotos: [
     {
       src: '/assets/aistudio/Screenshot_2026-11-27_163355_99ba9f89.png',
+      webpSrcSet:
+        '/assets/optimized/portrait-346.webp 346w, /assets/optimized/portrait-489.webp 489w',
       alt: 'Shruti Awasthi — Fairy Lights',
       caption: 'Warm Lights',
     },

@@ -12,7 +12,16 @@ import {
   WHITE_KEYS,
 } from '../piano/pianoConfig';
 import {PIANO_THEMES} from '../piano/pianoThemes';
-import {BellaCiaoMagicPanel} from './BellaCiaoMagicPanel';
+import {
+  prefetchChunk,
+  SafeLazyOverlay,
+  useRetryableLazy,
+} from '../utils/lazySafe';
+
+const loadBellaCiaoMagicPanel = () =>
+  import('./BellaCiaoMagicPanel').then((m) => ({
+    default: m.BellaCiaoMagicPanel,
+  }));
 
 interface PianoChamberProps {
   isOpen: boolean;
@@ -57,6 +66,12 @@ export function PianoChamber({
   );
   const [showOpeningWhisper, setShowOpeningWhisper] = useState(false);
   const [isMagicOpen, setIsMagicOpen] = useState(false);
+  const [hasOpenedMagic, setHasOpenedMagic] = useState(false);
+  const {
+    LazyComponent: LazyBellaCiaoMagicPanel,
+    retryNonce: magicRetryNonce,
+    resetRetry: resetMagicRetry,
+  } = useRetryableLazy(loadBellaCiaoMagicPanel);
 
   const audioRef = useRef<PianoAudioEngine | null>(null);
   const activeSourcesRef = useRef<Map<string, Set<string>>>(new Map());
@@ -271,6 +286,7 @@ export function PianoChamber({
 
   const handleOpenMagic = () => {
     releaseAllKeysAndAudio();
+    setHasOpenedMagic(true);
     setIsMagicOpen(true);
   };
 
@@ -610,6 +626,8 @@ export function PianoChamber({
               <button
                 type="button"
                 onClick={handleOpenMagic}
+                onMouseEnter={() => prefetchChunk(loadBellaCiaoMagicPanel)}
+                onFocus={() => prefetchChunk(loadBellaCiaoMagicPanel)}
                 style={{
                   backgroundColor: palette.controlBg,
                   borderColor: palette.accentText,
@@ -655,10 +673,21 @@ export function PianoChamber({
             )}
 
             {/* Dedicated "✨ Sprinkle Some Magic" Overlay Panel (Bella Ciao · 30s) */}
-            <BellaCiaoMagicPanel
-              isOpen={isMagicOpen}
-              onClose={() => setIsMagicOpen(false)}
-            />
+            {(hasOpenedMagic || isMagicOpen) && (
+              <SafeLazyOverlay
+                resetKey={magicRetryNonce}
+                onError={() => {
+                  setIsMagicOpen(false);
+                  setHasOpenedMagic(false);
+                  resetMagicRetry();
+                }}
+              >
+                <LazyBellaCiaoMagicPanel
+                  isOpen={isMagicOpen}
+                  onClose={() => setIsMagicOpen(false)}
+                />
+              </SafeLazyOverlay>
+            )}
           </motion.div>
         </motion.div>
       )}

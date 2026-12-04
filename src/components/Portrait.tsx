@@ -51,27 +51,42 @@ export function Portrait() {
   };
 
   return (
-    <motion.figure
-      initial={{opacity: 0}}
-      animate={{opacity: 1}}
-      transition={{duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1]}}
+    <figure
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className="flex flex-col items-center lg:items-start w-full max-w-[272px]"
     >
       {/* Single Editorial Oval Frame */}
       <div className="profile-portrait">
-        <AnimatePresence mode="wait">
-          <motion.img
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
             key={currentPhoto.src}
-            src={currentPhoto.src}
-            alt={currentPhoto.alt}
-            referrerPolicy="no-referrer"
             initial={{opacity: 0}}
             animate={{opacity: 1}}
             exit={{opacity: 0}}
-            transition={{duration: 0.55, ease: [0.22, 1, 0.36, 1]}}
-          />
+            transition={{duration: 0.45, ease: [0.22, 1, 0.36, 1]}}
+            className="w-full h-full"
+          >
+            <picture className="block w-full h-full">
+              {currentPhoto.webpSrcSet && (
+                <source
+                  type="image/webp"
+                  srcSet={currentPhoto.webpSrcSet}
+                  sizes="(max-width: 639px) 326px, 346px"
+                />
+              )}
+              <img
+                src={currentPhoto.src}
+                alt={currentPhoto.alt}
+                width={489}
+                height={504}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                referrerPolicy="no-referrer"
+              />
+            </picture>
+          </motion.div>
         </AnimatePresence>
       </div>
 
@@ -161,6 +176,6 @@ export function Portrait() {
           </div>
         )}
       </figcaption>
-    </motion.figure>
+    </figure>
   );
 }

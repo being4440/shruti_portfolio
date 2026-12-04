@@ -14,53 +14,61 @@ import {LeadershipSection} from './sections/LeadershipSection';
 import {ExploringSection} from './sections/ExploringSection';
 import {ContactSection} from './sections/ContactSection';
 import {PaperUniverseEntrySection} from './sections/PaperUniverseEntrySection';
-import {
-  PaperUniverseCanvas,
-  PaperUniverseMode,
-} from './components/PaperUniverseCanvas';
-import {
-  capturePortfolioSnapshot,
-  PortfolioSnapshotCapture,
-} from './three/universe/domFragmentSampler';
-import {UNIVERSE_PALETTES} from './three/universe/paperUniverseMaterials';
+import type {PaperUniverseMode} from './components/PaperUniverseCanvas';
+import type {PortfolioSnapshotCapture} from './three/universe/domFragmentSampler';
 import {ChaosModeProvider} from './components/ChaosModeController';
 import {ChessEasterEggProvider} from './components/ChessEasterEggController';
 import {ButterflyEffectProvider} from './components/ButterflyEffectController';
 import {PianoEasterEggProvider} from './components/PianoEasterEggController';
 import {FibonacciEasterEggProvider} from './components/FibonacciEasterEggController';
 import {FieldGuideDiscoveryProvider} from './context/FieldGuideDiscoveryContext';
+import {
+  prefetchChunk,
+  SafeLazyOverlay,
+  useRetryableLazy,
+} from './utils/lazySafe';
+
+const loadPaperUniverseCanvas = () =>
+  import('./components/PaperUniverseCanvas').then((m) => ({
+    default: m.PaperUniverseCanvas,
+  }));
+const loadDomFragmentSampler = () =>
+  import('./three/universe/domFragmentSampler');
+const loadPaperUniverseMaterials = () =>
+  import('./three/universe/paperUniverseMaterials');
 
 type UniverseStage = 'portfolio' | 'collapsing' | 'universe' | 'restoring';
 
-export default function App() {
-  const {theme} = useTheme();
+const NAV_SELECT_EVENT = 'portfolio-nav-select';
+
+function ScrollSpyChessNavigation({
+  hidden,
+  scrollSpyEnabled,
+  onSelectSection,
+}: {
+  hidden: boolean;
+  scrollSpyEnabled: boolean;
+  onSelectSection: (id: SectionId) => void;
+}) {
   const [activeSection, setActiveSection] = useState<SectionId>('home');
   const scrollLockUntilRef = useRef<number>(0);
 
-  const [universeStage, setUniverseStage] =
-    useState<UniverseStage>('portfolio');
-  const [collapsePhaseTremor, setCollapsePhaseTremor] = useState(false);
-  const [domDematerialized, setDomDematerialized] = useState(false);
-  const [snapshotCapture, setSnapshotCapture] =
-    useState<PortfolioSnapshotCapture | null>(null);
-  const savedScrollYRef = useRef<number>(0);
-  const tremorTimerRef = useRef<number>(0);
-
-  const handleSelectSection = useCallback((id: SectionId) => {
-    setActiveSection(id);
-    // Prevent scroll-spy jitter during smooth scroll travel across intermediate sections
-    scrollLockUntilRef.current = Date.now() + 850;
-
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({behavior: 'smooth', block: 'start'});
-    }
+  useEffect(() => {
+    const onNavSelect = (e: Event) => {
+      const id = (e as CustomEvent<SectionId>).detail;
+      if (id) {
+        setActiveSection(id);
+        scrollLockUntilRef.current = Date.now() + 850;
+      }
+    };
+    window.addEventListener(NAV_SELECT_EVENT, onNavSelect);
+    return () => window.removeEventListener(NAV_SELECT_EVENT, onNavSelect);
   }, []);
 
   useEffect(() => {
     const updateActiveFromScroll = () => {
       if (Date.now() < scrollLockUntilRef.current) return;
-      if (universeStage !== 'portfolio') return;
+      if (!scrollSpyEnabled) return;
 
       const viewportThreshold = window.innerHeight * 0.36;
       const scrollBottom = window.scrollY + window.innerHeight;
@@ -101,7 +109,52 @@ export default function App() {
       window.removeEventListener('resize', onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [universeStage]);
+  }, [scrollSpyEnabled]);
+
+  if (hidden) return null;
+
+  return (
+    <ChessNavigation
+      activeSection={activeSection}
+      onSelectSection={onSelectSection}
+    />
+  );
+}
+
+export default function App() {
+  const {theme} = useTheme();
+
+  const [universeStage, setUniverseStage] =
+    useState<UniverseStage>('portfolio');
+  const [collapsePhaseTremor, setCollapsePhaseTremor] = useState(false);
+  const [domDematerialized, setDomDematerialized] = useState(false);
+  const [snapshotCapture, setSnapshotCapture] =
+    useState<PortfolioSnapshotCapture | null>(null);
+  const savedScrollYRef = useRef<number>(0);
+  const tremorTimerRef = useRef<number>(0);
+  const isCrumblingRef = useRef(false);
+  const {
+    LazyComponent: LazyPaperUniverseCanvas,
+    retryNonce: universeRetryNonce,
+    resetRetry: resetUniverseRetry,
+  } = useRetryableLazy(loadPaperUniverseCanvas);
+
+  const handlePrefetchUniverse = useCallback(() => {
+    prefetchChunk(loadPaperUniverseCanvas);
+    prefetchChunk(loadDomFragmentSampler);
+    prefetchChunk(loadPaperUniverseMaterials);
+  }, []);
+
+  const handleSelectSection = useCallback((id: SectionId) => {
+    window.dispatchEvent(
+      new CustomEvent<SectionId>(NAV_SELECT_EVENT, {detail: id}),
+    );
+
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+  }, []);
 
   // Lock page scrolling while inside Paper Universe / transitions
   useEffect(() => {
@@ -131,21 +184,39 @@ export default function App() {
   }, []);
 
   const handleCrumblePortfolio = useCallback(() => {
-    if (universeStage !== 'portfolio') return;
+    if (universeStage !== 'portfolio' || isCrumblingRef.current) return;
+    isCrumblingRef.current = true;
+    const capturedScrollY = window.scrollY;
 
-    savedScrollYRef.current = window.scrollY;
-    const palette = UNIVERSE_PALETTES[theme] ?? UNIVERSE_PALETTES.lavender;
-    const capture = capturePortfolioSnapshot(palette, 4);
-    setSnapshotCapture(capture);
+    void Promise.all([
+      loadDomFragmentSampler(),
+      loadPaperUniverseMaterials(),
+      loadPaperUniverseCanvas(),
+    ])
+      .then(([{capturePortfolioSnapshot}, {UNIVERSE_PALETTES}]) => {
+        savedScrollYRef.current = capturedScrollY;
+        const palette = UNIVERSE_PALETTES[theme] ?? UNIVERSE_PALETTES.lavender;
+        const capture = capturePortfolioSnapshot(palette, 4);
+        setSnapshotCapture(capture);
 
-    setCollapsePhaseTremor(true);
-    setDomDematerialized(false);
-    setUniverseStage('collapsing');
+        setCollapsePhaseTremor(true);
+        setDomDematerialized(false);
+        setUniverseStage('collapsing');
 
-    if (tremorTimerRef.current) window.clearTimeout(tremorTimerRef.current);
-    tremorTimerRef.current = window.setTimeout(() => {
-      setCollapsePhaseTremor(false);
-    }, 520);
+        if (tremorTimerRef.current) window.clearTimeout(tremorTimerRef.current);
+        tremorTimerRef.current = window.setTimeout(() => {
+          setCollapsePhaseTremor(false);
+        }, 520);
+      })
+      .catch(() => {
+        // Offline or chunk load error: leave portfolio safely intact for retry
+        setCollapsePhaseTremor(false);
+        setDomDematerialized(false);
+        setUniverseStage('portfolio');
+      })
+      .finally(() => {
+        isCrumblingRef.current = false;
+      });
   }, [theme, universeStage]);
 
   const handleCollapseBackgroundSolid = useCallback(() => {
@@ -160,8 +231,21 @@ export default function App() {
 
   const handleRequestRestore = useCallback(() => {
     if (!snapshotCapture) {
-      const palette = UNIVERSE_PALETTES[theme] ?? UNIVERSE_PALETTES.lavender;
-      setSnapshotCapture(capturePortfolioSnapshot(palette, 4));
+      void Promise.all([
+        loadDomFragmentSampler(),
+        loadPaperUniverseMaterials(),
+      ])
+        .then(([{capturePortfolioSnapshot}, {UNIVERSE_PALETTES}]) => {
+          const palette = UNIVERSE_PALETTES[theme] ?? UNIVERSE_PALETTES.lavender;
+          setSnapshotCapture(capturePortfolioSnapshot(palette, 4));
+          setDomDematerialized(false);
+          setUniverseStage('restoring');
+        })
+        .catch(() => {
+          setDomDematerialized(false);
+          setUniverseStage('portfolio');
+        });
+      return;
     }
     setDomDematerialized(false);
     setUniverseStage('restoring');
@@ -220,12 +304,11 @@ export default function App() {
           />
 
           {/* Thin Fixed 8-Square Vertical Chessboard Navigation (hidden when crumpled) */}
-          {!hidePortfolioChrome && (
-            <ChessNavigation
-              activeSection={activeSection}
-              onSelectSection={handleSelectSection}
-            />
-          )}
+          <ScrollSpyChessNavigation
+            hidden={hidePortfolioChrome}
+            scrollSpyEnabled={universeStage === 'portfolio'}
+            onSelectSection={handleSelectSection}
+          />
 
           {/* All Portfolio Sections + Final Paper Universe Entry Experiment */}
           <main
@@ -248,21 +331,32 @@ export default function App() {
             <ContactSection />
             <PaperUniverseEntrySection
               onCrumble={handleCrumblePortfolio}
+              onPrefetch={handlePrefetchUniverse}
               disabled={universeStage !== 'portfolio'}
             />
           </main>
 
           {/* Full-Screen Interactive 3D Paper Crumple & Minimal Paper Ball Scene */}
           {showUniverseCanvas && (
-            <PaperUniverseCanvas
-              mode={canvasMode}
-              theme={theme}
-              snapshot={snapshotCapture}
-              onCollapseBackgroundSolid={handleCollapseBackgroundSolid}
-              onCollapseComplete={handleCollapseComplete}
-              onRequestRestore={handleRequestRestore}
-              onRestoreComplete={handleRestoreComplete}
-            />
+            <SafeLazyOverlay
+              resetKey={universeRetryNonce}
+              onError={() => {
+                setCollapsePhaseTremor(false);
+                setDomDematerialized(false);
+                setUniverseStage('portfolio');
+                resetUniverseRetry();
+              }}
+            >
+              <LazyPaperUniverseCanvas
+                mode={canvasMode}
+                theme={theme}
+                snapshot={snapshotCapture}
+                onCollapseBackgroundSolid={handleCollapseBackgroundSolid}
+                onCollapseComplete={handleCollapseComplete}
+                onRequestRestore={handleRequestRestore}
+                onRestoreComplete={handleRestoreComplete}
+              />
+            </SafeLazyOverlay>
           )}
                 </div>
                 </FieldGuideDiscoveryProvider>

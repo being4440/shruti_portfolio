@@ -12,7 +12,14 @@ import {useChaosTrigger} from './ChaosModeController';
 import {useChessEasterEgg} from './ChessEasterEggController';
 import {useButterflyEffect} from './ButterflyEffectController';
 import {usePianoEasterEgg} from './PianoEasterEggController';
-import {FibonacciChamber} from './FibonacciChamber';
+import {
+  prefetchChunk,
+  SafeLazyOverlay,
+  useRetryableLazy,
+} from '../utils/lazySafe';
+
+const loadFibonacciChamber = () =>
+  import('./FibonacciChamber').then((m) => ({default: m.FibonacciChamber}));
 
 interface FibonacciEasterEggContextValue {
   isFibonacciOpen: boolean;
@@ -51,9 +58,15 @@ export function FibonacciEasterEggProvider({
   const {isPianoOpen} = usePianoEasterEgg();
 
   const [isOpen, setIsOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const [attemptId, setAttemptId] = useState(0);
   const [fibonacciPulseTick, setFibonacciPulseTick] = useState(0);
   const clickTimestampsRef = useRef<number[]>([]);
+  const {
+    LazyComponent: LazyFibonacciChamber,
+    retryNonce,
+    resetRetry,
+  } = useRetryableLazy(loadFibonacciChamber);
 
   const openFibonacci = useCallback(() => {
     if (
@@ -72,6 +85,7 @@ export function FibonacciEasterEggProvider({
 
     clickTimestampsRef.current = [];
     setAttemptId((n) => n + 1);
+    setHasOpened(true);
     setIsOpen(true);
   }, [
     disabled,
@@ -117,6 +131,10 @@ export function FibonacciEasterEggProvider({
 
       setFibonacciPulseTick((n) => n + 1);
 
+      if (recent.length === 1) {
+        prefetchChunk(loadFibonacciChamber);
+      }
+
       if (recent.length >= REQUIRED_CLICKS) {
         clickTimestampsRef.current = [];
         e?.preventDefault?.();
@@ -144,14 +162,24 @@ export function FibonacciEasterEggProvider({
     [fibonacciPulseTick, isOpen, registerFibonacciClick],
   );
 
+  const handleChunkError = useCallback(() => {
+    setIsOpen(false);
+    setHasOpened(false);
+    resetRetry();
+  }, [resetRetry]);
+
   return (
     <FibonacciEasterEggContext.Provider value={value}>
       {children}
-      <FibonacciChamber
-        isOpen={isOpen}
-        attemptId={attemptId}
-        onClose={closeFibonacci}
-      />
+      {(hasOpened || isOpen) && (
+        <SafeLazyOverlay resetKey={retryNonce} onError={handleChunkError}>
+          <LazyFibonacciChamber
+            isOpen={isOpen}
+            attemptId={attemptId}
+            onClose={closeFibonacci}
+          />
+        </SafeLazyOverlay>
+      )}
     </FibonacciEasterEggContext.Provider>
   );
 }

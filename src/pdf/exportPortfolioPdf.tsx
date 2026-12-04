@@ -1,9 +1,11 @@
-import {pdf} from '@react-pdf/renderer';
 import {PROFILE} from '../data/profile';
-import {
-  PortfolioPdfDocument,
-  registerPortfolioPdfFonts,
-} from './PortfolioPdfDocument';
+
+async function ensureBufferPolyfill(): Promise<void> {
+  if (typeof globalThis !== 'undefined' && !globalThis.Buffer) {
+    const {Buffer} = await import('buffer');
+    globalThis.Buffer = Buffer;
+  }
+}
 
 async function loadImageAsDataUrl(url: string): Promise<string | null> {
   try {
@@ -53,6 +55,13 @@ export function getOrCreatePortfolioPdfBlobUrl(): Promise<string> {
   if (cachedBlobUrlPromise) return cachedBlobUrlPromise;
 
   cachedBlobUrlPromise = (async () => {
+    await ensureBufferPolyfill();
+    const [{pdf}, {PortfolioPdfDocument, registerPortfolioPdfFonts}] =
+      await Promise.all([
+        import('@react-pdf/renderer'),
+        import('./PortfolioPdfDocument'),
+      ]);
+
     const origin = window.location.origin;
     registerPortfolioPdfFonts(origin);
 

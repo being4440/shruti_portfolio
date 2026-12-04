@@ -9,7 +9,16 @@ import {
   useState,
 } from 'react';
 import {useChaosTrigger} from './ChaosModeController';
-import {ChessboardAliveGame} from './ChessboardAliveGame';
+import {
+  prefetchChunk,
+  SafeLazyOverlay,
+  useRetryableLazy,
+} from '../utils/lazySafe';
+
+const loadChessboardAliveGame = () =>
+  import('./ChessboardAliveGame').then((m) => ({
+    default: m.ChessboardAliveGame,
+  }));
 
 interface ChessEasterEggContextValue {
   registerKnightClick: (e?: React.MouseEvent | React.KeyboardEvent) => void;
@@ -72,10 +81,16 @@ export function ChessEasterEggProvider({
 }: ChessEasterEggProviderProps) {
   const {isChaosActive} = useChaosTrigger();
   const [isOpen, setIsOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const [knightPulseTick, setKnightPulseTick] = useState(0);
 
   const clickTimestampsRef = useRef<number[]>([]);
   const keyBufferRef = useRef<string>('');
+  const {
+    LazyComponent: LazyChessboardAliveGame,
+    retryNonce,
+    resetRetry,
+  } = useRetryableLazy(loadChessboardAliveGame);
 
   const openChessExperience = useCallback(() => {
     if (disabled || isChaosActive || isOpen) return;
@@ -83,6 +98,7 @@ export function ChessEasterEggProvider({
     if (document.documentElement.hasAttribute('data-butterfly-flight')) return;
     clickTimestampsRef.current = [];
     keyBufferRef.current = '';
+    setHasOpened(true);
     setIsOpen(true);
   }, [disabled, isChaosActive, isOpen]);
 
@@ -112,6 +128,10 @@ export function ChessEasterEggProvider({
       clickTimestampsRef.current = recent;
 
       setKnightPulseTick((n) => n + 1);
+
+      if (recent.length === 1) {
+        prefetchChunk(loadChessboardAliveGame);
+      }
 
       if (recent.length >= KNIGHT_REQUIRED_CLICKS) {
         clickTimestampsRef.current = [];
@@ -159,6 +179,9 @@ export function ChessEasterEggProvider({
 
       if (SECRET_KEYWORD.startsWith(next)) {
         keyBufferRef.current = next;
+        if (next.length === 1) {
+          prefetchChunk(loadChessboardAliveGame);
+        }
         if (next === SECRET_KEYWORD) {
           keyBufferRef.current = '';
           e.preventDefault();
@@ -166,6 +189,7 @@ export function ChessEasterEggProvider({
         }
       } else if (SECRET_KEYWORD.startsWith(ch)) {
         keyBufferRef.current = ch;
+        prefetchChunk(loadChessboardAliveGame);
       } else {
         keyBufferRef.current = '';
       }
@@ -187,10 +211,23 @@ export function ChessEasterEggProvider({
     [isOpen, knightPulseTick, registerKnightClick],
   );
 
+  const handleChunkError = useCallback(() => {
+    setIsOpen(false);
+    setHasOpened(false);
+    resetRetry();
+  }, [resetRetry]);
+
   return (
     <ChessEasterEggContext.Provider value={contextValue}>
       {children}
-      <ChessboardAliveGame isOpen={isOpen} onClose={closeChessExperience} />
+      {(hasOpened || isOpen) && (
+        <SafeLazyOverlay resetKey={retryNonce} onError={handleChunkError}>
+          <LazyChessboardAliveGame
+            isOpen={isOpen}
+            onClose={closeChessExperience}
+          />
+        </SafeLazyOverlay>
+      )}
     </ChessEasterEggContext.Provider>
   );
 }
