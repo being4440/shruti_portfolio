@@ -13,7 +13,7 @@ Rather than serving as a static résumé site, this application treats the brows
 - [Portfolio Sections](#portfolio-sections)
 - [Themes & Visual Modes](#themes--visual-modes)
 - [Interactive Features & Hidden Experiments](#interactive-features--hidden-experiments)
-- [Performance & Mobile Optimization](#performance--mobile-optimization)
+- [Performance & Mobile Usability: How I Tackled Slow Loading & Lag](#performance--mobile-usability-how-i-tackled-slow-loading--lag)
 - [Built-in PDF Viewer & Export](#built-in-pdf-viewer--export)
 - [Project Directory Structure](#project-directory-structure)
 - [Getting Started](#getting-started)
@@ -131,33 +131,42 @@ Six hidden interactive experiences live inside the portfolio. The collapsible **
 
 ---
 
-## Performance & Mobile Optimization
+## Performance & Mobile Usability: How I Tackled Slow Loading & Lag
 
-Because the portfolio combines Three.js WebGL scenes, interactive audio synthesis, a chess engine, and client-side PDF rendering/generation, shipping everything eagerly originally caused heavy JavaScript parsing, large image transfers, and frame drops on mid-range mobile devices. The bottlenecks were solved layer by layer without changing visual appearance or breaking any Easter egg:
+Building an editorial portfolio with **3D WebGL origami**, **synthesized Web Audio**, a **playable chess engine**, and **client-side PDF generation** meant mid-range phones initially suffered from heavy JavaScript parsing, large initial image transfers, and frame drops while scrolling.
 
-### 1. Lazy-Loading Heavy Engines & PDF Tooling (`src/utils/lazySafe.tsx`)
-Heavy modules were moved behind `React.lazy`, `Suspense`, and a retryable error boundary (`useRetryableLazy`, `ChunkErrorBoundary`, and `SafeLazyOverlay`) so first-time visitors only download what they actually open:
-- **Interactive Easter Eggs:** `ChessboardAliveGame` (`chess.js`), `PianoChamber`, `BellaCiaoMagicPanel` (procedural audio + scores), `FibonacciChamber`, `ChaosWebGLStage`, and `PaperUniverseCanvas` + `domFragmentSampler` + `paperUniverseMaterials` are fetched on demand.
-- **PDF Viewer & Exporter:** `PdfViewerModal` (`pdfjs-dist`) and `exportPortfolioPdf.tsx` (`@react-pdf/renderer`) load only when clicking Resume or Portfolio PDF buttons. The `buffer` polyfill was removed from eager `main.tsx` startup and is now dynamically imported strictly before `@react-pdf/renderer` runs, preserving static PDF fallback behavior if generation fails.
-- **Zero-Crash Offline Recovery & Prefetching:** Pointer hover or the first click in multi-click Easter egg sequences triggers speculative background `prefetchChunk(...)` downloads, while failed offline chunk loads cleanly reset component/effect state (`OrigamiButterfly.tsx`, `ChaosModeController.tsx`) so nothing locks up and the next trigger retries cleanly.
+Rather than stripping out creativity to make the site fast, I engineered a layered performance and usability architecture so **first load feels instant on mobile**, while heavy engines load **only when invited**:
 
-### 2. Deferred 3D Origami Butterfly & Mobile GPU Throttling (`OrigamiButterfly.tsx` + `OrigamiButterflyScene.tsx`)
-- **Zero-CLS Placeholder Shell:** Initial render mounts a lightweight SVG origami butterfly (`OrigamiButterfly.tsx`) matching exact desktop/mobile stage dimensions so First Contentful Paint is instant and layout never shifts.
-- **Post-Paint Idle Scheduling:** The Three.js scene (`OrigamiButterflyScene.tsx`) schedules via `scheduleAfterFirstPaint` (double `requestAnimationFrame` + `requestIdleCallback`), or mounts immediately if the visitor hovers, taps, or triggers the Butterfly Effect early (`5` clicks or `Shift + B` tracked in eager context).
-- **Reduced Main-Thread & GPU Load on Phones:** `OrigamiButterflyScene.tsx` caps mobile `devicePixelRatio` at `1.5` (below `768px`, `2.0` desktop, `1.0` software WebGL), spreads PMREM environment texture and rig setup across animation frames, pauses the `requestAnimationFrame` loop when the tab is hidden (`visibilitychange`), and honors `prefers-reduced-motion`.
+### At a Glance: Bottlenecks -> Fixes -> Impact
 
-### 3. Hero Portrait LCP & Font Weight Trimming (`Portrait.tsx`, `index.html`)
-- **Responsive WebP Portraits:** Added resized WebP builds in `public/assets/optimized/` (`portrait-346.webp` at `11.8 kB` and `portrait-489.webp` at `21.0 kB` vs. the `335.4 kB` source PNG—a ~94%–96% transfer saving) served inside `<picture>` with responsive `srcSet`/`sizes` and explicit `width={489} height={504}` attributes, while keeping the original PNG as a fallback.
-- **Immediate Hero Paint:** Configured `loading="eager"`, `decoding="async"`, `fetchPriority="high"`, and removed initial mount fade delay (`AnimatePresence initial={false}`) so the hero portrait paints immediately without delaying Largest Contentful Paint.
-- **Font Trimming:** Narrowed Google Fonts requests in `index.html` to only the weights actively used across the editorial layout (`Cormorant Garamond` `400;600` + `1,400` italic alongside `DM Sans` and `Caveat`).
+| Bottleneck on Mobile | How I Solved It | Measurable Result |
+|---|---|---|
+| **Monolithic initial JS bundle** (`Three.js`, `chess.js`, `pdfjs-dist`, `@react-pdf/renderer`, and `buffer` parsed upfront) | Split every heavy feature behind `React.lazy`, `Suspense`, Rolldown vendor chunk groups, and dynamic `exportPortfolioPdf` (`src/utils/lazySafe.tsx`, `vite.config.ts`) | Initial preloaded JS reduced to **`527.68 kB` raw (`157.94 kB` gzip)**; **`179.65 kB` raw (`47.14 kB` gzip)** app entry. Heavy libs (~`2.3 MB+` raw) cost **0 B** on initial visit. |
+| **3D butterfly blocking First Paint & draining phone GPUs** | Replaced upfront WebGL mount with a zero-CLS SVG origami shell (`OrigamiButterfly.tsx`), idle-scheduled Three.js (`OrigamiButterflyScene.tsx`), capped mobile DPR (`1.5`), and paused `rAF` on hidden tabs | Instant hero render with zero layout shift; shorter main-thread tasks on mobile and automatic battery/GPU relief. |
+| **Slow hero portrait LCP & extra font weights** | Generated `346px`/`489px` WebP portraits (`public/assets/optimized/`), served via `<picture>` + `fetchPriority="high"`, removed initial mount fade delay, and trimmed unused font weights | Portrait transfer dropped from **`335.4 kB` PNG -> `11.8 kB` / `21.0 kB` WebP** (**~94–96% smaller**). |
+| **Scroll lag on mid-range phones** | Isolated scroll-spy state into `ScrollSpyChessNavigation` (`src/App.tsx`) using passive listeners + `requestAnimationFrame` throttling | Scrolling no longer triggers full-tree `<App />` and section re-renders. |
+| **Dropped taps, offline failures & motion sensitivity** | Kept triggers in eager code, added `touch-manipulation` tap targets, retryable `ChunkErrorBoundary` fallbacks, static PDF fallback, and full `prefers-reduced-motion` parity | Fast load without sacrificing reliability, accessibility, or hidden Easter egg discoverability. |
 
-### 4. Eliminating Full-Page Scroll Re-Renders (`App.tsx`)
-- Originally, scroll-spy state (`activeSection`) lived in root `<App />`, causing every portfolio section to re-render repeatedly while scrolling on mobile.
-- Extracted `ScrollSpyChessNavigation` into an isolated child component inside `src/App.tsx` backed by passive `scroll`/`resize` listeners and `requestAnimationFrame` batching, keeping scroll updates confined strictly to the navigation rail.
+---
 
-### 5. Vendor Chunk Splitting & Edge Cache Headers (`vite.config.ts`, `public/_headers`)
-- **Rolldown Manual Chunk Groups (`vite.config.ts`):** Isolated `vendor-react`, `vendor-motion`, `vendor-three` (`565.26 kB` raw / `140.66 kB` gz), `vendor-chess` (`34.78 kB` raw / `11.64 kB` gz), `vendor-pdfjs` (`443.05 kB` raw / `133.27 kB` gz), and `vendor-react-pdf` (`1,252.23 kB` raw / `462.28 kB` gz) so none of the heavy engines sit in the initial entry bundle (`527.68 kB` raw / `157.94 kB` gz total preloaded initial JS; `179.65 kB` raw / `47.14 kB` gz app chunk).
-- **Netlify Cache Policy (`public/_headers`):** Applies `max-age=31536000, immutable` exclusively to content-hashed build/image assets (`/assets/*.js`, `/assets/*.css`, `/assets/*.mjs`, `/assets/aistudio/*.png`) and `max-age=86400, must-revalidate` to non-hashed assets (`/assets/optimized/*`, `/fonts/*`, and PDFs).
+### How I Balanced Speed & Usability
+
+#### 1. Pay-As-You-Explore Code Splitting (`src/utils/lazySafe.tsx`, `vite.config.ts`)
+- **On-Demand Engines:** `ChessboardAliveGame` (`chess.js`), `PianoChamber`, `BellaCiaoMagicPanel` (procedural Web Audio performances), `FibonacciChamber`, `ChaosWebGLStage`, `PaperUniverseCanvas` + `domFragmentSampler`, `PdfViewerModal` (`pdfjs-dist`), and `PortfolioPdfDocument` (`@react-pdf/renderer`) stay completely out of initial load.
+- **No Eager `buffer` Bloat:** Removed the `buffer` polyfill from `main.tsx` so it loads dynamically inside `exportPortfolioPdf.tsx` strictly before `@react-pdf/renderer` initializes.
+- **Speculative Prefetching:** Hovering or starting a multi-tap Easter egg silently calls `prefetchChunk(...)`, so modules warm up before the modal even opens.
+- **Deterministic Vendor Caching:** Rolldown `codeSplitting.groups` in `vite.config.ts` isolates `vendor-react`, `vendor-motion`, `vendor-three` (`565.26 kB` raw / `140.66 kB` gz), `vendor-chess` (`34.78 kB` raw / `11.64 kB` gz), `vendor-pdfjs` (`443.05 kB` raw / `133.27 kB` gz), and `vendor-react-pdf` (`1,252.23 kB` raw / `462.28 kB` gz). Combined with `public/_headers`, fingerprinted `/assets/*.js|css|mjs` files get `max-age=31536000, immutable` while non-hashed assets use `max-age=86400, must-revalidate`.
+
+#### 2. Smooth 3D Without Blocking Mobile Devices (`OrigamiButterfly.tsx`, `OrigamiButterflyScene.tsx`)
+- **Instant SVG Stand-In:** A lightweight theme-aware SVG origami butterfly reserves exact hero dimensions (`0` CLS) while JavaScript parses cleanly.
+- **Post-Paint Scheduling + Early-Interaction Catch-Up:** The WebGL scene waits until after first paint (`double requestAnimationFrame` + `requestIdleCallback`), *unless* the visitor interacts first—meaning early clicks or `Shift + B` triggers recorded in eager context are never lost and launch the flight as soon as the scene mounts.
+- **Mobile Frame Discipline:** Caps `devicePixelRatio` at `1.5` below `768px` (`2.0` desktop, `1.0` software WebGL), staggers PMREM environment and rig creation across frames to avoid long main-thread stalls, and suspends rendering when `document.visibilitychange` hides the tab.
+
+#### 3. Designing for Real-World Mobile Usability & Resilience
+- **LCP-First Hero Portrait (`Portrait.tsx`):** `<picture>` selects responsive WebP sizes (`portrait-346.webp`, `portrait-489.webp`) with `loading="eager"`, `decoding="async"`, `fetchPriority="high"`, explicit dimensions (`width={489} height={504}`), and no initial fade-in delay—keeping the original PNG intact as a fallback.
+- **Zero-Jank Scroll Navigation (`App.tsx`, `ChessNavigation.tsx`):** Moving `activeSection` into `ScrollSpyChessNavigation` prevents unrelated sections from re-rendering mid-scroll, paired with a compact touch-friendly bottom navigation bar on mobile screens.
+- **Mobile-Ergonomic Discovery (`Footer.tsx`):** Discreet Easter egg triggers (`♞` and `♬`) use `touch-manipulation`, accessible `aria-label`s, and spacious tap targets (`min-w-[42px] min-h-[42px]`) so mobile visitors can tap cleanly without accidental misclicks.
+- **Graceful Offline & Motion Fallbacks:** Every lazy boundary wraps `ChunkErrorBoundary` + `useRetryableLazy` so offline chunk errors never trap modals or lock state (`OrigamiButterfly.tsx` and `ChaosModeController.tsx` unwind cleanly and remain retryable), failed dynamic PDF exports fall back to `/Shruti_Awasthi_Portfolio_2026.pdf`, and `<MotionConfig reducedMotion="user">` + `prefers-reduced-motion` checks tone down or snap animations across DOM and WebGL alike.
 
 ---
 
