@@ -5,7 +5,6 @@ import {useTheme} from './context/ThemeContext';
 import {ChessNavigation} from './components/ChessNavigation';
 import {HomeSection} from './sections/HomeSection';
 import {AboutSection} from './sections/AboutSection';
-import {MakingOfMeSection} from './sections/MakingOfMeSection';
 import {ExperienceSection} from './sections/ExperienceSection';
 import {SkillsSection} from './sections/SkillsSection';
 import {ProjectsSection} from './sections/ProjectsSection';
@@ -321,7 +320,6 @@ export default function App() {
           >
             <HomeSection onNavigate={handleSelectSection} />
             <AboutSection />
-            <MakingOfMeSection />
             <ExperienceSection />
             <SkillsSection />
             <ProjectsSection />

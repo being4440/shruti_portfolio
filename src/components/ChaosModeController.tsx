@@ -114,7 +114,7 @@ function collectPortfolioTargets(): AnimatedTarget[] {
   addMatches('main section h1, main section h2, main section h3, main section h4', 'heading');
   addMatches('main section p, main section blockquote, main section li', 'copy');
   addMatches(
-    '.stationery-card, .glass-lavender, .glass-blush, .glass-ivory, #projects article, #experience article, #making-of-me article',
+    '.stationery-card, .glass-lavender, .glass-blush, .glass-ivory, #projects article, #experience article',
     'card',
   );
   addMatches(
@@ -130,7 +130,7 @@ function collectPortfolioTargets(): AnimatedTarget[] {
     'nav',
   );
   addMatches(
-    '.hero-orbital-svg, .mini-butterfly-svg, .timeline-envelope-flap, main section .border-b, #experience .h-\\[1\\.5px\\], #making-of-me .h-\\[1px\\], #contact .h-\\[1px\\]',
+    '.hero-orbital-svg, .mini-butterfly-svg, .timeline-envelope-flap, main section .border-b, #experience .h-\\[1\\.5px\\], #contact .h-\\[1px\\]',
     'decor',
   );
 

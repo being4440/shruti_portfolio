@@ -58,9 +58,7 @@ The portfolio is navigated via an **8-square vertical chessboard sidebar** (`Che
    - Real-time Three.js unfolding **3D Origami Butterfly**, archival oval portrait mount, academic summary (VESIT B.Tech IT, CGPA `9.43` through Sem IV; CBSE Class X & XII records), core interests, and resume / portfolio PDF quick actions.
 2. **02 · About Me (`AboutSection`)**
    - Editorial narrative connecting algorithms, chessboards, paper folds, and satellite trajectories, anchored by three guiding principles (*Exploration before specialisation*, *Serious commitment once something feels meaningful*, *Never reducing oneself to one identity*).
-3. **The Making of Me (`MakingOfMeSection` & `Timeline`)**
-   - Chronological interactive timeline tracing academic, competitive, and creative milestones.
-4. **03 · Work Experience (`ExperienceSection`)**
+3. **03 · Work Experience (`ExperienceSection`)**
    - Interactive **hanging paper envelopes** with editorial seals that open on click to reveal role details, responsibilities, technologies, and project links:
      - **Web Developer Intern — MyTravWay** *(Ongoing, Nov 2026 – Present)*: Trip pages, booking flows, responsive React/Vite UI, SEO & structured data, admin panel updates.
      - **Project Trainee — Hindustan Petroleum Corporation Limited (HPCL)** *(Completed, Jun 2026 – Jul 2026, Information Systems Dept.)*: Delivered the **AURA** full-stack MERN e-commerce storefront & admin portal.
@@ -92,7 +90,7 @@ The portfolio is navigated via an **8-square vertical chessboard sidebar** (`Che
 8. **06 · Leadership & Community (`LeadershipSection`)**
    - **QuestIT** (VESIT IT Department Council), **Genesis Hackathon** event organisation, **Project Swechchha** municipal solid-waste field engagement with BMC, and multidisciplinary hackathon collaboration.
 9. **07 · Currently Exploring (`ExploringSection`)**
-   - Ongoing deep dives into **AI / ML & PyTorch**, **Satellite Imagery & Geospatial Intelligence**, **Small-Satellite Systems & Orbital Mechanics**, and **Origami Geometry & Creative Computing**.
+   - Ongoing deep dives into **AI / ML & PyTorch**, **Satellite Imagery & Geospatial Intelligence**, **Artificial Neural Networks (ANNs) & Brain-Computer Interfaces (BCIs)**, and **Origami Geometry & Creative Computing**.
 10. **08 · Contact & Curiosity Field Guide (`ContactSection`, `CuriosityFieldGuide`, `Footer`)**
     - Direct links (Email, GitHub, LinkedIn), collapsible **Curiosity Field Guide**, and the footer containing discreet discovery triggers (`♞` chess knight & `♬` music note).
 11. **09 · Paper Universe Entry (`PaperUniverseEntrySection`)**
@@ -187,10 +185,10 @@ Rather than stripping out creativity to make the site fast, I engineered a layer
 │   ├── main.tsx                # React entry point with ThemeProvider
 │   ├── index.css               # Tailwind v4 setup, paper textures, elevations & keyframes
 │   ├── themes.css              # Lavender, Midnight Ocean & Minty Pop theme tokens and overrides
-│   ├── sections/               # Page sections (Home, About, MakingOfMe, Experience, Skills, Projects, Achievements, Leadership, Exploring, Contact, PaperUniverseEntry)
+│   ├── sections/               # Page sections (Home, About, Experience, Skills, Projects, Achievements, Leadership, Exploring, Contact, PaperUniverseEntry)
 │   ├── components/             # UI components, navigation rail, lazy-loaded modals/WebGL stages, Curiosity Field Guide & Easter egg controllers
 │   ├── context/                # ThemeContext & FieldGuideDiscoveryContext
-│   ├── data/                   # Typed portfolio content (profile, timeline, experience, skills, projects, achievements, leadership, exploring, theme configs)
+│   ├── data/                   # Typed portfolio content (profile, experience, skills, projects, achievements, leadership, exploring, theme configs)
 │   ├── chess/                  # Chess bot logic & theme palettes
 │   ├── piano/                  # Interactive piano keys, clues, Web Audio synthesizer & themes
 │   ├── music/                  # Procedural 30s compositions (Bella Ciao & A Little Wizardry) + audio engine

@@ -36,13 +36,23 @@ function ExploringMotif({motif}: {motif: ExploringEntry['motif']}) {
         </svg>
       )}
 
-      {motif === 'orbital' && (
+      {motif === 'neural' && (
         <svg viewBox="0 0 180 80" className="w-full max-w-[145px] h-auto" aria-hidden="true">
-          <ellipse cx="90" cy="40" rx="64" ry="20" transform="rotate(-14 90 40)" fill="none" stroke="#5E478C" strokeWidth="1.2" />
-          <circle cx="90" cy="40" r="12" fill="#D8D0E8" stroke="#352744" strokeWidth="1.2" />
-          <rect x="136" y="20" width="10" height="10" transform="rotate(15 141 25)" fill="#F6EAF0" stroke="#352744" strokeWidth="1.1" />
-          <line x1="126" y1="23" x2="136" y2="24" stroke="#352744" strokeWidth="1" />
-          <line x1="146" y1="26" x2="156" y2="27" stroke="#352744" strokeWidth="1" />
+          <line x1="28" y1="24" x2="62" y2="40" stroke="#5E478C" strokeWidth="1" strokeOpacity="0.55" />
+          <line x1="28" y1="56" x2="62" y2="40" stroke="#5E478C" strokeWidth="1" strokeOpacity="0.55" />
+          <line x1="62" y1="40" x2="92" y2="40" stroke="#334E41" strokeWidth="1.1" strokeOpacity="0.65" />
+          <path
+            d="M94 40 L104 40 L110 24 L117 54 L124 28 L131 48 L138 40 L152 40"
+            fill="none"
+            stroke="#5E478C"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="28" cy="24" r="4.5" fill="#E9DFF5" stroke="#352744" strokeWidth="1.1" />
+          <circle cx="28" cy="56" r="4.5" fill="#E9DFF5" stroke="#352744" strokeWidth="1.1" />
+          <circle cx="62" cy="40" r="5" fill="#F6EAF0" stroke="#352744" strokeWidth="1.1" />
+          <circle cx="94" cy="40" r="3.5" fill="#DDE5DC" stroke="#334E41" strokeWidth="1.1" />
         </svg>
       )}
 
@@ -107,13 +117,33 @@ export function ExploringSection() {
 
                   <ExploringMotif motif={entry.motif} />
 
-                  <h3 className="font-serif text-[1.35rem] leading-snug font-semibold text-[#352744]">
-                    {entry.topic}
-                  </h3>
+                  {entry.subEntries ? (
+                    <div className="divide-y divide-[#514064]/15">
+                      {entry.subEntries.map((sub, subIdx) => (
+                        <div
+                          key={sub.title}
+                          className={subIdx === 0 ? 'pb-2.5' : 'pt-2.5'}
+                        >
+                          <h3 className="font-serif text-[1.06rem] leading-snug font-semibold text-[#352744]">
+                            {sub.title}
+                          </h3>
+                          <p className="mt-0.5 text-[13px] leading-[1.48] text-[#514064]">
+                            {sub.note}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <>
+                      <h3 className="font-serif text-[1.35rem] leading-snug font-semibold text-[#352744]">
+                        {entry.topic}
+                      </h3>
 
-                  <p className="text-[14.5px] leading-[1.6] text-[#514064]">
-                    {entry.note}
-                  </p>
+                      <p className="text-[14.5px] leading-[1.6] text-[#514064]">
+                        {entry.note}
+                      </p>
+                    </>
+                  )}
                 </div>
 
                 {entry.linkUrl && (

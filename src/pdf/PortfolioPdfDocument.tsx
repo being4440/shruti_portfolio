@@ -20,7 +20,6 @@ import {
 } from '../data/achievements';
 import {LEADERSHIP_ENTRIES, LEADERSHIP_INTRO} from '../data/leadership';
 import {EXPLORING_ENTRIES} from '../data/exploring';
-import {MAKING_OF_ME_CHAPTERS} from '../data/timeline';
 import {PdfOrigamiButterfly} from './PdfOrigamiButterfly';
 
 let fontsRegistered = false;
@@ -626,40 +625,6 @@ export function PortfolioPdfDocument({
           ))}
         </View>
 
-        {/* TIMELINE */}
-        <View style={s.cardBlush} wrap={false}>
-          <Text style={[s.kickerSmall, {marginBottom: 4}]}>
-            The Making of Me · Personal Timeline
-          </Text>
-          {MAKING_OF_ME_CHAPTERS.map((m, idx) => (
-            <View
-              key={m.id}
-              style={{
-                paddingVertical: 4,
-                borderTopWidth: idx === 0 ? 0.5 : 0.4,
-                borderTopColor: C.borderLight,
-              }}
-            >
-              <View style={s.rowBetween}>
-                <Text
-                  style={[
-                    s.rowLeft,
-                    {fontSize: 9.2, fontWeight: 700, color: C.plum},
-                  ]}
-                >
-                  {m.title}
-                </Text>
-                <Text
-                  style={[s.rowRight, {fontSize: 8.2, color: C.accentViolet}]}
-                >
-                  {m.year}
-                </Text>
-              </View>
-              <Text style={[s.bodyMuted, {fontSize: 8.5}]}>{m.summary}</Text>
-            </View>
-          ))}
-        </View>
-
         {/* ACADEMIC FOUNDATION */}
         <View style={s.sectionHeaderSpaced} minPresenceAhead={80}>
           <Text style={s.sectionKicker}>02c · Academic Foundation</Text>
@@ -1001,8 +966,29 @@ export function PortfolioPdfDocument({
               {EXPLORING_ENTRIES.filter((_, i) => i % 2 === 0).map((entry) => (
                 <View key={entry.id} style={s.cardIvory}>
                   <Text style={s.kickerSmall}>{entry.tag}</Text>
-                  <Text style={[s.h4, {marginTop: 2}]}>{entry.topic}</Text>
-                  <Text style={s.body}>{entry.note}</Text>
+                  {entry.subEntries ? (
+                    entry.subEntries.map((sub, subIdx) => (
+                      <View
+                        key={sub.title}
+                        style={{
+                          marginTop: subIdx === 0 ? 3 : 5,
+                          paddingTop: subIdx === 0 ? 0 : 4,
+                          borderTopWidth: subIdx === 0 ? 0 : 0.4,
+                          borderTopColor: C.borderLight,
+                        }}
+                      >
+                        <Text style={[s.h4, {fontSize: 9.8, marginBottom: 1}]}>
+                          {sub.title}
+                        </Text>
+                        <Text style={[s.body, {fontSize: 8.4}]}>{sub.note}</Text>
+                      </View>
+                    ))
+                  ) : (
+                    <>
+                      <Text style={[s.h4, {marginTop: 2}]}>{entry.topic}</Text>
+                      <Text style={s.body}>{entry.note}</Text>
+                    </>
+                  )}
                 </View>
               ))}
             </View>

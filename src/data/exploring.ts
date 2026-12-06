@@ -1,11 +1,17 @@
+export interface ExploringSubEntry {
+  title: string;
+  note: string;
+}
+
 export interface ExploringEntry {
   id: string;
   topic: string;
   tag: string;
   note: string;
-  motif: 'pytorch' | 'geospatial' | 'orbital' | 'origami';
+  motif: 'pytorch' | 'geospatial' | 'neural' | 'origami';
   linkLabel?: string;
   linkUrl?: string;
+  subEntries?: ExploringSubEntry[];
 }
 
 export const EXPLORING_ENTRIES: ExploringEntry[] = [
@@ -26,11 +32,21 @@ export const EXPLORING_ENTRIES: ExploringEntry[] = [
     motif: 'geospatial',
   },
   {
-    id: 'space-tech',
-    topic: 'Small-Satellite Systems & Orbital Mechanics',
+    id: 'neural-bci',
+    topic: 'Artificial Neural Networks & Brain-Computer Interfaces',
     tag: 'Continuing Study',
-    note: 'CubeSat subsystems, orbital geometry, and constellation visibility.',
-    motif: 'orbital',
+    note: 'Inspired by biological neurons and synapses, layers of nodes learn patterns from data.',
+    motif: 'neural',
+    subEntries: [
+      {
+        title: 'Artificial Neural Networks (ANNs)',
+        note: 'Inspired by biological neurons and synapses, layers of nodes learn patterns from data.',
+      },
+      {
+        title: 'Brain-Computer Interfaces (BCIs)',
+        note: 'Machine learning decodes EEG and fMRI brain signals to control prosthetics or translate thoughts into text.',
+      },
+    ],
   },
   {
     id: 'creative-code',
