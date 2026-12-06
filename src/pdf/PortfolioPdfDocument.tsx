@@ -487,10 +487,9 @@ export function PortfolioPdfDocument({
               <View style={s.coverMetaBox}>
                 <Text style={s.coverMetaTitle}>Edition Contents</Text>
                 <Text style={s.coverMetaText}>
-                  About · Personal Timeline · Academic Foundation · Work
-                  Experience · Skills · Selected &amp; Additional Projects ·
-                  Achievements &amp; Certifications · Leadership · Exploring ·
-                  Contact
+                  About · Academic Foundation · Work Experience · Skills ·
+                  Selected &amp; Additional Projects · Achievements &amp;
+                  Certifications · Leadership · Exploring · Contact
                 </Text>
               </View>
             </View>
