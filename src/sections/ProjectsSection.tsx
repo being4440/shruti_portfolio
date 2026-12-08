@@ -17,7 +17,7 @@ export function ProjectsSection() {
             kicker="04 · Projects"
             title="Selected Work."
             headingId="projects-heading"
-            annotation="four featured, eleven builds on GitHub"
+            annotation="four featured, twelve builds on GitHub"
             subtitle="Explore repositories and READMEs on GitHub for architecture and technical details."
           />
 

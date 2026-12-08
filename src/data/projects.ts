@@ -19,7 +19,8 @@ export interface ProjectEntry {
     | 'cubesat'
     | 'iot'
     | 'repair'
-    | 'aura';
+    | 'aura'
+    | 'patternpress';
   githubUrl?: string;
   githubLabel?: string;
   demoUrl?: string;
@@ -189,5 +190,18 @@ export const PROJECTS: ProjectEntry[] = [
     diagramType: 'repair',
     githubUrl: 'https://github.com/being4440/Society_Repair_Management_System',
     githubLabel: 'GitHub',
+  },
+  {
+    id: 'pattern-press',
+    index: '12',
+    title: 'PatternPress',
+    subtitle: 'Printable Paper & Vector Pattern Studio',
+    description:
+      'Client-side studio for designing millimetre-exact origami and craft paper—tile uploaded art or generate custom-colour vector A4 sheets and export to SVG, PDF, or PNG.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Zustand', 'SVG', 'jsPDF'],
+    diagramType: 'patternpress',
+    githubUrl: 'https://github.com/being4440/PATTERN-PRESS',
+    githubLabel: 'GitHub',
+    demoUrl: 'https://patternpressshruti.vercel.app/',
   },
 ];

@@ -71,7 +71,7 @@ The portfolio is navigated via an **8-square vertical chessboard sidebar** (`Che
      - **AI & Machine Learning:** Pandas, NumPy, Scikit-learn, XGBoost, PyTorch, SHAP
      - **Tools & Platforms:** Git, GitHub, Docker, Vercel, VS Code
 6. **04 · Projects (`ProjectsSection` & `ProjectGallery`)**
-   - 11 curated engineering, ML, 3D WebGL, systems, and space-tech projects with bespoke SVG technical diagrams, stacks, repositories, and live demos:
+   - 12 curated engineering, ML, 3D WebGL, systems, and space-tech projects with bespoke SVG technical diagrams, stacks, repositories, and live demos:
      - **01 · Chikitsa Pravah** — Predictive hospital flow & bottleneck intelligence (`Python`, `XGBoost`, `SHAP`, `FastAPI`, `React`, `React Flow`, `Recharts`)
      - **02 · UpCycle Connect** — Hyperlocal surplus material exchange backend (`FastAPI`, `Python`, `SQLite`, `SQLAlchemy`, `Pydantic`)
      - **03 · AURA — Full-Stack E-Commerce Platform** — Storefront & admin operations portal built at HPCL (`MERN`, `Redux Toolkit`, `Stripe`, `Cloudinary`)
@@ -83,6 +83,7 @@ The portfolio is navigated via an **8-square vertical chessboard sidebar** (`Che
      - **09 · SmartBin** — Civic IoT community waste monitoring & route optimization
      - **10 · CosmIQ / Orbitra** — CubeSat constellation & orbital plane visualiser (`React`, `TypeScript`, `SVG`)
      - **11 · Society Repair Management System** — Desktop maintenance & resident database app (`Python`, `Tkinter`, `MySQL`)
+     - **12 · PatternPress** — Client-side millimetre-exact printable origami & craft paper studio (`React`, `TypeScript`, `Tailwind CSS`, `Zustand`, `SVG`, `jsPDF`)
 7. **05 · Achievements (`AchievementsSection`)**
    - **Major Recognitions:** SYRUS Hackathon Winner (Oct 2026, Sustainability Track), Inter-VES Chess Competition First Prize, **IOQM Qualification** (2022–23, includes the hidden Fibonacci trigger), INMOTC HBCSE–TIFR (Jan 2023), Mood Indigo 2025 (*Outstanding Artistry and Execution*), and NASET Experimental Skills Round.
    - **Selected Certifications:** Agnirva Space Internship Program, Harvard CS50x, Oracle Academy Java Programming, and NPTEL Courses.

@@ -252,6 +252,20 @@ function ProjectVisualPlate({
             <line x1="188" y1="56" x2="204" y2="56" stroke="#8F4A3C" strokeWidth="1.2" />
           </svg>
         )}
+
+        {project.diagramType === 'patternpress' && (
+          <svg viewBox="0 0 300 130" className="w-full max-w-[260px] h-auto" aria-hidden="true">
+            <rect x="66" y="16" width="168" height="98" rx="4" fill="#FAF7F2" stroke="#514064" strokeWidth="1.1" />
+            {[0, 1, 2].map((col) =>
+              [0, 1].map((row) => (
+                <g key={`${col}-${row}`} transform={`translate(${86 + col * 48}, ${32 + row * 38})`}>
+                  <rect width="32" height="28" rx="2.5" fill={row % 2 === col % 2 ? '#E9DFF5' : '#F6EAF0'} stroke="#5E478C" strokeWidth="0.9" />
+                  <circle cx="16" cy="14" r="5" fill="#FAF7F2" stroke="#334E41" strokeWidth="0.9" />
+                </g>
+              )),
+            )}
+          </svg>
+        )}
       </div>
 
       <div className="flex items-center justify-between gap-3 text-[13px] text-[#514064]">
