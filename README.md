@@ -1,5 +1,7 @@
 # Shruti Awasthi — Personal Portfolio
+## Deployed : https://shrutiawasthi.vercel.app/
 
+ 
 An interactive, paper-inspired personal portfolio documenting my journey across software engineering, artificial intelligence, space technology, mathematics, music, chess, and creative computing.
 
 Rather than serving as a static résumé site, this application treats the browser like a layered personal journal—combining editorial typography, 3D WebGL geometry, Web Audio synthesis, a playable chess engine, PDF document previewing, three synchronized visual themes, and six hidden interactive experiments catalogued in a **Curiosity Field Guide**.
