@@ -98,7 +98,7 @@ export const PROFILE: ProfileConfig = {
   portraitCaption: 'Mumbai · Personal Journal',
   showPortraitSlot: true,
   resume: {
-    path: '/assets/aistudio/resume_shruti_dec2026_b52e1f9f.pdf',
+    path: '/assets/aistudio/resume_shruti_mobno_91a002a7.pdf',
     downloadFilename: 'Shruti_Awasthi_Resume.pdf',
   },
   links: {

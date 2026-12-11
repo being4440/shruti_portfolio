@@ -62,7 +62,7 @@ The portfolio is navigated via an **8-square vertical chessboard sidebar** (`Che
    - Editorial narrative connecting algorithms, chessboards, paper folds, and satellite trajectories, anchored by three guiding principles (*Exploration before specialisation*, *Serious commitment once something feels meaningful*, *Never reducing oneself to one identity*).
 3. **03 · Work Experience (`ExperienceSection`)**
    - Interactive **hanging paper envelopes** with editorial seals that open on click to reveal role details, responsibilities, technologies, and project links:
-     - **Web Developer Intern — MyTravWay** *(Ongoing, Nov 2026 – Present)*: Trip pages, booking flows, responsive React/Vite UI, SEO & structured data, admin panel updates.
+     - **Web Developer Intern — MyTravWay** *(Completed, Nov 2026 – Dec 2026)*: Trip pages, booking flows, responsive React/Vite UI, admin panel updates.
      - **Project Trainee — Hindustan Petroleum Corporation Limited (HPCL)** *(Completed, Jun 2026 – Jul 2026, Information Systems Dept.)*: Delivered the **AURA** full-stack MERN e-commerce storefront & admin portal.
 5. **03b · My Technical Arsenal (`SkillsSection`)**
    - Categorised stack cards across:

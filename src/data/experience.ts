@@ -24,15 +24,14 @@ export const WORK_EXPERIENCE: WorkExperienceEntry[] = [
     role: 'Web Developer Intern',
     organisation: 'MyTravWay',
     location: 'Remote',
-    duration: 'Nov 2026 – Present',
-    statusBadge: 'Ongoing',
+    duration: 'Nov 2026 – Dec 2026',
+    statusBadge: 'Completed',
     sealCode: 'MTW · 26',
     responsibilities: [
       'Building and refining trip pages, booking flows, and responsive React interfaces.',
-      'Optimising SEO metadata, structured data, sitemap, and Search Console presence.',
       'Managing trip listings, media, and content updates via the admin panel.',
     ],
-    technologies: ['React', 'Vite', 'SEO & Structured Data', 'Admin Panel'],
+    technologies: ['React', 'Vite', 'Admin Panel'],
   },
   {
     id: 'hpcl-trainee',
